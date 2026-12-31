@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Global AI Chat Pro</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
+    body { height: 100vh; display: flex; justify-content: center; align-items: center; transition: 0.4s; overflow: hidden; }
+    body.theme-aurora { background: linear-gradient(135deg, #1e1b4b, #312e81 40%, #6d28d9 75%, #be185d); color: #f8fafc; }
+    body.theme-sunset { background: linear-gradient(135deg, #4c1d95, #9d174d 50%, #ea580c); color: #f8fafc; }
+    body.theme-light { background: linear-gradient(135deg, #e0f2fe, #f0fdf4 50%, #fae8ff); color: #1e293b; }
+    body.theme-dark { background: radial-gradient(circle at top right, #1e293b, #0f172a 70%, #090d16); color: #f8fafc; }
+    .app { width: 100%; max-width: 950px; height: 100vh; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.16); display: flex; flex-direction: column; position: relative; }
+    body.theme-light .app { background: rgba(255, 255, 255, 0.85); border-color: rgba(0,0,0,0.08); }
+    @media (min-width: 960px) { .app { height: 93vh; border-radius: 22px; overflow: hidden; } }
+    .header { background: rgba(15, 23, 42, 0.5); padding: 10px 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.12); gap: 8px; flex-wrap: wrap; }
+    body.theme-light .header { background: rgba(255,255,255,0.9); border-color: #e2e8f0; }
+    .brand { font-weight: bold; font-size: 16px; color: #38bdf8; display: flex; align-items: center; gap: 7px; }
+    body.theme-light .brand { color: #0284c7; }
+    .dot { width: 9px; height: 9px; background: #22c55e; border-radius: 50%; box-shadow: 0 0 8px #22c55e; }
+    .badge { font-size: 11px; background: rgba(34,197,94,0.2); color: #4ade80; padding: 2px 8px; border-radius: 10px; }
+    body.theme-light .badge { color: #15803d; background: #dcfce7; }
+    .controls { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    input, select { background: rgba(15,23,42,0.75); color: #f8fafc; border: 1px solid rgba(255,255,255,0.18); padding: 6px 9px; border-radius: 9px; font-size: 12px; outline: none; }
+    body.theme-light input, body.theme-light select { background: #fff; color: #0f172a; border-color: #cbd5e1; }
+    #username { width: 95px; } #roomInput { width: 90px; } #myLang { max-width: 160px; }
+    .btn { background: rgba(255,255,255,0.14); color: inherit; border: 1px solid rgba(255,255,255,0.18); padding: 6px 9px; border-radius: 9px; cursor: pointer; font-size: 12px; }
+    body.theme-light .btn { background: #f1f5f9; border-color: #cbd5e1; }
+    .btn:hover { background: rgba(255,255,255,0.25); }
+    .sub-bar { background: rgba(0,0,0,0.2); padding: 5px 15px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    body.theme-light .sub-bar { background: #f8fafc; border-color: #e2e8f0; }
+    .g-btn { background: rgba(56,189,248,0.2); border: 1px solid rgba(56,189,248,0.35); color: inherit; padding: 2px 8px; border-radius: 7px; cursor: pointer; font-size: 11px; margin-left: 4px; }
+    #typing { font-style: italic; color: #38bdf8; }
+    #chat { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 11px; background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px); background-size: 20px 20px; }
+    body.theme-light #chat { background-image: radial-gradient(rgba(0,0,0,0.07) 1px, transparent 1px); }
+    .sys { align-self: center; background: rgba(0,0,0,0.35); font-size: 11px; padding: 4px 12px; border-radius: 12px; }
+    body.theme-light .sys { background: #e2e8f0; color: #334155; }
+    .row { display: flex; align-items: flex-end; gap: 8px; }
+    .row.mine { flex-direction: row-reverse; }
+    .avatar { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #ec4899, #8b5cf6); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 13px; flex-shrink: 0; }
+    .row.mine .avatar { background: linear-gradient(135deg, #06b6d4, #2563eb); }
+    .bubble { max-width: 75%; padding: 9px 13px; border-radius: 16px; background: rgba(30,41,59,0.88); border: 1px solid rgba(255,255,255,0.12); border-bottom-left-radius: 4px; }
+    body.theme-light .bubble { background: #fff; color: #0f172a; border-color: #e2e8f0; }
+    .row.mine .bubble { background: linear-gradient(135deg, #2563eb, #7c3aed); color: #fff; border: none; border-bottom-left-radius: 16px; border-bottom-right-radius: 4px; }
+    .quote { background: rgba(0,0,0,0.25); border-left: 3px solid #38bdf8; padding: 3px 7px; border-radius: 5px; font-size: 11px; margin-bottom: 5px; }
+    .meta { font-size: 10px; opacity: 0.75; margin-bottom: 3px; }
+    .orig { font-size: 15px; line-height: 1.4; word-wrap: break-word; }
+    .chat-img { max-width: 230px; max-height: 230px; border-radius: 10px; margin-top: 5px; cursor: pointer; display: block; }
+    audio { max-width: 220px; height: 34px; margin-top: 5px; }
+    .trans { margin-top: 6px; padding: 6px 9px; border-radius: 9px; background: rgba(0,0,0,0.28); border-left: 3px solid #38bdf8; font-size: 13px; color: #7dd3fc; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    body.theme-light .trans { background: #f0f9ff; color: #0369a1; }
+    .row.mine .trans { border-left-color: #fde047; color: #fef08a; }
+    .acts { display: flex; gap: 5px; margin-top: 5px; align-items: center; flex-wrap: wrap; }
+    .act { background: rgba(255,255,255,0.12); border: none; color: inherit; padding: 2px 6px; border-radius: 7px; font-size: 11px; cursor: pointer; }
+    .pill { background: rgba(0,0,0,0.25); padding: 1px 5px; border-radius: 8px; font-size: 11px; }
+    #replyBox { display: none; background: rgba(30,41,59,0.95); padding: 5px 15px; font-size: 12px; justify-content: space-between; align-items: center; }
+    body.theme-light #replyBox { background: #e2e8f0; }
+    .picker { display: none; position: absolute; bottom: 70px; left: 15px; width: 265px; max-height: 185px; overflow-y: auto; background: rgba(15,23,42,0.96); border: 1px solid rgba(255,255,255,0.18); border-radius: 14px; padding: 8px; grid-template-columns: repeat(7, 1fr); gap: 5px; z-index: 50; }
+    body.theme-light .picker { background: #fff; border-color: #cbd5e1; }
+    .picker.open { display: grid; }
+    .em { font-size: 19px; text-align: center; cursor: pointer; padding: 3px; border-radius: 6px; user-select: none; }
+    .em:hover { background: rgba(255,255,255,0.15); }
+    .footer { background: rgba(15,23,42,0.65); padding: 10px 15px; display: flex; gap: 7px; align-items: center; border-top: 1px solid rgba(255,255,255,0.12); }
+    body.theme-light .footer { background: #fff; border-color: #e2e8f0; }
+    .c-btn { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.18); width: 36px; height: 36px; border-radius: 50%; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    body.theme-light .c-btn { background: #f1f5f9; border-color: #cbd5e1; }
+    .c-btn.rec { background: #ef4444; color: #fff; }
+    #msgInput { flex: 1; padding: 10px 14px; border-radius: 20px; font-size: 14px; }
+    #sendBtn { background: linear-gradient(135deg, #06b6d4, #3b82f6); color: #fff; border: none; padding: 10px 18px; border-radius: 20px; font-weight: bold; cursor: pointer; }
+  </style>
+</head>
+<body class="theme-aurora">
+  <div class="app">
+    <div class="header">
+      <div class="brand"><span class="dot"></span> Global Chat <span class="badge" id="onlineCount">1 Online</span></div>
+      <div class="controls">
+        <input type="text" id="username" placeholder="Name...">
+        <input type="text" id="roomInput" placeholder="Room..." value="General">
+        <button class="btn" id="joinBtn">Join</button>
+        <select id="myLang">
+          <option value="ar">Arabic (AR)</option>
+          <option value="ar-ma">Arabic - Morocco</option>
+          <option value="ar-tn">Arabic - Tunisia</option>
+          <option value="ar-sa">Arabic - Saudi</option>
+          <option value="it">Italian (IT)</option>
+          <option value="en">English (EN)</option>
+          <option value="fr">French (FR)</option>
+          <option value="es">Spanish (ES)</option>
+          <option value="de">German (DE)</option>
+          <option value="pt">Portuguese (PT)</option>
+          <option value="ru">Russian (RU)</option>
+          <option value="zh-CN">Chinese (ZH)</option>
+          <option value="ja">Japanese (JA)</option>
+          <option value="ko">Korean (KO)</option>
+          <option value="tr">Turkish (TR)</option>
+          <option value="hi">Hindi (HI)</option>
+          <option value="ur">Urdu (UR)</option>
+          <option value="fa">Persian (FA)</option>
+          <option value="nl">Dutch (NL)</option>
+          <option value="pl">Polish (PL)</option>
+          <option value="sv">Swedish (SV)</option>
+          <option value="uk">Ukrainian (UK)</option>
+          <option value="el">Greek (EL)</option>
+          <option value="id">Indonesian (ID)</option>
+          <option value="vi">Vietnamese (VI)</option>
+          <option value="th">Thai (TH)</option>
+          <option value="sw">Swahili (SW)</option>
+        </select>
+        <button class="btn" id="themeBtn" title="Theme">🎨</button>
+        <button class="btn" id="soundBtn" title="Sound">🔔</button>
+        <button class="btn" id="clearBtn" title="Clear">🗑️</button>
+      </div>
+    </div>
+    <div class="sub-bar">
+      <div>Games:
+        <button class="g-btn" onclick="playGame('dice')">🎲 Dice</button>
+        <button class="g-btn" onclick="playGame('coin')">🪙 Coin</button>
+        <button class="g-btn" onclick="playGame('trivia')">🧠 Trivia</button>
+      </div>
+      <div id="typing"></div>
+    </div>
+    <div id="chat"></div>
+    <div id="replyBox"><span id="replyText"></span><button class="act" onclick="cancelReply()">✖️</button></div>
+    <div class="picker" id="emojiPicker"></div>
+    <div class="footer">
+      <button class="c-btn" id="emojiBtn">😊</button>
+      <button class="c-btn" id="imgBtn">📷</button>
+      <input type="file" id="imgInput" accept="image/*" style="display:none">
+      <button class="c-btn" id="micBtn">🎤</button>
+      <input type="text" id="msgInput" placeholder="Write a message in any language...">
+      <button id="sendBtn">Send ➤</button>
+    </div>
+  </div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io();
+    const myId = Math.random().toString(36).substring(2, 9);
+    const chat = document.getElementById('chat');
+    const msgInput = document.getElementById('msgInput');
+    const usernameInput = document.getElementById('username');
+    const roomInput = document.getElementById('roomInput');
+    const langSelect = document.getElementById('myLang');
+
+    let soundOn = true, replyTo = null, typingTimer = null;
+    usernameInput.value = localStorage.getItem('chat_user') || 'User_' + myId.slice(0, 3);
+    langSelect.value = localStorage.getItem('chat_lang') || 'ar';
+    const themes = new Array('theme-aurora', 'theme-sunset', 'theme-light', 'theme-dark');
+    let curTheme = parseInt(localStorage.getItem('chat_theme') || '0', 10);
+    document.body.className = themes.at(curTheme);
+
+    function joinRoom() {
+      const user = usernameInput.value.trim() || 'User';
+      const room = roomInput.value.trim() || 'General';
+      localStorage.setItem('chat_user', user);
+      socket.emit('join_room', { user: user, room: room });
+    }
+    joinRoom();
+    document.getElementById('joinBtn').onclick = () => { chat.innerHTML = ''; joinRoom(); };
+    usernameInput.onchange = () => localStorage.setItem('chat_user', usernameInput.value);
+    langSelect.onchange = () => localStorage.setItem('chat_lang', langSelect.value);
+
+    document.getElementById('themeBtn').onclick = () => {
+      document.body.classList.remove(themes.at(curTheme));
+      curTheme = (curTheme + 1) % themes.length;
+      document.body.classList.add(themes.at(curTheme));
+      localStorage.setItem('chat_theme', curTheme);
+    };
+    document.getElementById('soundBtn').onclick = (e) => { soundOn = !soundOn; e.target.textContent = soundOn ? '🔔' : '🔇'; };
+    document.getElementById('clearBtn').onclick = () => { chat.innerHTML = ''; };
+
+    function beep() {
+      if (!soundOn) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator(), g = ctx.createGain();
+        osc.frequency.value = 600; g.gain.value = 0.05;
+        osc.connect(g); g.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 0.1);
+      } catch (e) {}
+    }
+
+    const picker = document.getElementById('emojiPicker');
+    const emojis = new Array('😀','😂','🤣','😊','😍','🥰','😘','😎','🤩','🥳','😢','😭','😡','😱','👍','👎','👏','🙌','🤝','🙏','💪','✌️','👋','❤️','🧡','💛','💚','💙','💜','🖤','🔥','✨','🌟','🎉','🎁','🌹','☕','🍕','🌍','✈️','⚽','🎵','✅','❌','🇲🇦','🇮🇹','🇸🇦','🇫🇷','🇪🇸');
+    emojis.forEach((em) => {
+      const s = document.createElement('span'); s.className = 'em'; s.textContent = em;
+      s.onclick = () => { msgInput.value += em; msgInput.focus(); };
+      picker.appendChild(s);
+    });
+    document.getElementById('emojiBtn').onclick = (e) => { e.stopPropagation(); picker.classList.toggle('open'); };
+    document.onclick = (e) => { if (!picker.contains(e.target) && e.target.id !== 'emojiBtn') picker.classList.remove('open'); };
+
+    const imgInput = document.getElementById('imgInput');
+    document.getElementById('imgBtn').onclick = () => imgInput.click();
+    imgInput.onchange = (e) => {
+      const file = e.target.files.item(0); if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement('canvas'), maxW = 550;
+          const sc = img.width > maxW ? maxW / img.width : 1;
+          c.width = img.width * sc; c.height = img.height * sc;
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          emitMsg('image', c.toDataURL('image/jpeg', 0.75));
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file); imgInput.value = '';
+    };
+
+    let recorder = null, chunks = new Array();
+    const micBtn = document.getElementById('micBtn');
+    micBtn.onclick = async () => {
+      if (recorder && recorder.state === 'recording') { recorder.stop(); micBtn.classList.remove('rec'); return; }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        recorder = new MediaRecorder(stream); chunks = new Array();
+        recorder.ondataavailable = (e) => chunks.push(e.data);
+        recorder.onstop = () => {
+          const reader = new FileReader();
+          reader.onloadend = () => emitMsg('audio', reader.result);
+          reader.readAsDataURL(new Blob(chunks, { type: 'audio/webm' }));
+          stream.getTracks().forEach((t) => t.stop());
+        };
+        recorder.start(); micBtn.classList.add('rec');
+      } catch (e) { alert('Microphone unavailable'); }
+    };
+
+    const dialects = new Array(new Array('هانيا','بخير'), new Array('هانية','بخير'), new Array('لاباس','بخير'), new Array('بزاف','كثيرا'), new Array('واخا','حسنا'), new Array('شنو','ماذا'), new Array('فين','أين'), new Array('علاش','لماذا'), new Array('دابا','الآن'), new Array('مزيان','جيد'), new Array('خويا','أخي'), new Array('ختي','أختي'), new Array('ولد خالتي','ابن خالتي'));
+    function fixDialect(t) { dialects.forEach((p) => { t = t.split(p.at(0)).join(p.at(1)); }); return t; }
+
+    function emitMsg(type, content) {
+      socket.emit('send_message', { msgId: 'm_' + Math.random().toString(36).substring(2, 9), senderId: myId, user: usernameInput.value.trim() || 'User', type: type, text: content, lang: langSelect.value, replyTo: replyTo });
+      cancelReply();
+    }
+    function sendText() { const t = msgInput.value.trim(); if (!t) return; emitMsg('text', t); msgInput.value = ''; picker.classList.remove('open'); }
+    document.getElementById('sendBtn').onclick = sendText;
+    msgInput.onkeypress = (e) => { if (e.key === 'Enter') sendText(); };
+    msgInput.oninput = () => {
+      socket.emit('typing', { user: usernameInput.value.trim() || 'User', isTyping: true });
+      clearTimeout(typingTimer);
+      typingTimer = setTimeout(() => socket.emit('typing', { user: usernameInput.value.trim() || 'User', isTyping: false }), 1400);
+    };
+
+    function setReply(u, s) { replyTo = { user: u, snippet: s }; document.getElementById('replyText').textContent = '↩️ ' + u + ': ' + s; document.getElementById('replyBox').style.display = 'flex'; msgInput.focus(); }
+    function cancelReply() { replyTo = null; document.getElementById('replyBox').style.display = 'none'; }
+    function playGame(g) { socket.emit('play_game', { game: g, user: usernameInput.value.trim() || 'User' }); }
+    function reactMsg(id, em) { socket.emit('react_message', { msgId: id, emoji: em }); }
+    function speak(t, l) { if ('speechSynthesis' in window) { const u = new SpeechSynthesisUtterance(t); u.lang = l; window.speechSynthesis.speak(u); } }
+
+    socket.on('room_users', (c) => { document.getElementById('onlineCount').textContent = c + ' Online'; });
+    socket.on('system_msg', (t) => { const d = document.createElement('div'); d.className = 'sys'; d.textContent = t; chat.appendChild(d); chat.scrollTop = chat.scrollHeight; });
+    socket.on('user_typing', (d) => { document.getElementById('typing').textContent = d.isTyping ? d.user + ' typing...' : ''; });
+    socket.on('message_reacted', (d) => { const b = document.getElementById('r_' + d.msgId); if (b) { const p = document.createElement('span'); p.className = 'pill'; p.textContent = d.emoji; b.appendChild(p); } });
+
+    socket.on('receive_message', async (data) => {
+      const target = langSelect.value, isMine = data.senderId === myId;
+      if (!isMine) beep();
+      let trans = '';
+      if (data.type === 'text' && data.lang !== target && !isMine) {
+        try {
+          const clean = data.lang.startsWith('ar') ? fixDialect(data.text) : data.text;
+          const url = 'https://' + 'api.mymemory.translated.net' + '/get?q=' + encodeURIComponent(clean) + '&langpair=' + data.lang + '|' + target;
+          const res = await fetch(url); const json = await res.json();
+          trans = json.responseData.translatedText;
+        } catch (e) { trans = 'Translation failed'; }
+      }
+
+      const row = document.createElement('div'); row.className = 'row' + (isMine ? ' mine' : '');
+      const av = document.createElement('div'); av.className = 'avatar'; av.textContent = data.user.charAt(0).toUpperCase(); row.appendChild(av);
+      const bub = document.createElement('div'); bub.className = 'bubble';
+
+      if (data.replyTo) { const q = document.createElement('div'); q.className = 'quote'; q.textContent = '↩️ ' + data.replyTo.user + ': ' + data.replyTo.snippet; bub.appendChild(q); }
+      const meta = document.createElement('div'); meta.className = 'meta';
+      meta.textContent = data.user + ' (' + data.lang.toUpperCase() + ') • ' + new Date().toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' }) + (isMine ? ' ✓✓' : '');
+      bub.appendChild(meta);
+
+      if (data.type === 'image') { const im = document.createElement('img'); im.className = 'chat-img'; im.src = data.text; im.onclick = () => window.open(data.text, '_blank'); bub.appendChild(im); }
+      else if (data.type === 'audio') { const au = document.createElement('audio'); au.controls = true; au.src = data.text; bub.appendChild(au); }
+      else { const or = document.createElement('div'); or.className = 'orig'; or.dir = 'auto'; or.textContent = data.text; bub.appendChild(or); }
+
+      if (trans) {
+        const tb = document.createElement('div'); tb.className = 'trans';
+        const sp = document.createElement('span'); sp.dir = 'auto'; sp.textContent = '🌐 ' + trans; tb.appendChild(sp);
+        const tools = document.createElement('div');
+        const cp = document.createElement('button'); cp.className = 'act'; cp.textContent = '📋'; cp.onclick = () => navigator.clipboard.writeText(trans);
+        const sk = document.createElement('button'); sk.className = 'act'; sk.textContent = '🔊'; sk.onclick = () => speak(trans, target);
+        tools.appendChild(cp); tools.appendChild(sk); tb.appendChild(tools); bub.appendChild(tb);
+      }
+
+      const acts = document.createElement('div'); acts.className = 'acts';
+      const rb = document.createElement('button'); rb.className = 'act'; rb.textContent = '↩️';
+      rb.onclick = () => setReply(data.user, data.type === 'text' ? data.text.slice(0, 25) : '(' + data.type + ')');
+      acts.appendChild(rb);
+      new Array('❤️','😂','👍').forEach((em) => { const b = document.createElement('button'); b.className = 'act'; b.textContent = em; b.onclick = () => reactMsg(data.msgId, em); acts.appendChild(b); });
+      const rBar = document.createElement('span'); rBar.id = 'r_' + data.msgId; acts.appendChild(rBar);
+      bub.appendChild(acts); row.appendChild(bub);
+      chat.appendChild(row); chat.scrollTop = chat.scrollHeight;
+    });
+  </script>
+</body>
+</html>
