@@ -2,191 +2,238 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LUXURY GLOBAL CHAT</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#16222a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>NEXA · Future Chat</title>
   <link rel="manifest" href="/manifest.json">
   <script>
-    var s1 = 'https://', s2 = 'cdn.jsdelivr.net', s3 = '/npm/@supabase/', s4 = 'supabase-js@2';
-    document.write('<scr' + 'ipt src="' + s1 + s2 + s3 + s4 + '"></scr' + 'ipt>');
+    var c1 = 'https://', c2 = 'cdn.jsdelivr.net', c3 = '/npm/@supabase/', c4 = 'supabase-js@2';
+    document.write('<scr' + 'ipt src="' + c1 + c2 + c3 + c4 + '"></scr' + 'ipt>');
   </script>
   <style>
-    :root { --bg: #09090b; --card: #121216; --gold: #d4af37; --gold-bright: #f5c542; --white: #fafafa; --muted: #a1a1aa; --border: rgba(212, 175, 55, 0.28); }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
-    body { height: 100vh; background: var(--bg); color: var(--white); display: flex; justify-content: center; align-items: center; overflow: hidden; }
-    .auth-box { width: 100%; max-width: 410px; background: var(--card); border: 1px solid var(--gold); border-radius: 24px; padding: 28px; text-align: center; box-shadow: 0 0 35px rgba(212, 175, 55, 0.15); margin: 15px; }
-    .gold-title { color: var(--gold-bright); font-size: 22px; font-weight: bold; margin-bottom: 6px; }
-    .sub-txt { color: var(--muted); font-size: 13px; margin-bottom: 18px; }
-    .in-box { width: 100%; background: #18181b; color: var(--white); border: 1px solid var(--border); padding: 12px 14px; border-radius: 12px; font-size: 14px; margin-bottom: 11px; outline: none; }
-    .in-box:focus { border-color: var(--gold-bright); }
-    .gold-btn { width: 100%; background: linear-gradient(135deg, #b8860b, #d4af37, #f5c542); color: #09090b; border: none; padding: 12px; border-radius: 12px; font-weight: bold; font-size: 15px; cursor: pointer; }
-    .dark-btn { background: #18181b; color: var(--white); border: 1px solid var(--border); padding: 7px 12px; border-radius: 10px; cursor: pointer; font-size: 12px; }
-    .dark-btn:hover { border-color: var(--gold); color: var(--gold-bright); }
-    .app { display: none; width: 100%; max-width: 520px; height: 100vh; background: var(--bg); border-left: 1px solid var(--border); border-right: 1px solid var(--border); flex-direction: column; position: relative; }
-    @media (min-width: 540px) { .app { height: 95vh; border-radius: 24px; border: 1px solid var(--gold); overflow: hidden; } }
-    .top-bar { background: var(--card); padding: 12px 15px 8px; border-bottom: 1px solid var(--border); }
-    .top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .coin-pill { background: rgba(212, 175, 55, 0.14); border: 1px solid var(--gold); color: var(--gold-bright); padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; }
-    .nav-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-    .tab-item { background: #18181b; border: 1px solid transparent; border-radius: 12px; padding: 8px 4px; text-align: center; cursor: pointer; color: var(--muted); font-size: 11px; font-weight: bold; }
-    .tab-item.active { border-color: var(--gold); color: var(--gold-bright); background: rgba(212, 175, 55, 0.1); }
-    .tab-icon { font-size: 17px; display: block; margin-bottom: 2px; }
-    .main-area { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; }
-    .card-title { color: var(--gold-bright); font-size: 14px; font-weight: bold; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
-    .chat-item { display: flex; justify-content: space-between; align-items: center; padding: 11px; background: #18181b; border-radius: 12px; margin-top: 8px; cursor: pointer; border: 1px solid rgba(255,255,255,0.06); }
-    .chat-item:hover { border-color: var(--gold); }
-    .online-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; display: inline-block; margin-left: 6px; }
+    :root {
+      --bg-grad: radial-gradient(circle at 15% 15%, #1e323d 0%, #181a29 48%, #0e1017 100%);
+      --glass: rgba(255, 255, 255, 0.055);
+      --glass-hover: rgba(255, 255, 255, 0.09);
+      --glass-deep: rgba(18, 20, 32, 0.88);
+      --cyan: #5eead4;
+      --purple: #a78bfa;
+      --aura: linear-gradient(135deg, rgba(94, 234, 212, 0.24), rgba(167, 139, 250, 0.24));
+      --btn-grad: linear-gradient(135deg, #2dd4bf, #8b5cf6);
+      --white: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { height: 100dvh; background: var(--bg-grad); color: var(--white); display: flex; justify-content: center; align-items: center; overflow: hidden; }
+    .auth-box { width: 100%; max-width: 400px; background: var(--glass-deep); backdrop-filter: blur(28px); border: 1px solid var(--border); border-radius: 32px; padding: 30px 24px; text-align: center; box-shadow: 0 25px 60px rgba(0,0,0,0.65); margin: 16px; }
+    .nx-logo { width: 70px; height: 70px; margin: 0 auto 12px; border-radius: 24px; background: var(--aura); border: 1px solid rgba(94, 234, 212, 0.45); display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 900; color: #fff; box-shadow: 0 0 32px rgba(94, 234, 212, 0.25); }
+    .nx-title { font-size: 25px; font-weight: 800; letter-spacing: 2.5px; background: linear-gradient(90deg, #ffffff, #99f6e4, #ddd6fe); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 6px; }
+    .sub-txt { color: var(--muted); font-size: 13px; margin-bottom: 16px; line-height: 1.5; }
+    .auth-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: rgba(255,255,255,0.05); padding: 4px; border-radius: 14px; margin-bottom: 14px; border: 1px solid var(--border); }
+    .sw-btn { padding: 8px; border-radius: 10px; border: none; background: transparent; color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer; }
+    .sw-btn.active { background: var(--aura); color: #fff; border: 1px solid rgba(94, 234, 212, 0.45); }
+    .in-box { width: 100%; background: rgba(255, 255, 255, 0.06); color: var(--white); border: 1px solid var(--border); padding: 12px 15px; border-radius: 15px; font-size: 14px; margin-bottom: 11px; outline: none; }
+    .in-box:focus { border-color: var(--cyan); }
+    .nx-btn { width: 100%; background: var(--btn-grad); color: #09090b; border: none; padding: 13px 18px; border-radius: 16px; font-weight: 700; font-size: 14px; cursor: pointer; }
+    .glass-btn { background: var(--glass); backdrop-filter: blur(12px); color: var(--white); border: 1px solid var(--border); padding: 7px 12px; border-radius: 13px; cursor: pointer; font-size: 12px; }
+    .app { display: none; width: 100%; max-width: 460px; height: 100dvh; background: var(--bg-grad); flex-direction: column; position: relative; overflow: hidden; }
+    @media (min-width: 480px) { .app { height: 94dvh; border-radius: 34px; border: 1px solid rgba(255,255,255,0.16); } }
+    .top-bar { padding: 14px 16px 8px; flex-shrink: 0; }
+    .top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .brand-badge { display: flex; align-items: center; gap: 10px; }
+    .mini-nx { width: 38px; height: 38px; border-radius: 13px; background: var(--aura); border: 1px solid rgba(94,234,212,0.45); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 14px; color: #fff; }
+    .coin-pill { background: var(--glass); border: 1px solid var(--border); color: var(--cyan); padding: 5px 11px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+    .nav-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .tab-item { background: var(--glass); border: 1px solid var(--border); border-radius: 18px; padding: 10px 4px; text-align: center; cursor: pointer; color: var(--muted); font-size: 12px; font-weight: 700; }
+    .tab-item.active { background: var(--aura); border-color: rgba(94, 234, 212, 0.6); color: #fff; box-shadow: 0 0 24px rgba(94, 234, 212, 0.25); }
+    .tab-icon { font-size: 18px; display: block; margin-bottom: 3px; }
+    .main-area { flex: 1; overflow-y: auto; padding: 10px 16px; display: flex; flex-direction: column; gap: 12px; }
+    .card { background: var(--glass); backdrop-filter: blur(22px); border: 1px solid var(--border); border-radius: 22px; padding: 15px; }
+    .card-title { color: #f1f5f9; font-size: 14px; font-weight: 700; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .chat-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: rgba(255,255,255,0.045); border-radius: 18px; margin-top: 8px; cursor: pointer; border: 1px solid rgba(255,255,255,0.08); }
+    .online-dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; display: inline-block; margin-left: 8px; }
     #chatScreen { display: none; flex: 1; flex-direction: column; overflow: hidden; }
-    .chat-head { background: var(--card); padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); }
-    .sub-tools { background: #141418; padding: 5px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 11px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .chat-head { background: rgba(20, 22, 34, 0.85); padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+    .sub-tools { background: rgba(0,0,0,0.25); padding: 6px 14px; display: flex; justify-content: space-between; align-items: center; font-size: 11px; flex-shrink: 0; }
     #messages { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
-    .msg-row { display: flex; flex-direction: column; max-width: 78%; align-self: flex-start; }
+    .msg-row { display: flex; flex-direction: column; max-width: 80%; align-self: flex-start; }
     .msg-row.mine { align-self: flex-end; }
-    .bubble { background: #18181b; border: 1px solid var(--border); padding: 9px 13px; border-radius: 16px; border-bottom-right-radius: 4px; color: var(--white); }
-    .msg-row.mine .bubble { background: linear-gradient(135deg, #272213, #3b3114); border-color: var(--gold); border-bottom-right-radius: 16px; border-bottom-left-radius: 4px; }
-    .trans-txt { margin-top: 6px; padding-top: 5px; border-top: 1px solid rgba(212,175,55,0.25); color: var(--gold-bright); font-size: 13px; }
+    .bubble { background: rgba(255,255,255,0.07); border: 1px solid var(--border); padding: 10px 14px; border-radius: 18px; border-bottom-right-radius: 4px; color: var(--white); }
+    .msg-row.mine .bubble { background: linear-gradient(135deg, rgba(45, 212, 191, 0.24), rgba(139, 92, 246, 0.32)); border-color: rgba(94, 234, 212, 0.45); border-bottom-right-radius: 18px; border-bottom-left-radius: 4px; }
+    .trans-txt { margin-top: 6px; padding-top: 5px; border-top: 1px solid rgba(255,255,255,0.12); color: var(--cyan); font-size: 13px; }
     .msg-foot { display: flex; gap: 6px; font-size: 10px; color: var(--muted); margin-top: 4px; align-items: center; }
-    .chat-input-bar { background: var(--card); padding: 10px 12px; display: flex; gap: 6px; align-items: center; border-top: 1px solid var(--border); }
-    .circle-btn { width: 34px; height: 34px; border-radius: 50%; background: #18181b; border: 1px solid var(--border); color: var(--gold-bright); cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .circle-btn.rec { background: #dc2626; color: #fff; }
-    #msgInput { flex: 1; background: #18181b; border: 1px solid var(--border); color: var(--white); padding: 9px 13px; border-radius: 20px; outline: none; font-size: 13px; }
-    .reel-card { background: #000; border: 1px solid var(--gold); border-radius: 18px; padding: 16px; min-height: 290px; display: flex; flex-direction: column; justify-content: space-between; }
-    .media-preview { width: 100%; max-height: 240px; object-fit: cover; border-radius: 12px; margin: 8px 0; }
-    .action-strip { display: flex; justify-content: space-around; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.08); margin-top: 8px; }
-    .bottom-bar { background: var(--card); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px 4px; text-align: center; }
+    .chat-input-bar { background: rgba(20, 22, 34, 0.94); padding: 10px 12px 18px; display: flex; gap: 7px; align-items: center; border-top: 1px solid var(--border); flex-shrink: 0; }
+    .circle-btn { width: 36px; height: 36px; border-radius: 50%; background: var(--glass); border: 1px solid var(--border); color: var(--cyan); cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .circle-btn.rec { background: #ef4444; color: #fff; }
+    #msgInput { flex: 1; background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: var(--white); padding: 10px 15px; border-radius: 22px; outline: none; font-size: 13px; }
+    .reel-card { background: linear-gradient(160deg, rgba(94,234,212,0.08), rgba(167,139,250,0.08)); border: 1px solid rgba(167, 139, 250, 0.35); border-radius: 24px; padding: 16px; min-height: 250px; display: flex; flex-direction: column; justify-content: space-between; }
+    .live-card { background: linear-gradient(160deg, rgba(244,63,94,0.12), rgba(139,92,246,0.1)); border: 1px solid rgba(244, 63, 94, 0.4); border-radius: 22px; padding: 15px; }
+    .shop-card { background: linear-gradient(160deg, rgba(45,212,191,0.08), rgba(56,189,248,0.08)); border: 1px solid rgba(94, 234, 212, 0.35); border-radius: 22px; padding: 15px; }
+    .media-preview { width: 100%; max-height: 230px; object-fit: cover; border-radius: 16px; margin: 10px 0; border: 1px solid var(--border); }
+    .action-strip { display: flex; justify-content: space-around; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.08); margin-top: 10px; }
+    .bottom-bar { background: rgba(22, 24, 36, 0.94); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px 6px 16px; text-align: center; align-items: center; flex-shrink: 0; }
     .b-item { color: var(--muted); font-size: 11px; cursor: pointer; }
-    .b-item.active { color: var(--gold-bright); font-weight: bold; }
-    .b-plus { background: var(--gold); color: #09090b; width: 36px; height: 36px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; font-weight: bold; }
-    .modal { display: none; position: absolute; inset: 0; background: rgba(0,0,0,0.88); z-index: 60; justify-content: center; align-items: center; padding: 16px; }
-    .modal-box { background: var(--card); border: 1px solid var(--gold); border-radius: 20px; padding: 20px; width: 100%; max-width: 380px; }
-    .gift-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 12px 0; }
-    .gift-item { background: #18181b; border: 1px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; cursor: pointer; }
-    .gift-item:hover { border-color: var(--gold-bright); }
-    .switch-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 13px; }
-    video { width: 100%; border-radius: 12px; background: #000; border: 1px solid var(--gold); margin-top: 6px; max-height: 180px; }
+    .b-item.active { color: #fff; font-weight: 700; text-shadow: 0 0 12px var(--cyan); }
+    .b-plus { background: var(--btn-grad); color: #09090b; width: 42px; height: 42px; border-radius: 16px; display: inline-flex; align-items: center; justify-content: center; font-size: 20px; font-weight: bold; }
+    .modal { display: none; position: absolute; inset: 0; background: rgba(10, 12, 20, 0.85); backdrop-filter: blur(14px); z-index: 60; justify-content: center; align-items: center; padding: 16px; }
+    .modal-box { background: #1a1c29; border: 1px solid var(--border); border-radius: 26px; padding: 22px; width: 100%; max-width: 380px; }
+    .gift-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 14px 0; }
+    .gift-item { background: var(--glass); border: 1px solid var(--border); border-radius: 16px; padding: 12px; text-align: center; cursor: pointer; }.switch-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.07); font-size: 13px; }
+    video { width: 100%; border-radius: 16px; background: #000; border: 1px solid var(--cyan); margin-top: 8px; max-height: 180px; }
   </style>
 </head>
-<body>
+    <body>
   <div class="auth-box" id="authBox">
-    <div style="font-size:44px; margin-bottom:8px;">👑</div>
-    <div class="gold-title">LUXURY GLOBAL CHAT</div>
-    <div class="sub-txt">منصتك الخاصة للدردشة المترجمة، البث المباشر، والريلز</div>
+    <div class="nx-logo">NX</div>
+    <div class="nx-title">NEXA</div>
+    <div class="sub-txt">تواصل بلا حدود · دردشة مترجمة، ريلز، لايف، وتسوق</div>
+    <div class="auth-switch">
+      <button class="sw-btn active" id="tabPhoneBtn" onclick="setAuthMode('phone')">📱 برقم الهاتف</button>
+      <button class="sw-btn" id="tabEmailBtn" onclick="setAuthMode('email')">📩 بالإيميل</button>
+    </div>
     <input type="text" class="in-box" id="regName" placeholder="اسمك الشخصي">
-    <input type="email" class="in-box" id="regEmail" placeholder="البريد الإلكتروني (example@gmail.com)">
-    <button class="gold-btn" id="loginBtn">إرسال رابط الدخول للإيميل 📩</button>
-    <div id="authStatus" style="color:var(--gold-bright); font-size:12px; margin-top:10px;"></div>
+    <div id="phoneForm">
+      <input type="tel" class="in-box" id="regPhone" dir="ltr" placeholder="+39 333 1234567">
+      <button class="nx-btn" id="sendOtpBtn">إرسال رمز التحقق SMS 📲</button>
+      <div id="otpVerifyBox" style="display:none; margin-top:10px;">
+        <input type="text" class="in-box" id="otpCodeInput" dir="ltr" placeholder="أدخل الرمز المكون من 6 أرقام">
+        <button class="nx-btn" id="verifyOtpBtn">تأكيد ودخول التطبيق ✅</button>
+      </div>
+    </div>
+    <div id="emailForm" style="display:none;">
+      <input type="email" class="in-box" id="regEmail" placeholder="example@gmail.com">
+      <button class="nx-btn" id="loginBtn">إرسال رابط الدخول للإيميل 📩</button>
+    </div>
+    <button class="glass-btn" style="width:100%; margin-top:10px; border-color:var(--cyan); color:var(--cyan);" onclick="triggerInstall()">📲 تثبيت تطبيق NEXA على هاتفك</button>
+    <div id="authStatus" style="color:var(--cyan); font-size:12px; margin-top:10px;"></div>
   </div>
+
   <div class="app" id="mainApp">
     <div class="top-bar" id="topBar">
       <div class="top-row">
-        <strong style="color:var(--gold-bright); font-size:16px;">👑 LUXURY</strong>
-        <div style="display:flex; gap:6px; align-items:center;">
-          <span class="coin-pill" id="coinDisplay">🪙 500</span>
-          <select id="myLang" class="dark-btn">
-            <option value="ar">العربية (AR)</option>
-            <option value="ar-ma">المغربية (MA)</option>
-            <option value="it">Italiano (IT)</option>
-            <option value="en">English (EN)</option>
-            <option value="fr">Français (FR)</option>
-            <option value="es">Español (ES)</option>
+        <div class="brand-badge">
+          <div class="mini-nx">NX</div>
+          <div>
+            <strong style="font-size:17px; letter-spacing:1px;">NEXA</strong>
+            <div style="font-size:10px; color:var(--cyan);">● Future Mode · Active</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:5px; align-items:center;">
+          <button class="glass-btn" onclick="triggerInstall()" title="تثبيت التطبيق">📲</button>
+          <span class="coin-pill" id="coinDisplay">💎 500</span>
+          <select id="myLang" class="glass-btn">
+            <option value="ar">العربية</option>
+            <option value="ar-ma">المغربية</option>
+            <option value="it">Italiano</option>
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+            <option value="es">Español</option>
           </select>
         </div>
       </div>
       <div class="nav-tabs">
-        <div class="tab-item active" onclick="switchTopTab('chats', this)"><span class="tab-icon">💬</span>CHATS</div>
-        <div class="tab-item" onclick="switchTopTab('reels', this)"><span class="tab-icon">🎬</span>REELS</div>
-        <div class="tab-item" onclick="switchTopTab('posts', this)"><span class="tab-icon">📰</span>POSTS</div>
-        <div class="tab-item" onclick="switchTopTab('shop', this)"><span class="tab-icon">🛍️</span>SHOP</div>
+        <div class="tab-item active" onclick="switchTopTab('chats', this)"><span class="tab-icon">💬</span>دردشة</div>
+        <div class="tab-item" onclick="switchTopTab('reels', this)"><span class="tab-icon">🎬</span>ريلز</div>
+        <div class="tab-item" onclick="switchTopTab('live', this)"><span class="tab-icon">🔴</span>لايف</div>
+        <div class="tab-item" onclick="switchTopTab('shop', this)"><span class="tab-icon">🛍️</span>تسوق</div>
       </div>
     </div>
     <div class="main-area" id="mainArea"></div>
+
     <div id="chatScreen">
       <div class="chat-head">
         <div style="display:flex; align-items:center; gap:8px;">
-          <button class="dark-btn" onclick="closeChat()">⬅️</button>
+          <button class="glass-btn" onclick="closeChat()">⬅️</button>
           <div>
-            <strong id="chatPartnerTitle" style="color:var(--gold-bright); font-size:14px;"></strong>
+            <strong id="chatPartnerTitle" style="color:var(--cyan); font-size:14px;"></strong>
             <div id="chatPartnerStatus" style="font-size:11px; color:var(--muted);"></div>
           </div>
         </div>
         <div style="display:flex; gap:5px;">
-          <button class="dark-btn" onclick="startCall(false)" title="مكالمة صوتية">📞</button>
-          <button class="dark-btn" onclick="startCall(true)" title="مكالمة فيديو">📹</button>
-          <button class="dark-btn" onclick="openModal('giftModal')" title="إرسال هدية">🎁</button>
-          <button class="dark-btn" onclick="blockCurrentPartner()" title="حظر">🚫</button>
+          <button class="glass-btn" onclick="startCall(false)" title="مكالمة صوتية">📞</button>
+          <button class="glass-btn" onclick="startCall(true)" title="مكالمة فيديو">📹</button>
+          <button class="glass-btn" onclick="openModal('giftModal')" title="إرسال هدية">🎁</button>
+          <button class="glass-btn" onclick="blockCurrentPartner()" title="حظر">🚫</button>
         </div>
       </div>
       <div class="sub-tools">
         <div>ألعاب:
-          <button class="dark-btn" style="padding:2px 6px;" onclick="playGame('dice')">🎲</button>
-          <button class="dark-btn" style="padding:2px 6px;" onclick="playGame('coin')">🪙</button>
-          <button class="dark-btn" style="padding:2px 6px;" onclick="playGame('trivia')">🧠</button>
+          <button class="glass-btn" style="padding:2px 6px;" onclick="playGame('dice')">🎲</button>
+          <button class="glass-btn" style="padding:2px 6px;" onclick="playGame('coin')">🪙</button>
+          <button class="glass-btn" style="padding:2px 6px;" onclick="playGame('trivia')">🧠</button>
         </div>
-        <div id="typingTxt" style="color:var(--gold-bright);"></div>
+        <div id="typingTxt" style="color:var(--cyan);"></div>
       </div>
       <div id="messages"></div>
       <div class="chat-input-bar">
         <button class="circle-btn" onclick="document.getElementById('imgFile').click()">📷</button>
-        <input type="file" id="imgFile" accept="image/*" style="display:none">
+        <input type="file" id="imgFile" accept="image/*" style="display:none;">
         <button class="circle-btn" id="micBtn">🎤</button>
         <input type="text" id="msgInput" dir="auto" placeholder="اكتب رسالتك الخاصة...">
-        <button class="gold-btn" style="width:auto; padding:9px 15px;" id="sendBtn">إرسال</button>
+        <button class="nx-btn" style="width:auto; padding:9px 16px;" id="sendBtn">إرسال</button>
       </div>
     </div>
+
     <div class="bottom-bar" id="bottomBar">
       <div class="b-item active" onclick="openBottom('explore', this)">🧭<br>إكسبلور</div>
-      <div class="b-item" onclick="openBottom('live', this)">🔴<br>لايفات</div>
+      <div class="b-item" onclick="openBottom('posts', this)">📰<br>منشورات</div>
       <div class="b-item" onclick="openModal('createModal')"><span class="b-plus">+</span></div>
       <div class="b-item" onclick="openBottom('saved', this)">🔖<br>المحفوظات</div>
       <div class="b-item" onclick="openBottom('settings', this)">⚙️<br>الإعدادات</div>
     </div>
+
     <div class="modal" id="createModal">
       <div class="modal-box">
-        <div class="card-title"><span>✨ نشر محتوى جديد</span><button class="dark-btn" onclick="closeModal('createModal')">✖️</button></div>
+        <div class="card-title"><span>✨ نشر محتوى جديد</span><button class="glass-btn" onclick="closeModal('createModal')">✖️</button></div>
         <select id="postCat" class="in-box">
-          <option value="posts">📰 منشور جديد (POST)</option>
-          <option value="reels">🎬 فيديو قصير (REEL)</option>
-          <option value="shop">🛍️ منتج في المتجر (SHOP)</option>
-          <option value="live">🔴 بدء بث مباشر (LIVE)</option>
+          <option value="reels">🎬 فيديو قصير (ريلز)</option>
+          <option value="live">🔴 بدء بث مباشر (لايف)</option>
+          <option value="shop">🛍️ منتج في المتجر (تسوق)</option>
+          <option value="posts">📰 منشور عام</option>
         </select>
         <input type="text" class="in-box" id="postText" placeholder="اكتب الوصف أو عنوان البث...">
         <input type="text" class="in-box" id="postMedia" placeholder="رابط صورة أو فيديو (اختياري)">
-        <input type="text" class="in-box" id="postPrice" placeholder="السعر (للمتجر فقط، مثلاً: 50€)">
-        <button class="gold-btn" onclick="publishContent()">نشر الآن 🚀</button>
+        <input type="text" class="in-box" id="postPrice" placeholder="السعر (للتسوق فقط، مثلاً: 50€)">
+        <button class="nx-btn" onclick="publishContent()">نشر الآن 🚀</button>
       </div>
     </div>
+
     <div class="modal" id="giftModal">
       <div class="modal-box">
-        <div class="card-title"><span>🎁 أرسل هدية فاخرة</span><button class="dark-btn" onclick="closeModal('giftModal')">✖️</button></div>
+        <div class="card-title"><span>🎁 أرسل هدية مستقبلية</span><button class="glass-btn" onclick="closeModal('giftModal')">✖️</button></div>
         <div class="gift-grid">
-          <div class="gift-item" onclick="sendGift('🌹 وردة ذهبية', 10)">🌹 وردة ذهبية<br><strong style="color:var(--gold-bright);">🪙 10</strong></div>
-          <div class="gift-item" onclick="sendGift('☕ قهوة ملكية', 25)">☕ قهوة ملكية<br><strong style="color:var(--gold-bright);">🪙 25</strong></div>
-          <div class="gift-item" onclick="sendGift('🏎‍🟀 سيارة فاخرة', 100)">🏎‍🟀 سيارة فاخرة<br><strong style="color:var(--gold-bright);">🪙 100</strong></div>
-          <div class="gift-item" onclick="sendGift('👑 تاج الإمبراطور', 250)">👑 تاج الإمبراطور<br><strong style="color:var(--gold-bright);">🪙 250</strong></div>
+          <div class="gift-item" onclick="sendGift('💠 جوهرة نيكسا', 10)">💠 جوهرة نيكسا<br><strong style="color:var(--cyan);">💎 10</strong></div>
+          <div class="gift-item" onclick="sendGift('🚀 صاروخ فضائي', 25)">🚀 صاروخ فضائي<br><strong style="color:var(--cyan);">💎 25</strong></div>
+          <div class="gift-item" onclick="sendGift('🛸 مركبة مستقبلية', 100)">🛸 مركبة مستقبلية<br><strong style="color:var(--cyan);">💎 100</strong></div>
+          <div class="gift-item" onclick="sendGift('🌌 مجرة NEXA', 250)">🌌 مجرة NEXA<br><strong style="color:var(--cyan);">💎 250</strong></div>
         </div>
       </div>
     </div>
+
     <div class="modal" id="callModal">
       <div class="modal-box" style="text-align:center;">
         <div class="card-title"><span id="callTitle">📞 مكالمة جارية</span></div>
         <video id="remoteVideo" autoplay playsinline></video>
         <video id="localVideo" autoplay muted playsinline style="max-height:90px; width:120px;"></video>
         <div style="display:flex; gap:10px; justify-content:center; margin-top:12px;">
-          <button class="gold-btn" id="acceptCallBtn" style="display:none; width:auto; padding:8px 18px;" onclick="acceptCall()">رد ✅</button>
-          <button class="dark-btn" style="background:#dc2626; border:none;" onclick="endCall()">إنهاء ❌</button>
+          <button class="nx-btn" id="acceptCallBtn" style="display:none; width:auto; padding:8px 18px;" onclick="acceptCall()">رد ✅</button>
+          <button class="glass-btn" style="background:#ef4444; border:none;" onclick="endCall()">إنهاء ❌</button>
         </div>
       </div>
     </div>
   </div>
-  <script src="/socket.io/socket.io.js"></script>
+<script src="/socket.io/socket.io.js"></script>
   <script>
     var u1 = 'https://', u2 = 'txectwfr', u3 = 'vwhvnqvmddrz', u4 = '.supabase.co';
     var sb = window.supabase.createClient(u1 + u2 + u3 + u4, 'sb_publishable_fWe8uL1iQqhb4YKEoDG-Hw_p9_sqjYX');
     var socket = io();
 
-    var me = { email: '', name: '', coins: 500, hideOnline: false, hideRead: false, blocked: [], following: [] };
-    var onlineEmails = [], activeLives = [], activeRoom = '', currentPartnerEmail = '', currentTab = 'chats';
-    var peerConn = null, localStream = null, incomingOffer = null;
+    var me = { id: '', name: '', coins: 500, hideOnline: false, hideRead: false, blocked: new Array(), following: new Array() };
+    var onlineIds = new Array(), activeLives = new Array(), activeRoom = '', currentPartnerId = '', currentTab = 'chats';
+    var peerConn = null, localStream = null, incomingOffer = null, deferredPrompt = null;
 
     function el(tag, cls, txt) {
       var d = document.createElement(tag);
@@ -195,50 +242,80 @@
       return d;
     }
 
+    function setAuthMode(mode) {
+      document.getElementById('tabPhoneBtn').className = mode === 'phone' ? 'sw-btn active' : 'sw-btn';
+      document.getElementById('tabEmailBtn').className = mode === 'email' ? 'sw-btn active' : 'sw-btn';
+      document.getElementById('phoneForm').style.display = mode === 'phone' ? 'block' : 'none';
+      document.getElementById('emailForm').style.display = mode === 'email' ? 'block' : 'none';
+      document.getElementById('authStatus').textContent = '';
+    }
+
     sb.auth.onAuthStateChange(async function(ev, session) {
       if (session && session.user) {
-        me.email = session.user.email.toLowerCase();
-        me.name = localStorage.getItem('lux_name') || me.email.split('@').at(0);
+        me.id = (session.user.phone || session.user.email || '').toLowerCase();
+        me.name = localStorage.getItem('nx_name') || me.id.split('@').at(0);
         await loadProfile();
         document.getElementById('authBox').style.display = 'none';
         document.getElementById('mainApp').style.display = 'flex';
-        socket.emit('register_presence', { email: me.email, hideOnline: me.hideOnline });
+        socket.emit('register_presence', { email: me.id, hideOnline: me.hideOnline });
         socket.emit('get_lives');
         renderTab('chats');
       }
     });
 
+    document.getElementById('sendOtpBtn').onclick = async function() {
+      var phone = document.getElementById('regPhone').value.trim().replace(/\s+/g, '');
+      var name = document.getElementById('regName').value.trim();
+      if (!phone) return;
+      if (name) localStorage.setItem('nx_name', name);
+      var res = await sb.auth.signInWithOtp({ phone: phone });
+      if (res.error) {
+        document.getElementById('authStatus').textContent = 'تنبيه: ' + res.error.message;
+      } else {
+        document.getElementById('otpVerifyBox').style.display = 'block';
+        document.getElementById('authStatus').textContent = '✅ تم إرسال رمز SMS إلى ' + phone;
+      }
+    };
+
+    document.getElementById('verifyOtpBtn').onclick = async function() {
+      var phone = document.getElementById('regPhone').value.trim().replace(/\s+/g, '');
+      var token = document.getElementById('otpCodeInput').value.trim();
+      if (!phone || !token) return;
+      var res = await sb.auth.verifyOtp({ phone: phone, token: token, type: 'sms' });
+      if (res.error) document.getElementById('authStatus').textContent = 'خطأ: ' + res.error.message;
+    };
+
     document.getElementById('loginBtn').onclick = async function() {
       var email = document.getElementById('regEmail').value.trim().toLowerCase();
       var name = document.getElementById('regName').value.trim();
       if (!email) return;
-      if (name) localStorage.setItem('lux_name', name);
+      if (name) localStorage.setItem('nx_name', name);
       var res = await sb.auth.signInWithOtp({ email: email, options: { emailRedirectTo: window.location.origin } });
       document.getElementById('authStatus').textContent = res.error ? res.error.message : '✅ تم إرسال رابط الدخول إلى بريدك الإلكتروني!';
     };
 
     async function loadProfile() {
-      var res = await sb.from('profiles').select('*').eq('email', me.email).single();
+      var res = await sb.from('profiles').select('*').eq('email', me.id).single();
       if (res.data) {
         me.name = res.data.display_name || me.name;
         me.coins = res.data.coins !== null ? res.data.coins : 500;
         me.hideOnline = !!res.data.hide_online;
         me.hideRead = !!res.data.hide_read;
-        me.blocked = res.data.blocked_emails || [];
-        me.following = res.data.following_emails || [];
+        me.blocked = res.data.blocked_emails || new Array();
+        me.following = res.data.following_emails || new Array();
       } else {
-        await sb.from('profiles').insert({ email: me.email, display_name: me.name, coins: 500 });
+        await sb.from('profiles').insert({ email: me.id, display_name: me.name, coins: 500 });
       }
-      document.getElementById('coinDisplay').textContent = '🪙 ' + me.coins;
+      document.getElementById('coinDisplay').textContent = '💎 ' + me.coins;
     }
 
     async function syncProfile() {
       await sb.from('profiles').update({
         display_name: me.name, coins: me.coins, hide_online: me.hideOnline,
         hide_read: me.hideRead, blocked_emails: me.blocked, following_emails: me.following
-      }).eq('email', me.email);
-      document.getElementById('coinDisplay').textContent = '🪙 ' + me.coins;
-      socket.emit('register_presence', { email: me.email, hideOnline: me.hideOnline });
+      }).eq('email', me.id);
+      document.getElementById('coinDisplay').textContent = '💎 ' + me.coins;
+      socket.emit('register_presence', { email: me.id, hideOnline: me.hideOnline });
     }
 
     function openModal(id) { document.getElementById(id).style.display = 'flex'; }
@@ -256,28 +333,44 @@
       closeChat();
       document.querySelectorAll('.b-item').forEach(function(b) { b.classList.remove('active'); });
       if (bEl) bEl.classList.add('active');
-      renderTab(sec === 'explore' ? 'reels' : sec);
+      currentTab = sec === 'explore' ? 'reels' : sec;
+      renderTab(currentTab);
     }
-
     async function renderTab(tab) {
       var area = document.getElementById('mainArea');
       area.innerHTML = '';
 
       if (tab === 'chats') {
         var c1 = el('div', 'card');
-        c1.appendChild(el('div', 'card-title', '👤 محادثة خاصة (1 ضد 1)'));
-        var r1 = el('div'); r1.style.cssText = 'display:flex; gap:6px;';
-        var inDm = el('input', 'in-box'); inDm.type = 'email'; inDm.placeholder = 'إيميل صديقك...'; inDm.style.margin = '0';
-        var btnDm = el('button', 'gold-btn', 'دردشة'); btnDm.style.cssText = 'width:auto; padding:0 16px;';
-        btnDm.onclick = function() { var f = inDm.value.trim().toLowerCase(); if (f && f !== me.email) quickDM(f); };
-        r1.appendChild(inDm); r1.appendChild(btnDm); c1.appendChild(r1); area.appendChild(c1);
+        c1.appendChild(el('div', 'card-title', '👤 محادثة خاصة (برقم الهاتف أو الإيميل)'));
+        var r1 = el('div');
+        r1.style.cssText = 'display:flex; gap:6px;';
+        var inDm = el('input', 'in-box');
+        inDm.placeholder = '+39 333... أو إيميل صديقك';
+        inDm.style.margin = '0';
+        var btnDm = el('button', 'nx-btn', 'دردشة');
+        btnDm.style.cssText = 'width:auto; padding:0 16px;';
+        btnDm.onclick = function() {
+          var f = inDm.value.trim().toLowerCase().replace(/\s+/g, '');
+          if (f && f !== me.id) quickDM(f);
+        };
+        r1.appendChild(inDm);
+        r1.appendChild(btnDm);
+        c1.appendChild(r1);
+        area.appendChild(c1);
 
         var c2 = el('div', 'card');
         c2.appendChild(el('div', 'card-title', '👥 مجموعة خاصة مغلقة'));
-        var r2 = el('div'); r2.style.cssText = 'display:flex; gap:6px;';
-        var inGn = el('input', 'in-box'); inGn.placeholder = 'اسم المجموعة'; inGn.style.margin = '0';
-        var inGp = el('input', 'in-box'); inGp.placeholder = 'الرمز السري'; inGp.style.margin = '0';
-        var btnGr = el('button', 'gold-btn', 'دخول'); btnGr.style.cssText = 'width:auto; padding:0 14px;';
+        var r2 = el('div');
+        r2.style.cssText = 'display:flex; gap:6px;';
+        var inGn = el('input', 'in-box');
+        inGn.placeholder = 'اسم المجموعة';
+        inGn.style.margin = '0';
+        var inGp = el('input', 'in-box');
+        inGp.placeholder = 'الرمز السري';
+        inGp.style.margin = '0';
+        var btnGr = el('button', 'nx-btn', 'دخول');
+        btnGr.style.cssText = 'width:auto; padding:0 14px;';
         btnGr.onclick = function() {
           var n = inGn.value.trim(), p = inGp.value.trim();
           if (!n || !p) return;
@@ -285,13 +378,17 @@
           saveChat('👥 ' + n, roomId, '');
           openChat('👥 ' + n, roomId, '');
         };
-        r2.appendChild(inGn); r2.appendChild(inGp); r2.appendChild(btnGr); c2.appendChild(r2); area.appendChild(c2);
+        r2.appendChild(inGn);
+        r2.appendChild(inGp);
+        r2.appendChild(btnGr);
+        c2.appendChild(r2);
+        area.appendChild(c2);
 
         var c3 = el('div', 'card');
         c3.appendChild(el('div', 'card-title', '📌 محادثاتك الخاصة'));
-        var list = JSON.parse(localStorage.getItem('lux_chats_' + me.email) || '[]');
+        var list = JSON.parse(localStorage.getItem('nx_chats_' + me.id) || '[]');
         if (!list.length) {
-          var emptyP = el('p', '', 'ابدأ أول محادثة خاصة بالأعلى');
+          var emptyP = el('p', '', 'ابدأ أول محادثة خاصة بالأعلى برقم الهاتف أو الإيميل');
           emptyP.style.cssText = 'font-size:12px; color:var(--muted);';
           c3.appendChild(emptyP);
         }
@@ -299,19 +396,47 @@
           if (me.blocked.indexOf(c.partner) !== -1) return;
           var item = el('div', 'chat-item');
           var left = el('span');
-          if (c.partner && onlineEmails.indexOf(c.partner) !== -1) left.appendChild(el('span', 'online-dot'));
+          if (c.partner && onlineIds.indexOf(c.partner) !== -1) left.appendChild(el('span', 'online-dot'));
           left.appendChild(document.createTextNode(c.title));
-          var right = el('span', '', 'فتح ➔'); right.style.cssText = 'color:var(--gold-bright); font-size:12px;';
-          item.appendChild(left); item.appendChild(right);
+          var right = el('span', '', 'فتح ➔');
+          right.style.cssText = 'color:var(--cyan); font-size:12px;';
+          item.appendChild(left);
+          item.appendChild(right);
           item.onclick = function() { openChat(c.title, c.roomId, c.partner); };
           c3.appendChild(item);
         });
         area.appendChild(c3);
       }
 
+      if (tab === 'live') {
+        var lc = el('div', 'live-card');
+        lc.appendChild(el('div', 'card-title', '🔴 البثوث المباشرة الآن'));
+        var startL = el('button', 'nx-btn', '+ ابدأ بثاً مباشراً الآن');
+        startL.onclick = function() {
+          document.getElementById('postCat').value = 'live';
+          openModal('createModal');
+        };
+        lc.appendChild(startL);
+        if (!activeLives.length) {
+          var noL = el('p', '', 'لا يوجد بث مباشر حالياً · كن أول من يبث!');
+          noL.style.cssText = 'font-size:12px; color:var(--muted); margin-top:12px; text-align:center;';
+          lc.appendChild(noL);
+        }
+        activeLives.forEach(function(l) {
+          var item = el('div', 'chat-item');
+          item.appendChild(el('span', '', '🔴 ' + l.hostName + ': ' + l.title));
+          var jn = el('span', '', 'انضمام ➔');
+          jn.style.cssText = 'color:var(--cyan); font-size:12px;';
+          item.appendChild(jn);
+          item.onclick = function() { openChat('🔴 لايف: ' + l.hostName, l.roomId, l.hostEmail); };
+          lc.appendChild(item);
+        });
+        area.appendChild(lc);
+      }
+
       if (tab === 'reels' || tab === 'posts' || tab === 'shop') {
         var res = await sb.from('posts').select('*').eq('category', tab).order('created_at', { ascending: false });
-        var data = res.data || [];
+        var data = res.data || new Array();
         if (!data.length) {
           var emp = el('div', 'card', 'لا يوجد محتوى هنا بعد. اضغط على زر + بالأسفل للنشر!');
           emp.style.cssText = 'text-align:center; color:var(--muted);';
@@ -320,37 +445,51 @@
         }
         data.forEach(function(p) {
           if (me.blocked.indexOf(p.author_email) !== -1) return;
-          var card = el('div', tab === 'reels' ? 'reel-card' : 'card');
+          var cardClass = tab === 'reels' ? 'reel-card' : (tab === 'shop' ? 'shop-card' : 'card');
+          var card = el('div', cardClass);
           var head = el('div', 'card-title');
-          head.appendChild(el('span', '', '👑 ' + p.author_name));
-          if (p.author_email !== me.email) {
+          head.appendChild(el('span', '', '💠 ' + p.author_name));
+          if (p.author_email !== me.id) {
             var isSub = me.following.indexOf(p.author_email) !== -1;
-            var fBtn = el('button', 'dark-btn', isSub ? '✓ مشترك' : '+ اشتراك');
+            var fBtn = el('button', 'glass-btn', isSub ? '✓ مشترك' : '+ اشتراك');
             fBtn.onclick = function() { toggleFollow(p.author_email); };
             head.appendChild(fBtn);
           } else {
-            var dBtn = el('button', 'dark-btn', '🗑️ حذف');
+            var dBtn = el('button', 'glass-btn', '🗑️ حذف');
             dBtn.onclick = function() { deletePost(p.id); };
             head.appendChild(dBtn);
           }
           card.appendChild(head);
 
-          var bodyP = el('p', '', p.content); bodyP.style.cssText = 'font-size:14px; line-height:1.5;';
+          var bodyP = el('p', '', p.content);
+          bodyP.style.cssText = 'font-size:14px; line-height:1.5;';
           card.appendChild(bodyP);
-          if (p.media_url) { var im = el('img', 'media-preview'); im.src = p.media_url; card.appendChild(im); }
+          if (p.media_url) {
+            var im = el('img', 'media-preview');
+            im.src = p.media_url;
+            card.appendChild(im);
+          }
           if (p.price) {
             var pr = el('div', '', 'السعر: ' + p.price);
-            pr.style.cssText = 'color:var(--gold-bright); font-weight:bold; margin-top:6px;';
+            pr.style.cssText = 'color:var(--cyan); font-weight:bold; margin-top:6px;';
             card.appendChild(pr);
           }
 
           var strip = el('div', 'action-strip');
-          var lk = el('button', 'dark-btn', '❤️ ' + p.likes); lk.onclick = function() { likePost(p.id, p.likes); };
-          var sv = el('button', 'dark-btn', '🔖 حفظ'); sv.onclick = function() { savePost(p.id, p.content.slice(0, 25)); };
-          var sh = el('button', 'dark-btn', '↗️ مشاركة'); sh.onclick = function() { navigator.clipboard.writeText(window.location.href); alert('تم نسخ الرابط'); };
-          strip.appendChild(lk); strip.appendChild(sv); strip.appendChild(sh);
-          if (tab === 'shop' && p.author_email !== me.email) {
-            var dmB = el('button', 'gold-btn', '💬 تواصل');
+          var lk = el('button', 'glass-btn', '❤️ ' + p.likes);
+          lk.onclick = function() { likePost(p.id, p.likes); };
+          var sv = el('button', 'glass-btn', '🔖 حفظ');
+          sv.onclick = function() { savePost(p.id, p.content.slice(0, 25)); };
+          var sh = el('button', 'glass-btn', '↗️ مشاركة');
+          sh.onclick = function() {
+            navigator.clipboard.writeText(window.location.href);
+            alert('تم نسخ الرابط');
+          };
+          strip.appendChild(lk);
+          strip.appendChild(sv);
+          strip.appendChild(sh);
+          if (tab === 'shop' && p.author_email !== me.id) {
+            var dmB = el('button', 'nx-btn', '💬 شراء وتواصل');
             dmB.style.cssText = 'width:auto; padding:5px 10px; font-size:11px;';
             dmB.onclick = function() { quickDM(p.author_email); };
             strip.appendChild(dmB);
@@ -360,73 +499,68 @@
         });
       }
 
-      if (tab === 'live') {
-        var lc = el('div', 'card');
-        lc.appendChild(el('div', 'card-title', '🔴 البثوث المباشرة الآن'));
-        var startL = el('button', 'gold-btn', '+ ابدأ بثاً مباشراً الآن');
-        startL.onclick = function() { openModal('createModal'); };
-        lc.appendChild(startL);
-        if (!activeLives.length) {
-          var noL = el('p', '', 'لا يوجد بث مباشر حالياً'); noL.style.cssText = 'font-size:12px; color:var(--muted); margin-top:10px;';
-          lc.appendChild(noL);
-        }
-        activeLives.forEach(function(l) {
-          var item = el('div', 'chat-item');
-          item.appendChild(el('span', '', '🔴 ' + l.hostName + ': ' + l.title));
-          var jn = el('span', '', 'انضمام ➔'); jn.style.cssText = 'color:var(--gold-bright); font-size:12px;';
-          item.appendChild(jn);
-          item.onclick = function() { openChat('🔴 بث: ' + l.hostName, l.roomId, l.hostEmail); };
-          lc.appendChild(item);
-        });
-        area.appendChild(lc);
-      }
-
       if (tab === 'saved') {
         var sc = el('div', 'card');
         sc.appendChild(el('div', 'card-title', '🔖 العناصر المحفوظة'));
-        var saved = JSON.parse(localStorage.getItem('lux_saved_' + me.email) || '[]');
+        var saved = JSON.parse(localStorage.getItem('nx_saved_' + me.id) || '[]');
         if (!saved.length) {
-          var noS = el('p', '', 'قائمة المحفوظات فارغة'); noS.style.cssText = 'font-size:12px; color:var(--muted);';
+          var noS = el('p', '', 'قائمة المحفوظات فارغة');
+          noS.style.cssText = 'font-size:12px; color:var(--muted);';
           sc.appendChild(noS);
         }
         saved.forEach(function(s) {
-          var it = el('div', 'chat-item'); it.appendChild(el('span', '', s.text)); sc.appendChild(it);
+          var it = el('div', 'chat-item');
+          it.appendChild(el('span', '', s.text));
+          sc.appendChild(it);
         });
         area.appendChild(sc);
       }
 
       if (tab === 'settings') {
         var st = el('div', 'card');
-        st.appendChild(el('div', 'card-title', '⚙️ الخصوصية وإعدادات الحساب'));
+        st.appendChild(el('div', 'card-title', '⚙️ الخصوصية وإعدادات NEXA'));
 
         var rOn = el('div', 'switch-row');
         rOn.appendChild(el('span', '', 'إخفاء حالة الاتصال (لا يراني أحد متصلاً)'));
-        var chkOn = el('input'); chkOn.type = 'checkbox'; chkOn.checked = me.hideOnline;
+        var chkOn = el('input');
+        chkOn.type = 'checkbox';
+        chkOn.checked = me.hideOnline;
         chkOn.onchange = function() { me.hideOnline = chkOn.checked; syncProfile(); };
-        rOn.appendChild(chkOn); st.appendChild(rOn);
+        rOn.appendChild(chkOn);
+        st.appendChild(rOn);
 
         var rRd = el('div', 'switch-row');
         rRd.appendChild(el('span', '', 'إخفاء علامة القراءة (قراءة الرسائل بالخفاء)'));
-        var chkRd = el('input'); chkRd.type = 'checkbox'; chkRd.checked = me.hideRead;
+        var chkRd = el('input');
+        chkRd.type = 'checkbox';
+        chkRd.checked = me.hideRead;
         chkRd.onchange = function() { me.hideRead = chkRd.checked; syncProfile(); };
-        rRd.appendChild(chkRd); st.appendChild(rRd);
+        rRd.appendChild(chkRd);
+        st.appendChild(rRd);
 
         var rCn = el('div', 'switch-row');
         rCn.appendChild(el('span', '', 'رصيد محفظتك للهدايا'));
-        var cVal = el('strong', '', '🪙 ' + me.coins + ' عملة'); cVal.style.color = 'var(--gold-bright)';
-        rCn.appendChild(cVal); st.appendChild(rCn);
+        var cVal = el('strong', '', '💎 ' + me.coins + ' جوهرة');
+        cVal.style.color = 'var(--cyan)';
+        rCn.appendChild(cVal);
+        st.appendChild(rCn);
 
-        var addC = el('button', 'dark-btn', '🎁 شحن 200 عملة مجانية للتجربة');
-        addC.style.cssText = 'width:100%; margin-top:12px;';
+        var instS = el('button', 'glass-btn', '📲 تثبيت تطبيق NEXA على الهاتف');
+        instS.style.cssText = 'width:100%; margin-top:12px; border-color:var(--cyan); color:var(--cyan);';
+        instS.onclick = triggerInstall;
+        st.appendChild(instS);
+
+        var addC = el('button', 'glass-btn', '🎁 شحن 200 جوهرة مجانية للتجربة');
+        addC.style.cssText = 'width:100%; margin-top:8px;';
         addC.onclick = async function() { me.coins += 200; await syncProfile(); renderTab('settings'); };
         st.appendChild(addC);
 
-        var delA = el('button', 'dark-btn', '🗑️ حذف حسابي نهائياً');
+        var delA = el('button', 'glass-btn', '🗑️ حذف حسابي نهائياً');
         delA.style.cssText = 'width:100%; margin-top:8px; color:#f87171;';
         delA.onclick = deleteAccount;
         st.appendChild(delA);
 
-        var outB = el('button', 'gold-btn', '🚪 تسجيل الخروج');
+        var outB = el('button', 'nx-btn', '🚪 تسجيل الخروج');
         outB.style.marginTop = '10px';
         outB.onclick = async function() { await sb.auth.signOut(); location.reload(); };
         st.appendChild(outB);
@@ -442,54 +576,57 @@
       if (!text) return;
       closeModal('createModal');
       if (cat === 'live') {
-        var roomId = 'live_' + me.email;
-        socket.emit('start_live', { roomId: roomId, hostName: me.name, hostEmail: me.email, title: text });
-        openChat('🔴 بثك المباشر: ' + text, roomId, me.email);
+        var roomId = 'live_' + me.id;
+        socket.emit('start_live', { roomId: roomId, hostName: me.name, hostEmail: me.id, title: text });
+        openChat('🔴 لايف: ' + text, roomId, me.id);
         return;
       }
-      await sb.from('posts').insert({ author_email: me.email, author_name: me.name, category: cat, content: text, media_url: media, price: price });
+      await sb.from('posts').insert({ author_email: me.id, author_name: me.name, category: cat, content: text, media_url: media, price: price });
       renderTab(cat);
     }
 
     async function likePost(id, cur) { await sb.from('posts').update({ likes: cur + 1 }).eq('id', id); renderTab(currentTab); }
     async function deletePost(id) { await sb.from('posts').delete().eq('id', id); renderTab(currentTab); }
-    async function toggleFollow(email) {
-      me.following = me.following.indexOf(email) !== -1 ? me.following.filter(function(e) { return e !== email; }) : me.following.concat([email]);
-      await syncProfile(); renderTab(currentTab);
+    async function toggleFollow(id) {
+      me.following = me.following.indexOf(id) !== -1 ? me.following.filter(function(e) { return e !== id; }) : me.following.concat(new Array(id));
+      await syncProfile();
+      renderTab(currentTab);
     }
     function savePost(id, text) {
-      var s = JSON.parse(localStorage.getItem('lux_saved_' + me.email) || '[]');
+      var s = JSON.parse(localStorage.getItem('nx_saved_' + me.id) || '[]');
       s.unshift({ id: id, text: text });
-      localStorage.setItem('lux_saved_' + me.email, JSON.stringify(s));
+      localStorage.setItem('nx_saved_' + me.id, JSON.stringify(s));
       alert('تم الحفظ في المحفوظات 🔖');
     }
     async function deleteAccount() {
       if (!confirm('هل أنت متأكد من حذف حسابك بالكامل؟')) return;
-      await sb.from('profiles').delete().eq('email', me.email);
-      await sb.auth.signOut(); location.reload();
+      await sb.from('profiles').delete().eq('email', me.id);
+      await sb.auth.signOut();
+      location.reload();
     }
 
     function saveChat(title, roomId, partner) {
-      var list = JSON.parse(localStorage.getItem('lux_chats_' + me.email) || '[]');
+      var list = JSON.parse(localStorage.getItem('nx_chats_' + me.id) || '[]');
       if (!list.some(function(x) { return x.roomId === roomId; })) {
         list.unshift({ title: title, roomId: roomId, partner: partner });
-        localStorage.setItem('lux_chats_' + me.email, JSON.stringify(list));
+        localStorage.setItem('nx_chats_' + me.id, JSON.stringify(list));
       }
     }
     function quickDM(f) {
-      var pair = [me.email, f].sort();
+      var pair = new Array(me.id, f).sort();
       var roomId = 'dm_' + pair.at(0) + '_' + pair.at(1);
       saveChat('👤 ' + f, roomId, f);
       openChat('👤 ' + f, roomId, f);
     }
 
     function openChat(title, roomId, partner) {
-      activeRoom = roomId; currentPartnerEmail = partner;
+      activeRoom = roomId;
+      currentPartnerId = partner;
       document.getElementById('mainArea').style.display = 'none';
       document.getElementById('bottomBar').style.display = 'none';
       document.getElementById('chatScreen').style.display = 'flex';
       document.getElementById('chatPartnerTitle').textContent = title;
-      document.getElementById('chatPartnerStatus').textContent = (partner && onlineEmails.indexOf(partner) !== -1) ? '🟢 متصل الآن' : 'خاصة ومشفّرة';
+      document.getElementById('chatPartnerStatus').textContent = (partner && onlineIds.indexOf(partner) !== -1) ? '🟢 متصل الآن' : 'خاصة ومشفّرة';
       document.getElementById('messages').innerHTML = '';
       socket.emit('join_private', { room: roomId });
       socket.emit('mark_read', { hideRead: me.hideRead });
@@ -502,82 +639,109 @@
       document.getElementById('bottomBar').style.display = 'grid';
     }
     async function blockCurrentPartner() {
-      if (!currentPartnerEmail) return;
-      me.blocked.push(currentPartnerEmail);
-      await syncProfile(); closeChat(); renderTab('chats');
+      if (!currentPartnerId) return;
+      me.blocked.push(currentPartnerId);
+      await syncProfile();
+      closeChat();
+      renderTab('chats');
     }
 
     function sendText() {
       var inp = document.getElementById('msgInput'), t = inp.value.trim();
       if (!t) return;
-      socket.emit('send_message', { msgId: 'm_' + Date.now(), sender: me.email, user: me.name, type: 'text', text: t, lang: document.getElementById('myLang').value });
+      socket.emit('send_message', { msgId: 'm_' + Date.now(), sender: me.id, user: me.name, type: 'text', text: t, lang: document.getElementById('myLang').value });
       inp.value = '';
     }
     document.getElementById('sendBtn').onclick = sendText;
     document.getElementById('msgInput').onkeypress = function(e) { if (e.key === 'Enter') sendText(); };
 
     document.getElementById('imgFile').onchange = function(e) {
-      var f = e.target.files.item(0); if (!f) return;
+      var f = e.target.files.item(0);
+      if (!f) return;
       var r = new FileReader();
-      r.onload = function(ev) { socket.emit('send_message', { msgId: 'm_' + Date.now(), sender: me.email, user: me.name, type: 'image', text: ev.target.result }); };
+      r.onload = function(ev) { socket.emit('send_message', { msgId: 'm_' + Date.now(), sender: me.id, user: me.name, type: 'image', text: ev.target.result }); };
       r.readAsDataURL(f);
     };
 
-    var rec = null, chunks = [];
+    var rec = null, chunks = new Array();
     document.getElementById('micBtn').onclick = async function() {
-      if (rec && rec.state === 'recording') { rec.stop(); document.getElementById('micBtn').classList.remove('rec'); return; }
+      if (rec && rec.state === 'recording') {
+        rec.stop();
+        document.getElementById('micBtn').classList.remove('rec');
+        return;
+      }
       var s = await navigator.mediaDevices.getUserMedia({ audio: true });
-      rec = new MediaRecorder(s); chunks = [];
+      rec = new MediaRecorder(s);
+      chunks = new Array();
       rec.ondataavailable = function(e) { chunks.push(e.data); };
       rec.onstop = function() {
         var r = new FileReader();
-        r.onloadend = function() { socket.emit('send_message', { msgId: 'm_' + Date.now(), sender: me.email, user: me.name, type: 'audio', text: r.result }); };
+        r.onloadend = function() { socket.emit('send_message', { msgId: 'm_' + Date.now(), sender: me.id, user: me.name, type: 'audio', text: r.result }); };
         r.readAsDataURL(new Blob(chunks, { type: 'audio/webm' }));
         s.getTracks().forEach(function(t) { t.stop(); });
       };
-      rec.start(); document.getElementById('micBtn').classList.add('rec');
+      rec.start();
+      document.getElementById('micBtn').classList.add('rec');
     };
 
     async function sendGift(name, price) {
       if (me.coins < price) { alert('رصيدك غير كافٍ'); return; }
-      me.coins -= price; await syncProfile(); closeModal('giftModal');
+      me.coins -= price;
+      await syncProfile();
+      closeModal('giftModal');
       socket.emit('send_gift', { user: me.name, gift: name, price: price });
     }
     function playGame(g) { socket.emit('play_game', { game: g, user: me.name }); }
 
-    socket.on('online_list', function(list) { onlineEmails = list; });
+    socket.on('online_list', function(list) { onlineIds = list; });
     socket.on('live_list', function(list) { activeLives = list; });
     socket.on('message_deleted', function(id) { var node = document.getElementById(id); if (node) node.remove(); });
     socket.on('messages_read', function() { document.querySelectorAll('.read-tick').forEach(function(t) { t.style.color = '#38bdf8'; }); });
     socket.on('gift_received', function(d) {
       var box = document.getElementById('messages');
-      var gDiv = el('div', '', '🎁 أرسل ' + d.user + ' هدية: ' + d.gift + ' (🪙 ' + d.price + ')');
-      gDiv.style.cssText = 'align-self:center; background:rgba(212,175,55,0.2); border:1px solid var(--gold); color:var(--gold-bright); padding:6px 14px; border-radius:14px; font-size:12px;';
-      box.appendChild(gDiv); box.scrollTop = box.scrollHeight;
+      var gDiv = el('div', '', '🎁 أرسل ' + d.user + ' هدية: ' + d.gift + ' (💎 ' + d.price + ')');
+      gDiv.style.cssText = 'align-self:center; background:var(--aura); border:1px solid var(--cyan); color:#fff; padding:6px 14px; border-radius:14px; font-size:12px;';
+      box.appendChild(gDiv);
+      box.scrollTop = box.scrollHeight;
     });
     socket.on('system_msg', function(t) {
       var box = document.getElementById('messages');
-      var sDiv = el('div', '', t); sDiv.style.cssText = 'align-self:center; color:var(--gold-bright); font-size:12px;';
-      box.appendChild(sDiv); box.scrollTop = box.scrollHeight;
+      var sDiv = el('div', '', t);
+      sDiv.style.cssText = 'align-self:center; color:var(--cyan); font-size:12px;';
+      box.appendChild(sDiv);
+      box.scrollTop = box.scrollHeight;
     });
 
     socket.on('receive_message', async function(data) {
       if (me.blocked.indexOf(data.sender) !== -1) return;
-      var isMine = data.sender === me.email, target = document.getElementById('myLang').value;
+      var isMine = data.sender === me.id, target = document.getElementById('myLang').value;
       if (!isMine) socket.emit('mark_read', { hideRead: me.hideRead });
       var trans = '';
       if (data.type === 'text' && data.lang !== target && !isMine) {
         try {
           var t1 = 'https://', t2 = 'api.mymemory', t3 = '.translated.net/get?q=';
           var url = t1 + t2 + t3 + encodeURIComponent(data.text) + '&langpair=' + data.lang + '|' + target;
-          var res = await fetch(url); var j = await res.json(); trans = j.responseData.translatedText;
+          var res = await fetch(url);
+          var j = await res.json();
+          trans = j.responseData.translatedText;
         } catch (e) {}
       }
-      var row = el('div', 'msg-row' + (isMine ? ' mine' : '')); row.id = data.msgId;
+      var row = el('div', 'msg-row' + (isMine ? ' mine' : ''));
+      row.id = data.msgId;
       var bub = el('div', 'bubble');
-      if (data.type === 'image') { var im = el('img'); im.src = data.text; im.style.cssText = 'max-width:210px; border-radius:10px;'; bub.appendChild(im); }
-      else if (data.type === 'audio') { var au = el('audio'); au.controls = true; au.src = data.text; bub.appendChild(au); }
-      else { bub.appendChild(el('div', '', data.text)); }
+      if (data.type === 'image') {
+        var im = el('img');
+        im.src = data.text;
+        im.style.cssText = 'max-width:210px; border-radius:10px;';
+        bub.appendChild(im);
+      } else if (data.type === 'audio') {
+        var au = el('audio');
+        au.controls = true;
+        au.src = data.text;
+        bub.appendChild(au);
+      } else {
+        bub.appendChild(el('div', '', data.text));
+      }
       if (trans) bub.appendChild(el('div', 'trans-txt', '🌐 ' + trans));
       row.appendChild(bub);
 
@@ -585,12 +749,15 @@
       foot.appendChild(el('span', '', data.user));
       if (isMine) {
         foot.appendChild(el('span', 'read-tick', '✓✓'));
-        var delB = el('span', '', '🗑️'); delB.style.cursor = 'pointer';
+        var delB = el('span', '', '🗑️');
+        delB.style.cursor = 'pointer';
         delB.onclick = function() { socket.emit('delete_message', { msgId: data.msgId }); };
         foot.appendChild(delB);
       }
       row.appendChild(foot);
-      var box = document.getElementById('messages'); box.appendChild(row); box.scrollTop = box.scrollHeight;
+      var box = document.getElementById('messages');
+      box.appendChild(row);
+      box.scrollTop = box.scrollHeight;
     });
 
     var stunUrl = 'stun:' + 'https://google.com';
@@ -599,7 +766,7 @@
       document.getElementById('callTitle').textContent = video ? '📹 جاري الاتصال فيديو...' : '📞 جاري الاتصال صوتياً...';
       localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: video });
       document.getElementById('localVideo').srcObject = localStream;
-      peerConn = new RTCPeerConnection({ iceServers: [{ urls: stunUrl }] });
+      peerConn = new RTCPeerConnection({ iceServers: new Array({ urls: stunUrl }) });
       localStream.getTracks().forEach(function(t) { peerConn.addTrack(t, localStream); });
       peerConn.ontrack = function(e) { document.getElementById('remoteVideo').srcObject = e.streams.at(0); };
       peerConn.onicecandidate = function(e) { if (e.candidate) socket.emit('ice_candidate', e.candidate); };
@@ -609,16 +776,17 @@
     }
 
     socket.on('incoming_call', function(d) {
-      incomingOffer = d; openModal('callModal');
+      incomingOffer = d;
+      openModal('callModal');
       document.getElementById('callTitle').textContent = (d.video ? '📹 مكالمة فيديو واردة من ' : '📞 مكالمة صوتية من ') + d.caller;
       document.getElementById('acceptCallBtn').style.display = 'inline-block';
     });
 
     async function acceptCall() {
-      document.getElementById('acceptCallBtn').style.display = 'none';
+        document.getElementById('acceptCallBtn').style.display = 'none';
       localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: incomingOffer.video });
       document.getElementById('localVideo').srcObject = localStream;
-      peerConn = new RTCPeerConnection({ iceServers: [{ urls: stunUrl }] });
+      peerConn = new RTCPeerConnection({ iceServers: new Array({ urls: 'stun:https://google.com' }) });
       localStream.getTracks().forEach(function(t) { peerConn.addTrack(t, localStream); });
       peerConn.ontrack = function(e) { document.getElementById('remoteVideo').srcObject = e.streams.at(0); };
       peerConn.onicecandidate = function(e) { if (e.candidate) socket.emit('ice_candidate', e.candidate); };
@@ -635,16 +803,26 @@
     function cleanupCall() {
       if (localStream) localStream.getTracks().forEach(function(t) { t.stop(); });
       if (peerConn) peerConn.close();
-      peerConn = null; closeModal('callModal');
+      peerConn = null;
+      closeModal('callModal');
     }
 
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
-    var deferredPrompt;
-    var instBtn = el('button', 'dark-btn', '📲 تثبيت التطبيق على هاتفك');
-    instBtn.style.cssText = 'display:none; width:100%; margin-top:10px; border-color:var(--gold); color:var(--gold-bright);';
-    document.getElementById('authBox').appendChild(instBtn);
-    window.addEventListener('beforeinstallprompt', function(e) { e.preventDefault(); deferredPrompt = e; instBtn.style.display = 'block'; });
-    instBtn.onclick = async function() { if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; instBtn.style.display = 'none'; } };
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js');
+    }
+    window.addEventListener('beforeinstallprompt', function(e) {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+    async function triggerInstall() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+      } else {
+        alert('لتثبيت NEXA على هاتفك:\n• أندرويد (Chrome): اضغط على النقاط الثلاث (⋮) في المتصفح ثم اختر "تثبيت التطبيق" أو "الإضافة إلى الشاشة الرئيسية".\n• آيفون (Safari): اضغط على زر المشاركة (↑) بالأسفل ثم "إضافة إلى الصفحة الرئيسية".');
+      }
+    }
   </script>
 </body>
 </html>
