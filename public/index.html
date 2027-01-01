@@ -1,239 +1,243 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#16222a">
+  <meta name="theme-color" content="#0f172a">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>NEXA · Future Chat</title>
+  <title>Vibe · Global Smart Chat</title>
   <link rel="manifest" href="/manifest.json">
-  <script>
-    var c1 = 'https://', c2 = 'cdn.jsdelivr.net', c3 = '/npm/@supabase/', c4 = 'supabase-js@2';
-    document.write('<scr' + 'ipt src="' + c1 + c2 + c3 + c4 + '"></scr' + 'ipt>');
-  </script>
   <style>
     :root {
-      --bg-grad: radial-gradient(circle at 15% 15%, #1e323d 0%, #181a29 48%, #0e1017 100%);
-      --glass: rgba(255, 255, 255, 0.055);
-      --glass-hover: rgba(255, 255, 255, 0.09);
-      --glass-deep: rgba(18, 20, 32, 0.88);
-      --cyan: #5eead4;
-      --purple: #a78bfa;
-      --aura: linear-gradient(135deg, rgba(94, 234, 212, 0.24), rgba(167, 139, 250, 0.24));
-      --btn-grad: linear-gradient(135deg, #2dd4bf, #8b5cf6);
-      --white: #f8fafc;
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #0b1120;
+      --teal: #14b8a6;
+      --teal-dark: #0f766e;
+      --text: #f8fafc;
       --muted: #94a3b8;
-      --border: rgba(255, 255, 255, 0.12);
+      --border: rgba(255, 255, 255, 0.09);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { height: 100dvh; background: var(--bg-grad); color: var(--white); display: flex; justify-content: center; align-items: center; overflow: hidden; }
-    .auth-box { width: 100%; max-width: 400px; background: var(--glass-deep); backdrop-filter: blur(28px); border: 1px solid var(--border); border-radius: 32px; padding: 30px 24px; text-align: center; box-shadow: 0 25px 60px rgba(0,0,0,0.65); margin: 16px; }
-    .nx-logo { width: 70px; height: 70px; margin: 0 auto 12px; border-radius: 24px; background: var(--aura); border: 1px solid rgba(94, 234, 212, 0.45); display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 900; color: #fff; box-shadow: 0 0 32px rgba(94, 234, 212, 0.25); }
-    .nx-title { font-size: 25px; font-weight: 800; letter-spacing: 2.5px; background: linear-gradient(90deg, #ffffff, #99f6e4, #ddd6fe); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 6px; }
-    .sub-txt { color: var(--muted); font-size: 13px; margin-bottom: 16px; line-height: 1.5; }
-    .auth-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: rgba(255,255,255,0.05); padding: 4px; border-radius: 14px; margin-bottom: 14px; border: 1px solid var(--border); }
-    .sw-btn { padding: 8px; border-radius: 10px; border: none; background: transparent; color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer; }
-    .sw-btn.active { background: var(--aura); color: #fff; border: 1px solid rgba(94, 234, 212, 0.45); }
-    .in-box { width: 100%; background: rgba(255, 255, 255, 0.06); color: var(--white); border: 1px solid var(--border); padding: 12px 15px; border-radius: 15px; font-size: 14px; margin-bottom: 11px; outline: none; }
-    .in-box:focus { border-color: var(--cyan); }
-    .nx-btn { width: 100%; background: var(--btn-grad); color: #09090b; border: none; padding: 13px 18px; border-radius: 16px; font-weight: 700; font-size: 14px; cursor: pointer; }
-    .glass-btn { background: var(--glass); backdrop-filter: blur(12px); color: var(--white); border: 1px solid var(--border); padding: 7px 12px; border-radius: 13px; cursor: pointer; font-size: 12px; }
-    .app { display: none; width: 100%; max-width: 460px; height: 100dvh; background: var(--bg-grad); flex-direction: column; position: relative; overflow: hidden; }
-    @media (min-width: 480px) { .app { height: 94dvh; border-radius: 34px; border: 1px solid rgba(255,255,255,0.16); } }
-    .top-bar { padding: 14px 16px 8px; flex-shrink: 0; }
-    .top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .brand-badge { display: flex; align-items: center; gap: 10px; }
-    .mini-nx { width: 38px; height: 38px; border-radius: 13px; background: var(--aura); border: 1px solid rgba(94,234,212,0.45); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 14px; color: #fff; }
-    .coin-pill { background: var(--glass); border: 1px solid var(--border); color: var(--cyan); padding: 5px 11px; border-radius: 20px; font-size: 12px; font-weight: 700; }
-    .nav-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-    .tab-item { background: var(--glass); border: 1px solid var(--border); border-radius: 18px; padding: 10px 4px; text-align: center; cursor: pointer; color: var(--muted); font-size: 12px; font-weight: 700; }
-    .tab-item.active { background: var(--aura); border-color: rgba(94, 234, 212, 0.6); color: #fff; box-shadow: 0 0 24px rgba(94, 234, 212, 0.25); }
-    .tab-icon { font-size: 18px; display: block; margin-bottom: 3px; }
-    .main-area { flex: 1; overflow-y: auto; padding: 10px 16px; display: flex; flex-direction: column; gap: 12px; }
-    .card { background: var(--glass); backdrop-filter: blur(22px); border: 1px solid var(--border); border-radius: 22px; padding: 15px; }
-    .card-title { color: #f1f5f9; font-size: 14px; font-weight: 700; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
-    .chat-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: rgba(255,255,255,0.045); border-radius: 18px; margin-top: 8px; cursor: pointer; border: 1px solid rgba(255,255,255,0.08); }
-    .online-dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; display: inline-block; margin-left: 8px; }
-    #chatScreen { display: none; flex: 1; flex-direction: column; overflow: hidden; }
-    .chat-head { background: rgba(20, 22, 34, 0.85); padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); flex-shrink: 0; }
-    .sub-tools { background: rgba(0,0,0,0.25); padding: 6px 14px; display: flex; justify-content: space-between; align-items: center; font-size: 11px; flex-shrink: 0; }
-    #messages { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
-    .msg-row { display: flex; flex-direction: column; max-width: 80%; align-self: flex-start; }
-    .msg-row.mine { align-self: flex-end; }
-    .bubble { background: rgba(255,255,255,0.07); border: 1px solid var(--border); padding: 10px 14px; border-radius: 18px; border-bottom-right-radius: 4px; color: var(--white); }
-    .msg-row.mine .bubble { background: linear-gradient(135deg, rgba(45, 212, 191, 0.24), rgba(139, 92, 246, 0.32)); border-color: rgba(94, 234, 212, 0.45); border-bottom-right-radius: 18px; border-bottom-left-radius: 4px; }
-    .trans-txt { margin-top: 6px; padding-top: 5px; border-top: 1px solid rgba(255,255,255,0.12); color: var(--cyan); font-size: 13px; }
-    .msg-foot { display: flex; gap: 6px; font-size: 10px; color: var(--muted); margin-top: 4px; align-items: center; }
-    .chat-input-bar { background: rgba(20, 22, 34, 0.94); padding: 10px 12px 18px; display: flex; gap: 7px; align-items: center; border-top: 1px solid var(--border); flex-shrink: 0; }
-    .circle-btn { width: 36px; height: 36px; border-radius: 50%; background: var(--glass); border: 1px solid var(--border); color: var(--cyan); cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .circle-btn.rec { background: #ef4444; color: #fff; }
-    #msgInput { flex: 1; background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: var(--white); padding: 10px 15px; border-radius: 22px; outline: none; font-size: 13px; }
-    .reel-card { background: linear-gradient(160deg, rgba(94,234,212,0.08), rgba(167,139,250,0.08)); border: 1px solid rgba(167, 139, 250, 0.35); border-radius: 24px; padding: 16px; min-height: 250px; display: flex; flex-direction: column; justify-content: space-between; }
-    .live-card { background: linear-gradient(160deg, rgba(244,63,94,0.12), rgba(139,92,246,0.1)); border: 1px solid rgba(244, 63, 94, 0.4); border-radius: 22px; padding: 15px; }
-    .shop-card { background: linear-gradient(160deg, rgba(45,212,191,0.08), rgba(56,189,248,0.08)); border: 1px solid rgba(94, 234, 212, 0.35); border-radius: 22px; padding: 15px; }
-    .media-preview { width: 100%; max-height: 230px; object-fit: cover; border-radius: 16px; margin: 10px 0; border: 1px solid var(--border); }
-    .action-strip { display: flex; justify-content: space-around; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.08); margin-top: 10px; }
-    .bottom-bar { background: rgba(22, 24, 36, 0.94); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px 6px 16px; text-align: center; align-items: center; flex-shrink: 0; }
-    .b-item { color: var(--muted); font-size: 11px; cursor: pointer; }
-    .b-item.active { color: #fff; font-weight: 700; text-shadow: 0 0 12px var(--cyan); }
-    .b-plus { background: var(--btn-grad); color: #09090b; width: 42px; height: 42px; border-radius: 16px; display: inline-flex; align-items: center; justify-content: center; font-size: 20px; font-weight: bold; }
-    .modal { display: none; position: absolute; inset: 0; background: rgba(10, 12, 20, 0.85); backdrop-filter: blur(14px); z-index: 60; justify-content: center; align-items: center; padding: 16px; }
-    .modal-box { background: #1a1c29; border: 1px solid var(--border); border-radius: 26px; padding: 22px; width: 100%; max-width: 380px; }
-    .gift-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 14px 0; }
-    .gift-item { background: var(--glass); border: 1px solid var(--border); border-radius: 16px; padding: 12px; text-align: center; cursor: pointer; }.switch-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.07); font-size: 13px; }
-    video { width: 100%; border-radius: 16px; background: #000; border: 1px solid var(--cyan); margin-top: 8px; max-height: 180px; }
+    body { height: 100dvh; background: #060b16; color: var(--text); display: flex; justify-content: center; align-items: center; overflow: hidden; }
+    .auth-wrap { width: 100%; max-width: 400px; background: var(--bg); border: 1px solid var(--border); border-radius: 28px; padding: 32px 24px; text-align: center; margin: 16px; box-shadow: 0 20px 50px rgba(0,0,0,0.6); }
+    .vibe-badge { width: 68px; height: 68px; margin: 0 auto 14px; border-radius: 22px; background: linear-gradient(135deg, #14b8a6, #0284c7); display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 900; color: #fff; box-shadow: 0 10px 25px rgba(20, 184, 166, 0.3); }
+    .app-title { font-size: 26px; font-weight: 800; letter-spacing: 0.5px; margin-bottom: 6px; }
+    .app-sub { color: var(--muted); font-size: 13px; margin-bottom: 22px; line-height: 1.5; }
+    .input { width: 100%; background: var(--surface); color: var(--text); border: 1px solid var(--border); padding: 13px 15px; border-radius: 14px; font-size: 14px; margin-bottom: 12px; outline: none; }
+    .input:focus { border-color: var(--teal); }
+    .btn-primary { width: 100%; background: var(--teal); color: #042f2e; border: none; padding: 13px 16px; border-radius: 14px; font-weight: 700; font-size: 14px; cursor: pointer; }
+    .btn-ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border); padding: 8px 12px; border-radius: 12px; font-size: 12px; cursor: pointer; }
+    .app-shell { display: none; width: 100%; max-width: 460px; height: 100dvh; background: var(--bg); flex-direction: column; position: relative; overflow: hidden; }
+    @media (min-width: 480px) { .app-shell { height: 94dvh; border-radius: 28px; border: 1px solid var(--border); } }
+    .header { background: var(--surface-2); padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+    .header-left { display: flex; align-items: center; gap: 10px; }
+    .logo-sm { width: 34px; height: 34px; border-radius: 11px; background: var(--teal); color: #042f2e; font-weight: 900; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .header-actions { display: flex; gap: 8px; align-items: center; position: relative; }
+    .dropdown { display: none; position: absolute; right: 0; top: 42px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; min-width: 195px; z-index: 50; box-shadow: 0 12px 30px rgba(0,0,0,0.5); overflow: hidden; }
+    .drop-item { padding: 11px 15px; font-size: 13px; cursor: pointer; border-bottom: 1px solid rgba(255,255,255,0.04); }
+    .drop-item:hover { background: rgba(20, 184, 166, 0.15); color: var(--teal); }
+    .search-bar { padding: 10px 14px 4px; flex-shrink: 0; }
+    .chips { display: flex; gap: 6px; padding: 6px 14px 10px; overflow-x: auto; flex-shrink: 0; }
+    .chip { background: var(--surface); color: var(--muted); border: 1px solid var(--border); padding: 5px 12px; border-radius: 20px; font-size: 12px; cursor: pointer; white-space: nowrap; }
+    .chip.active { background: rgba(20, 184, 166, 0.2); color: var(--teal); border-color: var(--teal); font-weight: 600; }
+    .view-area { flex: 1; overflow-y: auto; padding: 6px 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+    .list-row { display: flex; justify-content: space-between; align-items: center; padding: 12px; background: var(--surface); border-radius: 16px; cursor: pointer; border: 1px solid transparent; }
+    .list-row:hover { border-color: rgba(20, 184, 166, 0.4); }
+    .avatar { width: 42px; height: 42px; border-radius: 50%; background: #334155; display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--teal); flex-shrink: 0; }
+    .dot-online { width: 9px; height: 9px; border-radius: 50%; background: #22c55e; display: inline-block; margin-right: 5px; }
+    .story-strip { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 8px; }
+    .story-card { min-width: 88px; height: 118px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 8px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; }
+    #chatView { display: none; flex: 1; flex-direction: column; overflow: hidden; }
+    .chat-top { background: var(--surface-2); padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+    .msg-list { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .msg-box { max-width: 80%; display: flex; flex-direction: column; align-self: flex-start; }
+    .msg-box.mine { align-self: flex-end; }
+    .bubble { background: var(--surface); padding: 10px 14px; border-radius: 16px; border-bottom-left-radius: 4px; font-size: 14px; line-height: 1.45; }
+    .msg-box.mine .bubble { background: var(--teal-dark); border-bottom-left-radius: 16px; border-bottom-right-radius: 4px; }
+    .trans-line { margin-top: 6px; padding-top: 5px; border-top: 1px solid rgba(255,255,255,0.14); color: #99f6e4; font-size: 13px; }
+    .msg-meta { display: flex; gap: 6px; font-size: 10px; color: var(--muted); margin-top: 3px; align-items: center; }
+    .composer { background: var(--surface-2); padding: 10px 12px 16px; display: flex; gap: 7px; align-items: center; border-top: 1px solid var(--border); flex-shrink: 0; }
+    .icon-btn { width: 38px; height: 38px; border-radius: 50%; background: var(--surface); border: 1px solid var(--border); color: var(--teal); cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .icon-btn.rec { background: #ef4444; color: #fff; }
+    #msgText { flex: 1; background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 10px 14px; border-radius: 20px; outline: none; font-size: 14px; }
+    .bottom-nav { background: var(--surface-2); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 4px 14px; text-align: center; flex-shrink: 0; }
+    .nav-btn { color: var(--muted); font-size: 11px; cursor: pointer; font-weight: 600; }
+    .nav-btn.active { color: var(--teal); }
+    .nav-btn span { display: block; font-size: 18px; margin-bottom: 2px; }
+    #callOverlay { display: none; position: absolute; inset: 0; background: #070d19; z-index: 80; flex-direction: column; padding: 14px; }
+    .call-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .score-banner { display: none; background: rgba(20, 184, 166, 0.16); border: 1px solid var(--teal); border-radius: 14px; padding: 8px 12px; margin-bottom: 10px; font-size: 12px; }
+    .video-grid { flex: 1; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; overflow-y: auto; }
+    .vid-tile { background: var(--surface); border-radius: 16px; position: relative; overflow: hidden; min-height: 140px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border); }
+    .vid-tile video { width: 100%; height: 100%; object-fit: cover; }
+    .vid-tag { position: absolute; bottom: 8px; left: 8px; background: rgba(0,0,0,0.6); padding: 3px 8px; border-radius: 8px; font-size: 11px; }
+    .call-controls { display: flex; justify-content: center; gap: 14px; padding-top: 12px; }
+    .modal { display: none; position: absolute; inset: 0; background: rgba(0,0,0,0.82); z-index: 90; justify-content: center; align-items: center; padding: 16px; }
+    .modal-card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 20px; width: 100%; max-width: 370px; max-height: 85dvh; overflow-y: auto; }
+    .set-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 13px; }
   </style>
 </head>
-    <body>
-  <div class="auth-box" id="authBox">
-    <div class="nx-logo">NX</div>
-    <div class="nx-title">NEXA</div>
-    <div class="sub-txt">تواصل بلا حدود · دردشة مترجمة، ريلز، لايف، وتسوق</div>
-    <div class="auth-switch">
-      <button class="sw-btn active" id="tabPhoneBtn" onclick="setAuthMode('phone')">📱 برقم الهاتف</button>
-      <button class="sw-btn" id="tabEmailBtn" onclick="setAuthMode('email')">📩 بالإيميل</button>
-    </div>
-    <input type="text" class="in-box" id="regName" placeholder="اسمك الشخصي">
-    <div id="phoneForm">
-      <input type="tel" class="in-box" id="regPhone" dir="ltr" placeholder="+39 333 1234567">
-      <button class="nx-btn" id="sendOtpBtn">إرسال رمز التحقق SMS 📲</button>
-      <div id="otpVerifyBox" style="display:none; margin-top:10px;">
-        <input type="text" class="in-box" id="otpCodeInput" dir="ltr" placeholder="أدخل الرمز المكون من 6 أرقام">
-        <button class="nx-btn" id="verifyOtpBtn">تأكيد ودخول التطبيق ✅</button>
-      </div>
-    </div>
-    <div id="emailForm" style="display:none;">
-      <input type="email" class="in-box" id="regEmail" placeholder="example@gmail.com">
-      <button class="nx-btn" id="loginBtn">إرسال رابط الدخول للإيميل 📩</button>
-    </div>
-    <button class="glass-btn" style="width:100%; margin-top:10px; border-color:var(--cyan); color:var(--cyan);" onclick="triggerInstall()">📲 تثبيت تطبيق NEXA على هاتفك</button>
-    <div id="authStatus" style="color:var(--cyan); font-size:12px; margin-top:10px;"></div>
+<body>
+  <div class="auth-wrap" id="authScreen">
+    <div class="vibe-badge">V</div>
+    <div class="app-title">Vibe</div>
+    <div class="app-sub">Global messaging, voice translation & group calls up to 6 people</div>
+    <input type="text" class="input" id="userNameInput" placeholder="Your display name">
+    <input type="text" class="input" id="userIdInput" placeholder="Phone number or email (e.g. +39 333...)">
+    <select class="input" id="defaultLang">
+      <option value="en">Language & Translation: English (EN)</option>
+      <option value="ar">العربية (Arabic)</option>
+      <option value="it">Italiano (Italian)</option>
+      <option value="ro">Română (Romanian)</option>
+      <option value="pt">Português (Brazilian)</option>
+      <option value="zh-CN">中文 (Chinese)</option>
+      <option value="fr">Français (French)</option>
+      <option value="es">Español (Spanish)</option>
+    </select>
+    <button class="btn-primary" onclick="enterVibe()">Continue to Vibe</button>
+    <button class="btn-ghost" style="width:100%; margin-top:10px; border-color:var(--teal); color:var(--teal);" onclick="installVibe()">📲 Install Vibe App</button>
   </div>
 
-  <div class="app" id="mainApp">
-    <div class="top-bar" id="topBar">
-      <div class="top-row">
-        <div class="brand-badge">
-          <div class="mini-nx">NX</div>
-          <div>
-            <strong style="font-size:17px; letter-spacing:1px;">NEXA</strong>
-            <div style="font-size:10px; color:var(--cyan);">● Future Mode · Active</div>
-          </div>
-        </div>
-        <div style="display:flex; gap:5px; align-items:center;">
-          <button class="glass-btn" onclick="triggerInstall()" title="تثبيت التطبيق">📲</button>
-          <span class="coin-pill" id="coinDisplay">💎 500</span>
-          <select id="myLang" class="glass-btn">
-            <option value="ar">العربية</option>
-            <option value="ar-ma">المغربية</option>
-            <option value="it">Italiano</option>
-            <option value="en">English</option>
-            <option value="fr">Français</option>
-            <option value="es">Español</option>
-          </select>
+  <div class="app-shell" id="appShell">
+    <div class="header" id="mainHeader">
+      <div class="header-left">
+        <div class="logo-sm">V</div>
+        <div>
+          <strong style="font-size:17px;">Vibe</strong>
+          <div style="font-size:11px; color:var(--teal);" id="onlineCount">● Online</div>
         </div>
       </div>
-      <div class="nav-tabs">
-        <div class="tab-item active" onclick="switchTopTab('chats', this)"><span class="tab-icon">💬</span>دردشة</div>
-        <div class="tab-item" onclick="switchTopTab('reels', this)"><span class="tab-icon">🎬</span>ريلز</div>
-        <div class="tab-item" onclick="switchTopTab('live', this)"><span class="tab-icon">🔴</span>لايف</div>
-        <div class="tab-item" onclick="switchTopTab('shop', this)"><span class="tab-icon">🛍️</span>تسوق</div>
+      <div class="header-actions">
+        <button class="btn-ghost" onclick="installVibe()" title="Install App">📲</button>
+        <button class="btn-ghost" onclick="openNewChatModal()" title="New Chat / Group">✏️</button>
+        <button class="btn-ghost" onclick="toggleMenu()">⋮</button>
+        <div class="dropdown" id="topMenu">
+          <div class="drop-item" onclick="openNewGroupModal()">👥 New group</div>
+          <div class="drop-item" onclick="openTab('updates')">⭕ New status</div>
+          <div class="drop-item" onclick="openTab('calls')">📞 Group call (up to 6)</div>
+          <div class="drop-item" onclick="openTab('settings')">⚙️ Settings</div>
+        </div>
       </div>
     </div>
-    <div class="main-area" id="mainArea"></div>
 
-    <div id="chatScreen">
-      <div class="chat-head">
+    <div class="search-bar" id="searchWrap">
+      <input type="text" class="input" style="margin:0; padding:9px 14px;" id="searchInput" placeholder="Search chats or contacts..." oninput="renderCurrentTab()">
+    </div>
+
+    <div class="chips" id="chatChips">
+      <div class="chip active" onclick="setFilter('all', this)">All</div>
+      <div class="chip" onclick="setFilter('unread', this)">Unread</div>
+      <div class="chip" onclick="setFilter('groups', this)">Groups</div>
+    </div>
+
+    <div class="view-area" id="viewArea"></div>
+
+    <div id="chatView">
+      <div class="chat-top">
         <div style="display:flex; align-items:center; gap:8px;">
-          <button class="glass-btn" onclick="closeChat()">⬅️</button>
+          <button class="btn-ghost" onclick="exitChat()">←</button>
           <div>
-            <strong id="chatPartnerTitle" style="color:var(--cyan); font-size:14px;"></strong>
-            <div id="chatPartnerStatus" style="font-size:11px; color:var(--muted);"></div>
+            <strong id="activeChatTitle" style="font-size:14px;"></strong>
+            <div id="activeChatSub" style="font-size:11px; color:var(--muted);"></div>
           </div>
         </div>
-        <div style="display:flex; gap:5px;">
-          <button class="glass-btn" onclick="startCall(false)" title="مكالمة صوتية">📞</button>
-          <button class="glass-btn" onclick="startCall(true)" title="مكالمة فيديو">📹</button>
-          <button class="glass-btn" onclick="openModal('giftModal')" title="إرسال هدية">🎁</button>
-          <button class="glass-btn" onclick="blockCurrentPartner()" title="حظر">🚫</button>
+        <div style="display:flex; gap:6px;">
+          <button class="btn-ghost" onclick="startGroupCall(false)" title="Voice Call">📞</button>
+          <button class="btn-ghost" onclick="startGroupCall(true)" title="Video Call">📹</button>
+          <button class="btn-ghost" onclick="blockActiveUser()" title="Block">🚫</button>
         </div>
       </div>
-      <div class="sub-tools">
-        <div>ألعاب:
-          <button class="glass-btn" style="padding:2px 6px;" onclick="playGame('dice')">🎲</button>
-          <button class="glass-btn" style="padding:2px 6px;" onclick="playGame('coin')">🪙</button>
-          <button class="glass-btn" style="padding:2px 6px;" onclick="playGame('trivia')">🧠</button>
-        </div>
-        <div id="typingTxt" style="color:var(--cyan);"></div>
-      </div>
-      <div id="messages"></div>
-      <div class="chat-input-bar">
-        <button class="circle-btn" onclick="document.getElementById('imgFile').click()">📷</button>
-        <input type="file" id="imgFile" accept="image/*" style="display:none;">
-        <button class="circle-btn" id="micBtn">🎤</button>
-        <input type="text" id="msgInput" dir="auto" placeholder="اكتب رسالتك الخاصة...">
-        <button class="nx-btn" style="width:auto; padding:9px 16px;" id="sendBtn">إرسال</button>
+      <div class="msg-list" id="msgList"></div>
+      <div class="composer">
+        <button class="icon-btn" onclick="document.getElementById('photoInput').click()" title="Send Photo">📷</button>
+        <input type="file" id="photoInput" accept="image/*" style="display:none;">
+        <button class="icon-btn" id="voiceBtn" title="Voice Message (Auto-Transcribe & Translate)">🎤</button>
+        <input type="text" id="msgText" dir="auto" placeholder="Message...">
+        <button class="btn-primary" style="width:auto; padding:9px 15px;" id="sendMsgBtn">Send</button>
       </div>
     </div>
 
-    <div class="bottom-bar" id="bottomBar">
-      <div class="b-item active" onclick="openBottom('explore', this)">🧭<br>إكسبلور</div>
-      <div class="b-item" onclick="openBottom('posts', this)">📰<br>منشورات</div>
-      <div class="b-item" onclick="openModal('createModal')"><span class="b-plus">+</span></div>
-      <div class="b-item" onclick="openBottom('saved', this)">🔖<br>المحفوظات</div>
-      <div class="b-item" onclick="openBottom('settings', this)">⚙️<br>الإعدادات</div>
+    <div class="bottom-nav" id="bottomNav">
+      <div class="nav-btn active" onclick="openTab('chats', this)"><span>💬</span>Chats</div>
+      <div class="nav-btn" onclick="openTab('updates', this)"><span>⭕</span>Updates</div>
+      <div class="nav-btn" onclick="openTab('communities', this)"><span>👥</span>Communities</div>
+      <div class="nav-btn" onclick="openTab('calls', this)"><span>📞</span>Calls</div>
     </div>
 
-    <div class="modal" id="createModal">
-      <div class="modal-box">
-        <div class="card-title"><span>✨ نشر محتوى جديد</span><button class="glass-btn" onclick="closeModal('createModal')">✖️</button></div>
-        <select id="postCat" class="in-box">
-          <option value="reels">🎬 فيديو قصير (ريلز)</option>
-          <option value="live">🔴 بدء بث مباشر (لايف)</option>
-          <option value="shop">🛍️ منتج في المتجر (تسوق)</option>
-          <option value="posts">📰 منشور عام</option>
+    <div id="callOverlay">
+      <div class="call-bar">
+        <div>
+          <strong id="callRoomTitle" style="color:var(--teal);">Group Call</strong>
+          <div id="callCountTxt" style="font-size:11px; color:var(--muted);">1 / 6 participants</div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-ghost" id="hostGameBtn" style="display:none; border-color:var(--teal); color:var(--teal);" onclick="openModal('gameSetupModal')">🎮 Games</button>
+          <button class="btn-ghost" style="background:#ef4444; border:none;" onclick="leaveGroupCall()">End</button>
+        </div>
+      </div>
+      <div class="score-banner" id="scoreBanner"></div>
+      <div class="video-grid" id="videoGrid"></div>
+      <div class="call-controls">
+        <button class="icon-btn" id="muteBtn" onclick="toggleMute()">🎙️</button>
+        <button class="icon-btn" id="camBtn" onclick="toggleCam()">📷</button>
+      </div>
+    </div>
+
+    <div class="modal" id="gameSetupModal">
+      <div class="modal-card">
+        <strong style="font-size:16px; color:var(--teal);">🎮 Host Call Game</strong>
+        <p style="font-size:12px; color:var(--muted); margin:6px 0 12px;">Visible only to you (Call Host)</p>
+        <label style="font-size:12px;">Select Game:</label>
+        <select class="input" id="gameTypeSel">
+          <option value="dice">🎲 Quick Dice (Roll 6 = +1 pt)</option>
+          <option value="cards">🃏 High Card / Rummy Draw (10+ = +1 pt)</option>
+          <option value="trivia">🧠 Live Trivia</option>
         </select>
-        <input type="text" class="in-box" id="postText" placeholder="اكتب الوصف أو عنوان البث...">
-        <input type="text" class="in-box" id="postMedia" placeholder="رابط صورة أو فيديو (اختياري)">
-        <input type="text" class="in-box" id="postPrice" placeholder="السعر (للتسوق فقط، مثلاً: 50€)">
-        <button class="nx-btn" onclick="publishContent()">نشر الآن 🚀</button>
-      </div>
-    </div>
-
-    <div class="modal" id="giftModal">
-      <div class="modal-box">
-        <div class="card-title"><span>🎁 أرسل هدية مستقبلية</span><button class="glass-btn" onclick="closeModal('giftModal')">✖️</button></div>
-        <div class="gift-grid">
-          <div class="gift-item" onclick="sendGift('💠 جوهرة نيكسا', 10)">💠 جوهرة نيكسا<br><strong style="color:var(--cyan);">💎 10</strong></div>
-          <div class="gift-item" onclick="sendGift('🚀 صاروخ فضائي', 25)">🚀 صاروخ فضائي<br><strong style="color:var(--cyan);">💎 25</strong></div>
-          <div class="gift-item" onclick="sendGift('🛸 مركبة مستقبلية', 100)">🛸 مركبة مستقبلية<br><strong style="color:var(--cyan);">💎 100</strong></div>
-          <div class="gift-item" onclick="sendGift('🌌 مجرة NEXA', 250)">🌌 مجرة NEXA<br><strong style="color:var(--cyan);">💎 250</strong></div>
+        <label style="font-size:12px;">Match Format:</label>
+        <select class="input" id="gameModeSel">
+          <option value="1v1">1 vs 1</option>
+          <option value="2v2">2 vs 2 (Team A vs Team B)</option>
+          <option value="ffa">Free-For-All (Up to 4-6 Players)</option>
+        </select>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-primary" onclick="launchHostGame()">Start Match</button>
+          <button class="btn-ghost" onclick="closeModal('gameSetupModal')">Cancel</button>
         </div>
       </div>
     </div>
 
-    <div class="modal" id="callModal">
-      <div class="modal-box" style="text-align:center;">
-        <div class="card-title"><span id="callTitle">📞 مكالمة جارية</span></div>
-        <video id="remoteVideo" autoplay playsinline></video>
-        <video id="localVideo" autoplay muted playsinline style="max-height:90px; width:120px;"></video>
-        <div style="display:flex; gap:10px; justify-content:center; margin-top:12px;">
-          <button class="nx-btn" id="acceptCallBtn" style="display:none; width:auto; padding:8px 18px;" onclick="acceptCall()">رد ✅</button>
-          <button class="glass-btn" style="background:#ef4444; border:none;" onclick="endCall()">إنهاء ❌</button>
+    <div class="modal" id="newChatModal">
+      <div class="modal-card">
+        <strong style="font-size:16px;" id="modalChatHeading">New Direct Chat</strong>
+        <input type="text" class="input" style="margin-top:12px;" id="targetContactInput" placeholder="Phone number or email">
+        <input type="text" class="input" id="groupSecretInput" style="display:none;" placeholder="Group passcode (optional)">
+        <div style="display:flex; gap:8px;">
+          <button class="btn-primary" onclick="confirmNewChat()">Start</button>
+          <button class="btn-ghost" onclick="closeModal('newChatModal')">Close</button>
         </div>
       </div>
     </div>
   </div>
-<script src="/socket.io/socket.io.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
   <script>
-    var u1 = 'https://', u2 = 'txectwfr', u3 = 'vwhvnqvmddrz', u4 = '.supabase.co';
-    var sb = window.supabase.createClient(u1 + u2 + u3 + u4, 'sb_publishable_fWe8uL1iQqhb4YKEoDG-Hw_p9_sqjYX');
     var socket = io();
+    var user = JSON.parse(localStorage.getItem('vibe_user') || 'null');
+    var chats = JSON.parse(localStorage.getItem('vibe_chats') || '[]');
+    var statuses = JSON.parse(localStorage.getItem('vibe_statuses') || '[]');
+    var callLogs = JSON.parse(localStorage.getItem('vibe_calls') || '[]');
+    var onlineList = new Array();
+    var currentTab = 'chats';
+    var chatFilter = 'all';
+    var activeRoom = '';
+    var activePartner = '';
+    var isGroupModal = false;
+    var deferredInstall = null;
 
-    var me = { id: '', name: '', coins: 500, hideOnline: false, hideRead: false, blocked: new Array(), following: new Array() };
-    var onlineIds = new Array(), activeLives = new Array(), activeRoom = '', currentPartnerId = '', currentTab = 'chats';
-    var peerConn = null, localStream = null, incomingOffer = null, deferredPrompt = null;
+    var activeCallId = '';
+    var localStream = null;
+    var peers = {};
+    var isHost = false;
 
     function el(tag, cls, txt) {
       var d = document.createElement(tag);
@@ -242,585 +246,672 @@
       return d;
     }
 
-    function setAuthMode(mode) {
-      document.getElementById('tabPhoneBtn').className = mode === 'phone' ? 'sw-btn active' : 'sw-btn';
-      document.getElementById('tabEmailBtn').className = mode === 'email' ? 'sw-btn active' : 'sw-btn';
-      document.getElementById('phoneForm').style.display = mode === 'phone' ? 'block' : 'none';
-      document.getElementById('emailForm').style.display = mode === 'email' ? 'block' : 'none';
-      document.getElementById('authStatus').textContent = '';
-    }
-
-    sb.auth.onAuthStateChange(async function(ev, session) {
-      if (session && session.user) {
-        me.id = (session.user.phone || session.user.email || '').toLowerCase();
-        me.name = localStorage.getItem('nx_name') || me.id.split('@').at(0);
-        await loadProfile();
-        document.getElementById('authBox').style.display = 'none';
-        document.getElementById('mainApp').style.display = 'flex';
-        socket.emit('register_presence', { email: me.id, hideOnline: me.hideOnline });
-        socket.emit('get_lives');
-        renderTab('chats');
-      }
-    });
-
-    document.getElementById('sendOtpBtn').onclick = async function() {
-      var phone = document.getElementById('regPhone').value.trim().replace(/\s+/g, '');
-      var name = document.getElementById('regName').value.trim();
-      if (!phone) return;
-      if (name) localStorage.setItem('nx_name', name);
-      var res = await sb.auth.signInWithOtp({ phone: phone });
-      if (res.error) {
-        document.getElementById('authStatus').textContent = 'تنبيه: ' + res.error.message;
-      } else {
-        document.getElementById('otpVerifyBox').style.display = 'block';
-        document.getElementById('authStatus').textContent = '✅ تم إرسال رمز SMS إلى ' + phone;
-      }
-    };
-
-    document.getElementById('verifyOtpBtn').onclick = async function() {
-      var phone = document.getElementById('regPhone').value.trim().replace(/\s+/g, '');
-      var token = document.getElementById('otpCodeInput').value.trim();
-      if (!phone || !token) return;
-      var res = await sb.auth.verifyOtp({ phone: phone, token: token, type: 'sms' });
-      if (res.error) document.getElementById('authStatus').textContent = 'خطأ: ' + res.error.message;
-    };
-
-    document.getElementById('loginBtn').onclick = async function() {
-      var email = document.getElementById('regEmail').value.trim().toLowerCase();
-      var name = document.getElementById('regName').value.trim();
-      if (!email) return;
-      if (name) localStorage.setItem('nx_name', name);
-      var res = await sb.auth.signInWithOtp({ email: email, options: { emailRedirectTo: window.location.origin } });
-      document.getElementById('authStatus').textContent = res.error ? res.error.message : '✅ تم إرسال رابط الدخول إلى بريدك الإلكتروني!';
-    };
-
-    async function loadProfile() {
-      var res = await sb.from('profiles').select('*').eq('email', me.id).single();
-      if (res.data) {
-        me.name = res.data.display_name || me.name;
-        me.coins = res.data.coins !== null ? res.data.coins : 500;
-        me.hideOnline = !!res.data.hide_online;
-        me.hideRead = !!res.data.hide_read;
-        me.blocked = res.data.blocked_emails || new Array();
-        me.following = res.data.following_emails || new Array();
-      } else {
-        await sb.from('profiles').insert({ email: me.id, display_name: me.name, coins: 500 });
-      }
-      document.getElementById('coinDisplay').textContent = '💎 ' + me.coins;
-    }
-
-    async function syncProfile() {
-      await sb.from('profiles').update({
-        display_name: me.name, coins: me.coins, hide_online: me.hideOnline,
-        hide_read: me.hideRead, blocked_emails: me.blocked, following_emails: me.following
-      }).eq('email', me.id);
-      document.getElementById('coinDisplay').textContent = '💎 ' + me.coins;
-      socket.emit('register_presence', { email: me.id, hideOnline: me.hideOnline });
-    }
-
-    function openModal(id) { document.getElementById(id).style.display = 'flex'; }
-    function closeModal(id) { document.getElementById(id).style.display = 'none'; }
-
-    function switchTopTab(tab, tabEl) {
-      closeChat();
-      currentTab = tab;
-      document.querySelectorAll('.tab-item').forEach(function(t) { t.classList.remove('active'); });
-      if (tabEl) tabEl.classList.add('active');
-      renderTab(tab);
-    }
-
-    function openBottom(sec, bEl) {
-      closeChat();
-      document.querySelectorAll('.b-item').forEach(function(b) { b.classList.remove('active'); });
-      if (bEl) bEl.classList.add('active');
-      currentTab = sec === 'explore' ? 'reels' : sec;
-      renderTab(currentTab);
-    }
-    async function renderTab(tab) {
-      var area = document.getElementById('mainArea');
-      area.innerHTML = '';
-
-      if (tab === 'chats') {
-        var c1 = el('div', 'card');
-        c1.appendChild(el('div', 'card-title', '👤 محادثة خاصة (برقم الهاتف أو الإيميل)'));
-        var r1 = el('div');
-        r1.style.cssText = 'display:flex; gap:6px;';
-        var inDm = el('input', 'in-box');
-        inDm.placeholder = '+39 333... أو إيميل صديقك';
-        inDm.style.margin = '0';
-        var btnDm = el('button', 'nx-btn', 'دردشة');
-        btnDm.style.cssText = 'width:auto; padding:0 16px;';
-        btnDm.onclick = function() {
-          var f = inDm.value.trim().toLowerCase().replace(/\s+/g, '');
-          if (f && f !== me.id) quickDM(f);
-        };
-        r1.appendChild(inDm);
-        r1.appendChild(btnDm);
-        c1.appendChild(r1);
-        area.appendChild(c1);
-
-        var c2 = el('div', 'card');
-        c2.appendChild(el('div', 'card-title', '👥 مجموعة خاصة مغلقة'));
-        var r2 = el('div');
-        r2.style.cssText = 'display:flex; gap:6px;';
-        var inGn = el('input', 'in-box');
-        inGn.placeholder = 'اسم المجموعة';
-        inGn.style.margin = '0';
-        var inGp = el('input', 'in-box');
-        inGp.placeholder = 'الرمز السري';
-        inGp.style.margin = '0';
-        var btnGr = el('button', 'nx-btn', 'دخول');
-        btnGr.style.cssText = 'width:auto; padding:0 14px;';
-        btnGr.onclick = function() {
-          var n = inGn.value.trim(), p = inGp.value.trim();
-          if (!n || !p) return;
-          var roomId = 'grp_' + n + '_' + p;
-          saveChat('👥 ' + n, roomId, '');
-          openChat('👥 ' + n, roomId, '');
-        };
-        r2.appendChild(inGn);
-        r2.appendChild(inGp);
-        r2.appendChild(btnGr);
-        c2.appendChild(r2);
-        area.appendChild(c2);
-
-        var c3 = el('div', 'card');
-        c3.appendChild(el('div', 'card-title', '📌 محادثاتك الخاصة'));
-        var list = JSON.parse(localStorage.getItem('nx_chats_' + me.id) || '[]');
-        if (!list.length) {
-          var emptyP = el('p', '', 'ابدأ أول محادثة خاصة بالأعلى برقم الهاتف أو الإيميل');
-          emptyP.style.cssText = 'font-size:12px; color:var(--muted);';
-          c3.appendChild(emptyP);
-        }
-        list.forEach(function(c) {
-          if (me.blocked.indexOf(c.partner) !== -1) return;
-          var item = el('div', 'chat-item');
-          var left = el('span');
-          if (c.partner && onlineIds.indexOf(c.partner) !== -1) left.appendChild(el('span', 'online-dot'));
-          left.appendChild(document.createTextNode(c.title));
-          var right = el('span', '', 'فتح ➔');
-          right.style.cssText = 'color:var(--cyan); font-size:12px;';
-          item.appendChild(left);
-          item.appendChild(right);
-          item.onclick = function() { openChat(c.title, c.roomId, c.partner); };
-          c3.appendChild(item);
-        });
-        area.appendChild(c3);
-      }
-
-      if (tab === 'live') {
-        var lc = el('div', 'live-card');
-        lc.appendChild(el('div', 'card-title', '🔴 البثوث المباشرة الآن'));
-        var startL = el('button', 'nx-btn', '+ ابدأ بثاً مباشراً الآن');
-        startL.onclick = function() {
-          document.getElementById('postCat').value = 'live';
-          openModal('createModal');
-        };
-        lc.appendChild(startL);
-        if (!activeLives.length) {
-          var noL = el('p', '', 'لا يوجد بث مباشر حالياً · كن أول من يبث!');
-          noL.style.cssText = 'font-size:12px; color:var(--muted); margin-top:12px; text-align:center;';
-          lc.appendChild(noL);
-        }
-        activeLives.forEach(function(l) {
-          var item = el('div', 'chat-item');
-          item.appendChild(el('span', '', '🔴 ' + l.hostName + ': ' + l.title));
-          var jn = el('span', '', 'انضمام ➔');
-          jn.style.cssText = 'color:var(--cyan); font-size:12px;';
-          item.appendChild(jn);
-          item.onclick = function() { openChat('🔴 لايف: ' + l.hostName, l.roomId, l.hostEmail); };
-          lc.appendChild(item);
-        });
-        area.appendChild(lc);
-      }
-
-      if (tab === 'reels' || tab === 'posts' || tab === 'shop') {
-        var res = await sb.from('posts').select('*').eq('category', tab).order('created_at', { ascending: false });
-        var data = res.data || new Array();
-        if (!data.length) {
-          var emp = el('div', 'card', 'لا يوجد محتوى هنا بعد. اضغط على زر + بالأسفل للنشر!');
-          emp.style.cssText = 'text-align:center; color:var(--muted);';
-          area.appendChild(emp);
-          return;
-        }
-        data.forEach(function(p) {
-          if (me.blocked.indexOf(p.author_email) !== -1) return;
-          var cardClass = tab === 'reels' ? 'reel-card' : (tab === 'shop' ? 'shop-card' : 'card');
-          var card = el('div', cardClass);
-          var head = el('div', 'card-title');
-          head.appendChild(el('span', '', '💠 ' + p.author_name));
-          if (p.author_email !== me.id) {
-            var isSub = me.following.indexOf(p.author_email) !== -1;
-            var fBtn = el('button', 'glass-btn', isSub ? '✓ مشترك' : '+ اشتراك');
-            fBtn.onclick = function() { toggleFollow(p.author_email); };
-            head.appendChild(fBtn);
-          } else {
-            var dBtn = el('button', 'glass-btn', '🗑️ حذف');
-            dBtn.onclick = function() { deletePost(p.id); };
-            head.appendChild(dBtn);
-          }
-          card.appendChild(head);
-
-          var bodyP = el('p', '', p.content);
-          bodyP.style.cssText = 'font-size:14px; line-height:1.5;';
-          card.appendChild(bodyP);
-          if (p.media_url) {
-            var im = el('img', 'media-preview');
-            im.src = p.media_url;
-            card.appendChild(im);
-          }
-          if (p.price) {
-            var pr = el('div', '', 'السعر: ' + p.price);
-            pr.style.cssText = 'color:var(--cyan); font-weight:bold; margin-top:6px;';
-            card.appendChild(pr);
-          }
-
-          var strip = el('div', 'action-strip');
-          var lk = el('button', 'glass-btn', '❤️ ' + p.likes);
-          lk.onclick = function() { likePost(p.id, p.likes); };
-          var sv = el('button', 'glass-btn', '🔖 حفظ');
-          sv.onclick = function() { savePost(p.id, p.content.slice(0, 25)); };
-          var sh = el('button', 'glass-btn', '↗️ مشاركة');
-          sh.onclick = function() {
-            navigator.clipboard.writeText(window.location.href);
-            alert('تم نسخ الرابط');
-          };
-          strip.appendChild(lk);
-          strip.appendChild(sv);
-          strip.appendChild(sh);
-          if (tab === 'shop' && p.author_email !== me.id) {
-            var dmB = el('button', 'nx-btn', '💬 شراء وتواصل');
-            dmB.style.cssText = 'width:auto; padding:5px 10px; font-size:11px;';
-            dmB.onclick = function() { quickDM(p.author_email); };
-            strip.appendChild(dmB);
-          }
-          card.appendChild(strip);
-          area.appendChild(card);
-        });
-      }
-
-      if (tab === 'saved') {
-        var sc = el('div', 'card');
-        sc.appendChild(el('div', 'card-title', '🔖 العناصر المحفوظة'));
-        var saved = JSON.parse(localStorage.getItem('nx_saved_' + me.id) || '[]');
-        if (!saved.length) {
-          var noS = el('p', '', 'قائمة المحفوظات فارغة');
-          noS.style.cssText = 'font-size:12px; color:var(--muted);';
-          sc.appendChild(noS);
-        }
-        saved.forEach(function(s) {
-          var it = el('div', 'chat-item');
-          it.appendChild(el('span', '', s.text));
-          sc.appendChild(it);
-        });
-        area.appendChild(sc);
-      }
-
-      if (tab === 'settings') {
-        var st = el('div', 'card');
-        st.appendChild(el('div', 'card-title', '⚙️ الخصوصية وإعدادات NEXA'));
-
-        var rOn = el('div', 'switch-row');
-        rOn.appendChild(el('span', '', 'إخفاء حالة الاتصال (لا يراني أحد متصلاً)'));
-        var chkOn = el('input');
-        chkOn.type = 'checkbox';
-        chkOn.checked = me.hideOnline;
-        chkOn.onchange = function() { me.hideOnline = chkOn.checked; syncProfile(); };
-        rOn.appendChild(chkOn);
-        st.appendChild(rOn);
-
-        var rRd = el('div', 'switch-row');
-        rRd.appendChild(el('span', '', 'إخفاء علامة القراءة (قراءة الرسائل بالخفاء)'));
-        var chkRd = el('input');
-        chkRd.type = 'checkbox';
-        chkRd.checked = me.hideRead;
-        chkRd.onchange = function() { me.hideRead = chkRd.checked; syncProfile(); };
-        rRd.appendChild(chkRd);
-        st.appendChild(rRd);
-
-        var rCn = el('div', 'switch-row');
-        rCn.appendChild(el('span', '', 'رصيد محفظتك للهدايا'));
-        var cVal = el('strong', '', '💎 ' + me.coins + ' جوهرة');
-        cVal.style.color = 'var(--cyan)';
-        rCn.appendChild(cVal);
-        st.appendChild(rCn);
-
-        var instS = el('button', 'glass-btn', '📲 تثبيت تطبيق NEXA على الهاتف');
-        instS.style.cssText = 'width:100%; margin-top:12px; border-color:var(--cyan); color:var(--cyan);';
-        instS.onclick = triggerInstall;
-        st.appendChild(instS);
-
-        var addC = el('button', 'glass-btn', '🎁 شحن 200 جوهرة مجانية للتجربة');
-        addC.style.cssText = 'width:100%; margin-top:8px;';
-        addC.onclick = async function() { me.coins += 200; await syncProfile(); renderTab('settings'); };
-        st.appendChild(addC);
-
-        var delA = el('button', 'glass-btn', '🗑️ حذف حسابي نهائياً');
-        delA.style.cssText = 'width:100%; margin-top:8px; color:#f87171;';
-        delA.onclick = deleteAccount;
-        st.appendChild(delA);
-
-        var outB = el('button', 'nx-btn', '🚪 تسجيل الخروج');
-        outB.style.marginTop = '10px';
-        outB.onclick = async function() { await sb.auth.signOut(); location.reload(); };
-        st.appendChild(outB);
-        area.appendChild(st);
-      }
-    }
-
-    async function publishContent() {
-      var cat = document.getElementById('postCat').value;
-      var text = document.getElementById('postText').value.trim();
-      var media = document.getElementById('postMedia').value.trim();
-      var price = document.getElementById('postPrice').value.trim();
-      if (!text) return;
-      closeModal('createModal');
-      if (cat === 'live') {
-        var roomId = 'live_' + me.id;
-        socket.emit('start_live', { roomId: roomId, hostName: me.name, hostEmail: me.id, title: text });
-        openChat('🔴 لايف: ' + text, roomId, me.id);
-        return;
-      }
-      await sb.from('posts').insert({ author_email: me.id, author_name: me.name, category: cat, content: text, media_url: media, price: price });
-      renderTab(cat);
-    }
-
-    async function likePost(id, cur) { await sb.from('posts').update({ likes: cur + 1 }).eq('id', id); renderTab(currentTab); }
-    async function deletePost(id) { await sb.from('posts').delete().eq('id', id); renderTab(currentTab); }
-    async function toggleFollow(id) {
-      me.following = me.following.indexOf(id) !== -1 ? me.following.filter(function(e) { return e !== id; }) : me.following.concat(new Array(id));
-      await syncProfile();
-      renderTab(currentTab);
-    }
-    function savePost(id, text) {
-      var s = JSON.parse(localStorage.getItem('nx_saved_' + me.id) || '[]');
-      s.unshift({ id: id, text: text });
-      localStorage.setItem('nx_saved_' + me.id, JSON.stringify(s));
-      alert('تم الحفظ في المحفوظات 🔖');
-    }
-    async function deleteAccount() {
-      if (!confirm('هل أنت متأكد من حذف حسابك بالكامل؟')) return;
-      await sb.from('profiles').delete().eq('email', me.id);
-      await sb.auth.signOut();
-      location.reload();
-    }
-
-    function saveChat(title, roomId, partner) {
-      var list = JSON.parse(localStorage.getItem('nx_chats_' + me.id) || '[]');
-      if (!list.some(function(x) { return x.roomId === roomId; })) {
-        list.unshift({ title: title, roomId: roomId, partner: partner });
-        localStorage.setItem('nx_chats_' + me.id, JSON.stringify(list));
-      }
-    }
-    function quickDM(f) {
-      var pair = new Array(me.id, f).sort();
-      var roomId = 'dm_' + pair.at(0) + '_' + pair.at(1);
-      saveChat('👤 ' + f, roomId, f);
-      openChat('👤 ' + f, roomId, f);
-    }
-
-    function openChat(title, roomId, partner) {
-      activeRoom = roomId;
-      currentPartnerId = partner;
-      document.getElementById('mainArea').style.display = 'none';
-      document.getElementById('bottomBar').style.display = 'none';
-      document.getElementById('chatScreen').style.display = 'flex';
-      document.getElementById('chatPartnerTitle').textContent = title;
-      document.getElementById('chatPartnerStatus').textContent = (partner && onlineIds.indexOf(partner) !== -1) ? '🟢 متصل الآن' : 'خاصة ومشفّرة';
-      document.getElementById('messages').innerHTML = '';
-      socket.emit('join_private', { room: roomId });
-      socket.emit('mark_read', { hideRead: me.hideRead });
-    }
-    function closeChat() {
-      if (activeRoom.indexOf('live_') === 0) socket.emit('stop_live', activeRoom);
-      activeRoom = '';
-      document.getElementById('chatScreen').style.display = 'none';
-      document.getElementById('mainArea').style.display = 'flex';
-      document.getElementById('bottomBar').style.display = 'grid';
-    }
-    async function blockCurrentPartner() {
-      if (!currentPartnerId) return;
-      me.blocked.push(currentPartnerId);
-      await syncProfile();
-      closeChat();
-      renderTab('chats');
-    }
-
-    function sendText() {
-      var inp = document.getElementById('msgInput'), t = inp.value.trim();
-      if (!t) return;
-      socket.emit('send_message', { msgId: 'm_' + Date.now(), sender: me.id, user: me.name, type: 'text', text: t, lang: document.getElementById('myLang').value });
-      inp.value = '';
-    }
-    document.getElementById('sendBtn').onclick = sendText;
-    document.getElementById('msgInput').onkeypress = function(e) { if (e.key === 'Enter') sendText(); };
-
-    document.getElementById('imgFile').onchange = function(e) {
-      var f = e.target.files.item(0);
-      if (!f) return;
-      var r = new FileReader();
-      r.onload = function(ev) { socket.emit('send_message', { msgId: 'm_' + Date.now(), sender: me.id, user: me.name, type: 'image', text: ev.target.result }); };
-      r.readAsDataURL(f);
-    };
-
-    var rec = null, chunks = new Array();
-    document.getElementById('micBtn').onclick = async function() {
-      if (rec && rec.state === 'recording') {
-        rec.stop();
-        document.getElementById('micBtn').classList.remove('rec');
-        return;
-      }
-      var s = await navigator.mediaDevices.getUserMedia({ audio: true });
-      rec = new MediaRecorder(s);
-      chunks = new Array();
-      rec.ondataavailable = function(e) { chunks.push(e.data); };
-      rec.onstop = function() {
-        var r = new FileReader();
-        r.onloadend = function() { socket.emit('send_message', { msgId: 'm_' + Date.now(), sender: me.id, user: me.name, type: 'audio', text: r.result }); };
-        r.readAsDataURL(new Blob(chunks, { type: 'audio/webm' }));
-        s.getTracks().forEach(function(t) { t.stop(); });
-      };
-      rec.start();
-      document.getElementById('micBtn').classList.add('rec');
-    };
-
-    async function sendGift(name, price) {
-      if (me.coins < price) { alert('رصيدك غير كافٍ'); return; }
-      me.coins -= price;
-      await syncProfile();
-      closeModal('giftModal');
-      socket.emit('send_gift', { user: me.name, gift: name, price: price });
-    }
-    function playGame(g) { socket.emit('play_game', { game: g, user: me.name }); }
-
-    socket.on('online_list', function(list) { onlineIds = list; });
-    socket.on('live_list', function(list) { activeLives = list; });
-    socket.on('message_deleted', function(id) { var node = document.getElementById(id); if (node) node.remove(); });
-    socket.on('messages_read', function() { document.querySelectorAll('.read-tick').forEach(function(t) { t.style.color = '#38bdf8'; }); });
-    socket.on('gift_received', function(d) {
-      var box = document.getElementById('messages');
-      var gDiv = el('div', '', '🎁 أرسل ' + d.user + ' هدية: ' + d.gift + ' (💎 ' + d.price + ')');
-      gDiv.style.cssText = 'align-self:center; background:var(--aura); border:1px solid var(--cyan); color:#fff; padding:6px 14px; border-radius:14px; font-size:12px;';
-      box.appendChild(gDiv);
-      box.scrollTop = box.scrollHeight;
-    });
-    socket.on('system_msg', function(t) {
-      var box = document.getElementById('messages');
-      var sDiv = el('div', '', t);
-      sDiv.style.cssText = 'align-self:center; color:var(--cyan); font-size:12px;';
-      box.appendChild(sDiv);
-      box.scrollTop = box.scrollHeight;
-    });
-
-    socket.on('receive_message', async function(data) {
-      if (me.blocked.indexOf(data.sender) !== -1) return;
-      var isMine = data.sender === me.id, target = document.getElementById('myLang').value;
-      if (!isMine) socket.emit('mark_read', { hideRead: me.hideRead });
-      var trans = '';
-      if (data.type === 'text' && data.lang !== target && !isMine) {
-        try {
-          var t1 = 'https://', t2 = 'api.mymemory', t3 = '.translated.net/get?q=';
-          var url = t1 + t2 + t3 + encodeURIComponent(data.text) + '&langpair=' + data.lang + '|' + target;
-          var res = await fetch(url);
-          var j = await res.json();
-          trans = j.responseData.translatedText;
-        } catch (e) {}
-      }
-      var row = el('div', 'msg-row' + (isMine ? ' mine' : ''));
-      row.id = data.msgId;
-      var bub = el('div', 'bubble');
-      if (data.type === 'image') {
-        var im = el('img');
-        im.src = data.text;
-        im.style.cssText = 'max-width:210px; border-radius:10px;';
-        bub.appendChild(im);
-      } else if (data.type === 'audio') {
-        var au = el('audio');
-        au.controls = true;
-        au.src = data.text;
-        bub.appendChild(au);
-      } else {
-        bub.appendChild(el('div', '', data.text));
-      }
-      if (trans) bub.appendChild(el('div', 'trans-txt', '🌐 ' + trans));
-      row.appendChild(bub);
-
-      var foot = el('div', 'msg-foot');
-      foot.appendChild(el('span', '', data.user));
-      if (isMine) {
-        foot.appendChild(el('span', 'read-tick', '✓✓'));
-        var delB = el('span', '', '🗑️');
-        delB.style.cursor = 'pointer';
-        delB.onclick = function() { socket.emit('delete_message', { msgId: data.msgId }); };
-        foot.appendChild(delB);
-      }
-      row.appendChild(foot);
-      var box = document.getElementById('messages');
-      box.appendChild(row);
-      box.scrollTop = box.scrollHeight;
-    });
-
-    var stunUrl = 'stun:' + 'https://google.com';
-    async function startCall(video) {
-      openModal('callModal');
-      document.getElementById('callTitle').textContent = video ? '📹 جاري الاتصال فيديو...' : '📞 جاري الاتصال صوتياً...';
-      localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: video });
-      document.getElementById('localVideo').srcObject = localStream;
-      peerConn = new RTCPeerConnection({ iceServers: new Array({ urls: stunUrl }) });
-      localStream.getTracks().forEach(function(t) { peerConn.addTrack(t, localStream); });
-      peerConn.ontrack = function(e) { document.getElementById('remoteVideo').srcObject = e.streams.at(0); };
-      peerConn.onicecandidate = function(e) { if (e.candidate) socket.emit('ice_candidate', e.candidate); };
-      var offer = await peerConn.createOffer();
-      await peerConn.setLocalDescription(offer);
-      socket.emit('call_user', { offer: offer, video: video, caller: me.name });
-    }
-
-    socket.on('incoming_call', function(d) {
-      incomingOffer = d;
-      openModal('callModal');
-      document.getElementById('callTitle').textContent = (d.video ? '📹 مكالمة فيديو واردة من ' : '📞 مكالمة صوتية من ') + d.caller;
-      document.getElementById('acceptCallBtn').style.display = 'inline-block';
-    });
-
-    async function acceptCall() {
-        document.getElementById('acceptCallBtn').style.display = 'none';
-      localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: incomingOffer.video });
-      document.getElementById('localVideo').srcObject = localStream;
-      peerConn = new RTCPeerConnection({ iceServers: new Array({ urls: 'stun:https://google.com' }) });
-      localStream.getTracks().forEach(function(t) { peerConn.addTrack(t, localStream); });
-      peerConn.ontrack = function(e) { document.getElementById('remoteVideo').srcObject = e.streams.at(0); };
-      peerConn.onicecandidate = function(e) { if (e.candidate) socket.emit('ice_candidate', e.candidate); };
-      await peerConn.setRemoteDescription(new RTCSessionDescription(incomingOffer.offer));
-      var ans = await peerConn.createAnswer();
-      await peerConn.setLocalDescription(ans);
-      socket.emit('answer_call', ans);
-    }
-
-    socket.on('call_answered', async function(ans) { if (peerConn) await peerConn.setRemoteDescription(new RTCSessionDescription(ans)); });
-    socket.on('ice_candidate', async function(c) { if (peerConn) await peerConn.addIceCandidate(new RTCIceCandidate(c)); });
-    socket.on('call_ended', function() { cleanupCall(); });
-    function endCall() { socket.emit('end_call'); cleanupCall(); }
-    function cleanupCall() {
-      if (localStream) localStream.getTracks().forEach(function(t) { t.stop(); });
-      if (peerConn) peerConn.close();
-      peerConn = null;
-      closeModal('callModal');
-    }
-
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('/sw.js');
     }
     window.addEventListener('beforeinstallprompt', function(e) {
       e.preventDefault();
-      deferredPrompt = e;
+      deferredInstall = e;
     });
-    async function triggerInstall() {
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        await deferredPrompt.userChoice;
-        deferredPrompt = null;
+
+    async function installVibe() {
+      if (deferredInstall) {
+        deferredInstall.prompt();
+        await deferredInstall.userChoice;
+        deferredInstall = null;
       } else {
-        alert('لتثبيت NEXA على هاتفك:\n• أندرويد (Chrome): اضغط على النقاط الثلاث (⋮) في المتصفح ثم اختر "تثبيت التطبيق" أو "الإضافة إلى الشاشة الرئيسية".\n• آيفون (Safari): اضغط على زر المشاركة (↑) بالأسفل ثم "إضافة إلى الصفحة الرئيسية".');
+        alert('To install Vibe on your phone:\n• Android (Chrome): Tap the 3 dots (⋮) at top right -> "Install app" or "Add to Home screen".\n• iPhone (Safari): Tap the Share button (↑) -> "Add to Home Screen".');
+      }
+    }
+
+    if (user && user.id) {
+      initApp();
+    }
+
+    function enterVibe() {
+      var name = document.getElementById('userNameInput').value.trim();
+      var id = document.getElementById('userIdInput').value.trim().toLowerCase().replace(/\s+/g, '');
+      var lang = document.getElementById('defaultLang').value;
+      if (!name || !id) return;
+      user = { id: id, name: name, lang: lang, hideOnline: false, hideRead: false, blocked: new Array() };
+      localStorage.setItem('vibe_user', JSON.stringify(user));
+      initApp();
+    }
+
+    function initApp() {
+      document.getElementById('authScreen').style.display = 'none';
+      document.getElementById('appShell').style.display = 'flex';
+      socket.emit('register_user', user);
+      renderCurrentTab();
+    }
+
+    function saveUser() {
+      localStorage.setItem('vibe_user', JSON.stringify(user));
+      socket.emit('register_user', user);
+    }
+
+    function toggleMenu() {
+      var m = document.getElementById('topMenu');
+      m.style.display = m.style.display === 'block' ? 'none' : 'block';
+    }
+    function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+    function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+    function setFilter(f, chipEl) {
+      chatFilter = f;
+      document.querySelectorAll('.chip').forEach(function(c) { c.classList.remove('active'); });
+      if (chipEl) chipEl.classList.add('active');
+      renderCurrentTab();
+    }
+
+    function openTab(tab, btnEl) {
+      document.getElementById('topMenu').style.display = 'none';
+      exitChat();
+      currentTab = tab;
+      if (btnEl) {
+        document.querySelectorAll('.nav-btn').forEach(function(b) { b.classList.remove('active'); });
+        btnEl.classList.add('active');
+      }
+      document.getElementById('searchWrap').style.display = (tab === 'chats') ? 'block' : 'none';
+      document.getElementById('chatChips').style.display = (tab === 'chats') ? 'flex' : 'none';
+      renderCurrentTab();
+    }
+
+    function renderCurrentTab() {
+      var area = document.getElementById('viewArea');
+      area.innerHTML = '';
+
+      if (currentTab === 'chats') {
+        var q = (document.getElementById('searchInput').value || '').toLowerCase();
+        var filtered = chats.filter(function(c) {
+          if (user.blocked.indexOf(c.partner) !== -1) return false;
+          if (q && c.title.toLowerCase().indexOf(q) === -1) return false;
+          if (chatFilter === 'groups' && !c.isGroup) return false;
+          if (chatFilter === 'unread' && !c.unread) return false;
+          return true;
+        });
+
+        if (!filtered.length) {
+          var emp = el('div', '', 'No chats yet. Tap ✏️ at the top to start a chat or create a group.');
+          emp.style.cssText = 'text-align:center; color:var(--muted); margin-top:40px; font-size:13px;';
+          area.appendChild(emp);
+          return;
+        }
+
+        filtered.forEach(function(c) {
+          var isOn = !c.isGroup && onlineList.some(function(u) { return u.id === c.partner; });
+          var row = el('div', 'list-row');
+          var left = el('div'); left.style.cssText = 'display:flex; align-items:center; gap:12px;';
+          left.appendChild(el('div', 'avatar', c.isGroup ? '👥' : c.title.charAt(0).toUpperCase()));
+          var info = el('div');
+          var titleDiv = el('div'); titleDiv.style.fontWeight = '700';
+          if (isOn) titleDiv.appendChild(el('span', 'dot-online'));
+          titleDiv.appendChild(document.createTextNode(c.title));
+          var subDiv = el('div', '', c.lastMsg || 'Tap to chat');
+          subDiv.style.cssText = 'font-size:12px; color:var(--muted);';
+          info.appendChild(titleDiv); info.appendChild(subDiv);
+          left.appendChild(info);
+          var badge = el('span', '', c.unread ? '● New' : 'Open');
+          badge.style.cssText = 'font-size:11px; color:var(--teal);';
+          row.appendChild(left); row.appendChild(badge);
+          row.onclick = function() {
+            c.unread = false;
+            localStorage.setItem('vibe_chats', JSON.stringify(chats));
+            enterChat(c.title, c.roomId, c.partner, c.isGroup);
+          };
+          area.appendChild(row);
+        });
+      }
+
+      if (currentTab === 'updates') {
+        var strip = el('div', 'story-strip');
+        var addS = el('div', 'story-card');
+        addS.style.borderColor = 'var(--teal)';
+        var plus = el('strong', '', '+'); plus.style.cssText = 'color:var(--teal); font-size:20px;';
+        var addLbl = el('span', '', 'Add Status'); addLbl.style.fontSize = '11px';
+        addS.appendChild(plus); addS.appendChild(addLbl);
+        addS.onclick = function() {
+          var txt = prompt('Write a quick status update:');
+          if (!txt) return;
+          statuses.unshift({ author: user.name, text: txt, time: new Date().toLocaleTimeString() });
+          localStorage.setItem('vibe_statuses', JSON.stringify(statuses));
+          renderCurrentTab();
+        };
+        strip.appendChild(addS);
+
+        statuses.forEach(function(s) {
+          var sc = el('div', 'story-card');
+          var au = el('span', '', s.author); au.style.cssText = 'font-size:10px; color:var(--teal); font-weight:700;';
+          var tx = el('div', '', s.text); tx.style.cssText = 'font-size:11px; overflow:hidden;';
+          var tm = el('span', '', s.time); tm.style.cssText = 'font-size:9px; color:var(--muted);';
+          sc.appendChild(au); sc.appendChild(tx); sc.appendChild(tm);
+          strip.appendChild(sc);
+        });
+        area.appendChild(strip);
+
+        var chCard = el('div', 'list-row');
+        var chL = el('div');
+        var chT = el('strong', '', '📢 Global Vibe Channel');
+        var chS = el('div', '', 'Updates & new features'); chS.style.cssText = 'font-size:12px; color:var(--muted);';
+        chL.appendChild(chT); chL.appendChild(chS);
+        var chB = el('span', '', 'Following'); chB.style.cssText = 'color:var(--teal); font-size:12px;';
+        chCard.appendChild(chL); chCard.appendChild(chB);
+        area.appendChild(chCard);
+      }
+
+      if (currentTab === 'communities') {
+        var cm = el('div', 'list-row');
+        var cmL = el('div');
+        cmL.appendChild(el('strong', '', '🌐 New Community / Group'));
+        var cmS = el('div', '', 'Bring people together with live translation'); cmS.style.cssText = 'font-size:12px; color:var(--muted);';
+        cmL.appendChild(cmS);
+        var cmB = el('button', 'btn-primary', '+'); cmB.style.cssText = 'width:auto; padding:6px 14px;';
+        cmB.onclick = openNewGroupModal;
+        cm.appendChild(cmL); cm.appendChild(cmB);
+        area.appendChild(cm);
+      }
+
+      if (currentTab === 'calls') {
+        var quick = el('div', 'list-row');
+        var qL = el('div');
+        qL.appendChild(el('strong', '', '📞 Start Group Call (2 to 6 People)'));
+        var qS = el('div', '', 'Share Room ID with friends · Host gets 🎮 Games'); qS.style.cssText = 'font-size:12px; color:var(--muted);';
+        qL.appendChild(qS);
+        var qB = el('button', 'btn-primary', 'Call'); qB.style.cssText = 'width:auto; padding:8px 14px;';
+        qB.onclick = promptGroupCall;
+        quick.appendChild(qL); quick.appendChild(qB);
+        area.appendChild(quick);
+
+        callLogs.forEach(function(l) {
+          var r = el('div', 'list-row');
+          var rL = el('div');
+          rL.appendChild(el('strong', '', l.title));
+          var rS = el('div', '', l.time); rS.style.cssText = 'font-size:11px; color:var(--muted);';
+          rL.appendChild(rS);
+          var rB = el('span', '', 'Rejoin'); rB.style.cssText = 'color:var(--teal); font-size:12px;';
+          r.appendChild(rL); r.appendChild(rB);
+          r.onclick = function() { activeRoom = l.roomId; startGroupCall(true); };
+          area.appendChild(r);
+        });
+      }
+
+      if (currentTab === 'settings') {
+        var card = el('div', ''); card.style.cssText = 'background:var(--surface); border-radius:18px; padding:16px;';
+        var h = el('strong', '', '⚙️ Settings (Account, Privacy, Chats & Storage)'); h.style.color = 'var(--teal)';
+        card.appendChild(h);
+
+        var r1 = el('div', 'set-row');
+        r1.appendChild(el('span', '', 'Display Name')); r1.appendChild(el('strong', '', user.name));
+        card.appendChild(r1);
+
+        var r2 = el('div', 'set-row');
+        r2.appendChild(el('span', '', 'ID / Phone'));
+        var idSp = el('span', '', user.id); idSp.style.color = 'var(--muted)';
+        r2.appendChild(idSp); card.appendChild(r2);
+
+        var r3 = el('div', 'set-row');
+        r3.appendChild(el('span', '', 'Translation Language'));
+        var sel = el('select', 'btn-ghost');
+        var langs = new Array(
+          { v: 'en', t: 'English' }, { v: 'ar', t: 'Arabic' }, { v: 'it', t: 'Italian' },
+          { v: 'ro', t: 'Romanian' }, { v: 'pt', t: 'Brazilian PT' }, { v: 'zh-CN', t: 'Chinese' },
+          { v: 'fr', t: 'French' }, { v: 'es', t: 'Spanish' }
+        );
+        langs.forEach(function(lg) {
+          var opt = el('option', '', lg.t); opt.value = lg.v;
+          if (user.lang === lg.v) opt.selected = true;
+          sel.appendChild(opt);
+        });
+        sel.onchange = function() { user.lang = sel.value; saveUser(); };
+        r3.appendChild(sel); card.appendChild(r3);
+
+        var r4 = el('div', 'set-row');
+        r4.appendChild(el('span', '', 'Privacy: Hide Online Status'));
+        var cOn = el('input'); cOn.type = 'checkbox'; cOn.checked = user.hideOnline;
+        cOn.onchange = function() { user.hideOnline = cOn.checked; saveUser(); };
+        r4.appendChild(cOn); card.appendChild(r4);
+
+        var r5 = el('div', 'set-row');
+        r5.appendChild(el('span', '', 'Privacy: Hide Read Receipts'));
+        var cRd = el('input'); cRd.type = 'checkbox'; cRd.checked = user.hideRead;
+        cRd.onchange = function() { user.hideRead = cRd.checked; saveUser(); };
+        r5.appendChild(cRd); card.appendChild(r5);
+
+        var r6 = el('div', 'set-row');
+        r6.appendChild(el('span', '', 'Storage: Clear Chat History'));
+        var clrB = el('button', 'btn-ghost', 'Clear');
+        clrB.onclick = function() { localStorage.removeItem('vibe_chats'); chats = new Array(); alert('Cleared'); };
+        r6.appendChild(clrB); card.appendChild(r6);
+
+        var r7 = el('div', 'set-row');
+        r7.appendChild(el('span', '', 'Help & Privacy Policy'));
+        var hlpB = el('button', 'btn-ghost', 'View');
+        hlpB.onclick = function() { alert('Vibe Privacy: Messages & calls are private. You can block users or delete your account anytime.'); };
+        r7.appendChild(hlpB); card.appendChild(r7);
+
+        var delB = el('button', 'btn-ghost', 'Delete Account & Log Out');
+        delB.style.cssText = 'width:100%; margin-top:14px; color:#f87171;';
+        delB.onclick = function() { localStorage.clear(); location.reload(); };
+        card.appendChild(delB);
+
+        area.appendChild(card);
+      }
+    }
+
+    function openNewChatModal() {
+      isGroupModal = false;
+      document.getElementById('modalChatHeading').textContent = 'New Direct Chat';
+      document.getElementById('targetContactInput').placeholder = 'Friend phone number or email';
+      document.getElementById('groupSecretInput').style.display = 'none';
+      openModal('newChatModal');
+    }
+
+    function openNewGroupModal() {
+      document.getElementById('topMenu').style.display = 'none';
+      isGroupModal = true;
+      document.getElementById('modalChatHeading').textContent = 'Create / Join Group';
+      document.getElementById('targetContactInput').placeholder = 'Group Name';
+      document.getElementById('groupSecretInput').style.display = 'block';
+      openModal('newChatModal');
+    }
+
+    function confirmNewChat() {
+      var val = document.getElementById('targetContactInput').value.trim();
+      var pass = document.getElementById('groupSecretInput').value.trim();
+      if (!val) return;
+      closeModal('newChatModal');
+
+      if (isGroupModal) {
+        var roomId = 'grp_' + val.toLowerCase().replace(/\s+/g, '') + '' + pass;
+        upsertChat(val, roomId, '', true);
+        enterChat(val, roomId, '', true);
+      } else {
+        var partner = val.toLowerCase().replace(/\s+/g, '');
+        var pair = new Array(user.id, partner).sort();
+        var dmId = 'dm_' + pair.at(0) + '_' + pair.at(1);
+        upsertChat(val, dmId, partner, false);
+        enterChat(val, dmId, partner, false);
+      }
+    }
+
+    function upsertChat(title, roomId, partner, isGroup) {
+      if (!chats.some(function(c) { return c.roomId === roomId; })) {
+        chats.unshift({ title: title, roomId: roomId, partner: partner, isGroup: isGroup, lastMsg: '', unread: false });
+        localStorage.setItem('vibe_chats', JSON.stringify(chats));
+      }
+    }
+
+    function enterChat(title, roomId, partner, isGroup) {
+      activeRoom = roomId;
+      activePartner = partner;
+      document.getElementById('viewArea').style.display = 'none';
+      document.getElementById('searchWrap').style.display = 'none';
+      document.getElementById('chatChips').style.display = 'none';
+      document.getElementById('bottomNav').style.display = 'none';
+      document.getElementById('chatView').style.display = 'flex';
+      document.getElementById('activeChatTitle').textContent = title;
+      document.getElementById('activeChatSub').textContent = isGroup ? 'Group · Translated' : 'Direct · Translated';
+      document.getElementById('msgList').innerHTML = '';
+      socket.emit('join_chat', roomId);
+      if (!user.hideRead) socket.emit('mark_read', { roomId: roomId, readerId: user.id });
+    }
+
+    function exitChat() {
+      activeRoom = '';
+      document.getElementById('chatView').style.display = 'none';
+      document.getElementById('viewArea').style.display = 'flex';
+      document.getElementById('bottomNav').style.display = 'grid';
+      if (currentTab === 'chats') {
+        document.getElementById('searchWrap').style.display = 'block';
+        document.getElementById('chatChips').style.display = 'flex';
+      }
+    }
+
+    function blockActiveUser() {
+      if (!activePartner) return;
+      user.blocked.push(activePartner);
+      saveUser();
+      exitChat();
+      renderCurrentTab();
+    }
+
+    function sendTextMessage() {
+      var inp = document.getElementById('msgText');
+      var txt = inp.value.trim();
+      if (!txt || !activeRoom) return;
+      socket.emit('send_msg', {
+        roomId: activeRoom,
+        msgId: 'm_' + Date.now(),
+        senderId: user.id,
+        senderName: user.name,
+        type: 'text',
+        text: txt,
+        lang: user.lang
+      });
+      inp.value = '';
+    }
+
+    document.getElementById('sendMsgBtn').onclick = sendTextMessage;
+    document.getElementById('msgText').onkeypress = function(e) { if (e.key === 'Enter') sendTextMessage(); };
+
+    document.getElementById('photoInput').onchange = function(e) {
+      var f = e.target.files.item(0);
+      if (!f || !activeRoom) return;
+      var r = new FileReader();
+      r.onload = function(ev) {
+        socket.emit('send_msg', {
+          roomId: activeRoom,
+          msgId: 'm_' + Date.now(),
+          senderId: user.id,
+          senderName: user.name,
+          type: 'image',
+          text: ev.target.result,
+          lang: user.lang
+        });
+      };
+      r.readAsDataURL(f);
+    };
+
+    var mediaRec = null;
+    var audioChunks = new Array();
+    var recognizedTranscript = '';
+    var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    var recognizer = null;
+
+    document.getElementById('voiceBtn').onclick = async function() {
+      if (mediaRec && mediaRec.state === 'recording') {
+        mediaRec.stop();
+        if (recognizer) try { recognizer.stop(); } catch (e) {}
+        document.getElementById('voiceBtn').classList.remove('rec');
+        return;
+      }
+
+      var stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      mediaRec = new MediaRecorder(stream);
+      audioChunks = new Array();
+      recognizedTranscript = '';
+
+      if (SpeechRec) {
+        recognizer = new SpeechRec();
+        recognizer.lang = user.lang;
+        recognizer.continuous = true;
+        recognizer.onresult = function(ev) {
+          var t = '';
+          for (var i = 0; i < ev.results.length; i++) {
+            t += ev.results[i].transcript + ' ';
+          }
+          recognizedTranscript = t.trim();
+        };
+        try { recognizer.start(); } catch (e) {}
+      }
+
+      mediaRec.ondataavailable = function(e) { audioChunks.push(e.data); };
+      mediaRec.onstop = function() {
+        var reader = new FileReader();
+        reader.onloadend = function() {
+          socket.emit('send_msg', {
+            roomId: activeRoom,
+            msgId: 'm_' + Date.now(),
+            senderId: user.id,
+            senderName: user.name,
+            type: 'audio',
+            audioData: reader.result,
+            transcript: recognizedTranscript,
+            lang: user.lang
+          });
+        };
+        reader.readAsDataURL(new Blob(audioChunks, { type: 'audio/webm' }));
+        stream.getTracks().forEach(function(t) { t.stop(); });
+      };
+      mediaRec.start();
+      document.getElementById('voiceBtn').classList.add('rec');
+    };
+
+    async function translateText(text, fromLang, toLang) {
+      if (!text || fromLang === toLang) return '';
+      try {
+        var t1 = 'https://', t2 = 'api.mymemory', t3 = '.translated.net/get?q=';
+        var url = t1 + t2 + t3 + encodeURIComponent(text) + '&langpair=' + fromLang + '|' + toLang;
+        var res = await fetch(url);
+        var data = await res.json();
+        return data.responseData.translatedText || '';
+      } catch (e) {
+        return '';
+      }
+    }
+
+    socket.on('online_users', function(list) {
+      onlineList = list;
+      document.getElementById('onlineCount').textContent = '● ' + list.length + ' Online';
+    });
+
+    socket.on('msg_deleted', function(id) {
+      var node = document.getElementById(id);
+      if (node) node.remove();
+    });
+
+    socket.on('msgs_read', function() {
+      document.querySelectorAll('.tick').forEach(function(t) { t.style.color = '#38bdf8'; });
+    });
+
+    socket.on('receive_msg', async function(msg) {
+      if (user.blocked.indexOf(msg.senderId) !== -1) return;
+      var isMine = msg.senderId === user.id;
+      if (!isMine && !user.hideRead) socket.emit('mark_read', { roomId: msg.roomId, readerId: user.id });
+      var box = el('div', 'msg-box' + (isMine ? ' mine' : ''));
+      box.id = msg.msgId;
+      var bub = el('div', 'bubble');
+
+      if (msg.type === 'image') {
+        var im = el('img');
+        im.src = msg.text;
+        im.style.cssText = 'max-width:210px; border-radius:12px;';
+        bub.appendChild(im);
+      } else if (msg.type === 'audio') {
+        var au = el('audio');
+        au.controls = true;
+        au.src = msg.audioData;
+        au.style.maxWidth = '220px';
+        bub.appendChild(au);
+        if (msg.transcript) {
+          var trLine1 = el('div', 'trans-line', '📝 ' + msg.transcript);
+          bub.appendChild(trLine1);
+          if (!isMine && msg.lang !== user.lang) {
+            var trAudio = await translateText(msg.transcript, msg.lang, user.lang);
+            if (trAudio) bub.appendChild(el('div', 'trans-line', '🌐 ' + trAudio));
+          }
+        }
+      } else {
+        bub.appendChild(el('div', '', msg.text));
+        if (!isMine && msg.lang !== user.lang) {
+          var tr = await translateText(msg.text, msg.lang, user.lang);
+          if (tr) bub.appendChild(el('div', 'trans-line', '🌐 ' + tr));
+        }
+      }
+
+      box.appendChild(bub);
+      var meta = el('div', 'msg-meta');
+      meta.appendChild(el('span', '', msg.senderName));
+      if (isMine) {
+        meta.appendChild(el('span', 'tick', '✓✓'));
+        var delIco = el('span', '', '🗑️');
+        delIco.style.cursor = 'pointer';
+        delIco.onclick = function() { socket.emit('delete_msg', { roomId: msg.roomId, msgId: msg.msgId }); };
+        meta.appendChild(delIco);
+      }
+      box.appendChild(meta);
+
+      var list = document.getElementById('msgList');
+      list.appendChild(box);
+      list.scrollTop = list.scrollHeight;
+    });
+
+    function promptGroupCall() {
+      var code = prompt('Enter Call Room Name or Code (up to 6 people):', 'vibe_room_1');
+      if (!code) return;
+      activeRoom = code.trim();
+      startGroupCall(true);
+    }
+
+    async function startGroupCall(isVideo) {
+      activeCallId = activeRoom || ('call_' + user.id);
+      document.getElementById('callOverlay').style.display = 'flex';
+      document.getElementById('callRoomTitle').textContent = 'Call: ' + activeCallId;
+      document.getElementById('videoGrid').innerHTML = '';
+
+      localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: isVideo });
+      addVideoTile('local', user.name + ' (You)', localStream, true);
+      socket.emit('join_call', { callId: activeCallId, user: user, isVideo: isVideo });
+
+      callLogs.unshift({ title: 'Call: ' + activeCallId, roomId: activeCallId, time: new Date().toLocaleTimeString() });
+      localStorage.setItem('vibe_calls', JSON.stringify(callLogs.slice(0, 15)));
+    }
+
+    function addVideoTile(id, label, stream, muted) {
+      if (document.getElementById('tile_' + id)) return;
+      var tile = el('div', 'vid-tile');
+      tile.id = 'tile_' + id;
+      var v = el('video');
+      v.autoplay = true;
+      v.playsInline = true;
+      if (muted) v.muted = true;
+      v.srcObject = stream;
+      var tag = el('div', 'vid-tag', label);
+      tile.appendChild(v);
+      tile.appendChild(tag);
+      document.getElementById('videoGrid').appendChild(tile);
+    }
+
+    var stunSrv = 'stun:' + 'https://google.com';
+    function createPeer(targetSocketId, targetName, initiator) {
+      var pc = new RTCPeerConnection({ iceServers: new Array({ urls: stunSrv }) });
+      peers[targetSocketId] = pc;
+      localStream.getTracks().forEach(function(t) { pc.addTrack(t, localStream); });
+      pc.ontrack = function(e) { addVideoTile(targetSocketId, targetName, e.streams.at(0), false); };
+      pc.onicecandidate = function(e) {
+        if (e.candidate) socket.emit('webrtc_signal', { toSocketId: targetSocketId, signal: { candidate: e.candidate } });
+      };
+      if (initiator) {
+        pc.createOffer().then(function(offer) {
+          pc.setLocalDescription(offer);
+          socket.emit('webrtc_signal', { toSocketId: targetSocketId, signal: { sdp: offer } });
+        });
+      }
+      return pc;
+    }
+
+    socket.on('call_full', function() {
+      alert('This call already has the maximum of 6 participants.');
+      leaveGroupCall();
+    });
+
+    socket.on('call_state', function(data) {
+      isHost = (data.hostId === user.id);
+      document.getElementById('hostGameBtn').style.display = isHost ? 'inline-block' : 'none';
+      document.getElementById('callCountTxt').textContent = data.members.length + ' / 6 participants';
+      data.members.forEach(function(m) {
+        if (m.socketId !== socket.id) createPeer(m.socketId, m.name, true);
+      });
+      if (data.game) renderScoreBanner(data.game);
+    });
+
+    socket.on('peer_joined', function(data) {
+      document.getElementById('callCountTxt').textContent = data.members.length + ' / 6 participants';
+    });
+
+    socket.on('webrtc_signal', async function(data) {
+      var pc = peers[data.fromSocketId] || createPeer(data.fromSocketId, 'Member', false);
+      if (data.signal.sdp) {
+        await pc.setRemoteDescription(new RTCSessionDescription(data.signal.sdp));
+        if (data.signal.sdp.type === 'offer') {
+          var ans = await pc.createAnswer();
+          await pc.setLocalDescription(ans);
+          socket.emit('webrtc_signal', { toSocketId: data.fromSocketId, signal: { sdp: ans } });
+        }
+      } else if (data.signal.candidate) {
+        await pc.addIceCandidate(new RTCIceCandidate(data.signal.candidate));
+      }
+    });
+
+    socket.on('peer_left', function(data) {
+      var tile = document.getElementById('tile_' + data.socketId);
+      if (tile) tile.remove();
+      if (peers[data.socketId]) { peers[data.socketId].close(); delete peers[data.socketId]; }
+      isHost = (data.hostId === user.id);
+      document.getElementById('hostGameBtn').style.display = isHost ? 'inline-block' : 'none';
+      document.getElementById('callCountTxt').textContent = data.members.length + ' / 6 participants';
+    });
+
+    function toggleMute() {
+      if (!localStream) return;
+      var track = localStream.getAudioTracks().at(0);
+      if (track) { track.enabled = !track.enabled; document.getElementById('muteBtn').style.opacity = track.enabled ? '1' : '0.4'; }
+    }
+
+    function toggleCam() {
+      if (!localStream) return;
+      var track = localStream.getVideoTracks().at(0);
+      if (track) { track.enabled = !track.enabled; document.getElementById('camBtn').style.opacity = track.enabled ? '1' : '0.4'; }
+    }
+
+    function leaveGroupCall() {
+      socket.emit('leave_call');
+      if (localStream) localStream.getTracks().forEach(function(t) { t.stop(); });
+      Object.keys(peers).forEach(function(k) { peers[k].close(); });
+      peers = {};
+      document.getElementById('callOverlay').style.display = 'none';
+      document.getElementById('scoreBanner').style.display = 'none';
+    }
+
+    function launchHostGame() {
+      var gameType = document.getElementById('gameTypeSel').value;
+      var mode = document.getElementById('gameModeSel').value;
+      closeModal('gameSetupModal');
+      socket.emit('start_call_game', { callId: activeCallId, gameType: gameType, mode: mode });
+    }
+
+    socket.on('game_updated', function(g) { renderScoreBanner(g); });
+
+    function renderScoreBanner(g) {
+      var banner = document.getElementById('scoreBanner');
+      banner.style.display = 'block';
+      banner.innerHTML = '';
+
+      var topRow = el('div');
+      topRow.style.cssText = 'display:flex; justify-content:space-between; align-items:center; gap:6px;';
+      var scoreParts = Object.keys(g.scores).map(function(k) { return k + ': ' + g.scores[k]; }).join('  |  ');
+      var scStrong = el('strong', '', '🏆 ' + scoreParts);
+      scStrong.style.color = 'var(--teal)';
+      topRow.appendChild(scStrong);
+
+      var btnWrap = el('div');
+      btnWrap.style.cssText = 'display:flex; gap:4px;';
+      if (g.mode === '2v2') {
+        var bA = el('button', 'btn-primary', 'Team A');
+        bA.style.cssText = 'width:auto; padding:4px 8px; font-size:11px;';
+        bA.onclick = function() { socket.emit('play_game_turn', { callId: activeCallId, playerName: user.name, team: 'Team A' }); };
+        var bB = el('button', 'btn-primary', 'Team B');
+        bB.style.cssText = 'width:auto; padding:4px 8px; font-size:11px;';
+        bB.onclick = function() { socket.emit('play_game_turn', { callId: activeCallId, playerName: user.name, team: 'Team B' }); };
+        btnWrap.appendChild(bA);
+        btnWrap.appendChild(bB);
+      } else {
+        var bP = el('button', 'btn-primary', 'Play Turn');
+        bP.style.cssText = 'width:auto; padding:4px 10px; font-size:11px;';
+        bP.onclick = function() { socket.emit('play_game_turn', { callId: activeCallId, playerName: user.name }); };
+        btnWrap.appendChild(bP);
+      }
+      topRow.appendChild(btnWrap);
+      banner.appendChild(topRow);
+
+      var evDiv = el('div', '', g.lastEvent);
+      evDiv.style.cssText = 'margin-top:4px; color:#e2e8f0;';
+      banner.appendChild(evDiv);
+
+      if (g.question) {
+        var qDiv = el('div', '', 'Q: ' + g.question.q + ' (Ans: ' + g.question.a + ')');
+        qDiv.style.cssText = 'margin-top:4px; color:#99f6e4;';
+        banner.appendChild(qDiv);
       }
     }
   </script>

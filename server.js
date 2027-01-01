@@ -1,126 +1,251 @@
 const express = require('express');
 const http = require('http');
 const { Server } = require('socket.io');
+const path = require('path');
+const zlib = require('zlib');
 
 const app = express();
 const server = http.createServer(app);
-const io = new Server(server, { maxHttpBufferSize: 1.5e7 });
+const io = new Server(server, {
+  maxHttpBufferSize: 15 * 1024 * 1024
+});
 
-app.use(express.static('public'));
+const PORT = process.env.PORT || 3000;
+app.use(express.static(path.join(__dirname, 'public')));
 
-const triviaQuestions = [
-  { q: 'What is the capital of Italy? / ما هي عاصمة إيطاليا؟', a: ['rome', 'roma', 'روما'] },
-  { q: 'How many continents are there? / كم عدد القارات في العالم؟', a: ['7', 'seven', 'سبعة', 'سبع'] },
-  { q: 'What planet is known as the Red Planet? / ما هو الكوكب الأحمر؟', a: ['mars', 'marte', 'المريخ'] },
-  { q: 'What is H2O? / ما هو الرمز الكيميائي للماء؟', a: ['water', 'acqua', 'الماء', 'ماء'] }
-];
-
-const roomGames = {};
-const onlineUsers = new Map();
-const activeLives = new Map();
-
-io.on('connection', (socket) => {
-  socket.currentRoom = null;
-  socket.userEmail = null;
-
-  socket.on('register_presence', (data) => {
-    socket.userEmail = data.email;
-    if (!data.hideOnline) {
-      onlineUsers.set(data.email, socket.id);
-    } else {
-      onlineUsers.delete(data.email);
+function crc32(buf) {
+  let c = 0xffffffff;
+  for (let i = 0; i < buf.length; i++) {
+    c ^= buf[i];
+    for (let k = 0; k < 8; k++) {
+      c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
     }
-    io.emit('online_list', Array.from(onlineUsers.keys()));
-  });
+  }
+  return (c ^ 0xffffffff) >>> 0;
+}
 
-  socket.on('join_private', (data) => {
-    if (socket.currentRoom) socket.leave(socket.currentRoom);
-    socket.join(data.room);
-    socket.currentRoom = data.room;
-  });
+function pngChunk(type, data) {
+  const len = Buffer.alloc(4);
+  len.writeUInt32BE(data.length, 0);
+  const typeBuf = Buffer.from(type, 'ascii');
+  const crcBuf = Buffer.alloc(4);
+  crcBuf.writeUInt32BE(crc32(Buffer.concat(new Array(typeBuf, data))), 0);
+  return Buffer.concat(new Array(len, typeBuf, data, crcBuf));
+}
 
-  socket.on('send_message', (data) => {
-    const room = socket.currentRoom;
-    if (!room) return;
-    io.to(room).emit('receive_message', data);
-
-    if (data.type === 'text' && roomGames[room]) {
-      if (roomGames[room].a.includes(data.text.trim().toLowerCase())) {
-        const winner = data.user;
-        delete roomGames[room];
-        io.to(room).emit('system_msg', '🏆 ' + winner + ' won the Trivia round!');
+function createVibeIcon(size) {
+  const rowBytes = size * 4 + 1;
+  const raw = Buffer.alloc(rowBytes * size);
+  const pad = Math.floor(size * 0.18);
+  for (let y = 0; y < size; y++) {
+    raw[y * rowBytes] = 0;
+    for (let x = 0; x < size; x++) {
+      const idx = y * rowBytes + 1 + x * 4;
+      const inBox = x > pad && x < size - pad && y > pad && y < size - pad;
+      if (inBox) {
+        raw[idx] = 20; raw[idx + 1] = 184; raw[idx + 2] = 166; raw[idx + 3] = 255;
+      } else {
+        raw[idx] = 15; raw[idx + 1] = 23; raw[idx + 2] = 42; raw[idx + 3] = 255;
       }
     }
+  }
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(size, 0);
+  ihdr.writeUInt32BE(size, 4);
+  ihdr[8] = 8; ihdr[9] = 6;
+  const idat = zlib.deflateSync(raw);
+  return Buffer.concat(new Array(
+    Buffer.from(new Array(137, 80, 78, 71, 13, 10, 26, 10)),
+    pngChunk('IHDR', ihdr),
+    pngChunk('IDAT', idat),
+    pngChunk('IEND', Buffer.alloc(0))
+  ));
+}
+
+const icon192 = createVibeIcon(192);
+const icon512 = createVibeIcon(512);
+
+app.get('/icon-192.png', (req, res) => res.type('png').send(icon192));
+app.get('/icon-512.png', (req, res) => res.type('png').send(icon512));
+
+app.get('/manifest.json', (req, res) => {
+  res.json({
+    id: '/vibe-chat-v1',
+    name: 'Vibe - Smart Chat & Calls',
+    short_name: 'Vibe',
+    start_url: '/',
+    scope: '/',
+    display: 'standalone',
+    orientation: 'portrait',
+    background_color: '#0f172a',
+    theme_color: '#0f172a',
+    icons: new Array(
+      { src: '/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+      { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+    )
+  });
+});
+
+app.get('/sw.js', (req, res) => {
+  res.type('application/javascript').send(
+    "self.addEventListener('install', function(e) { self.skipWaiting(); });\n" +
+    "self.addEventListener('activate', function(e) { e.waitUntil(clients.claim()); });\n" +
+    "self.addEventListener('fetch', function(e) { e.respondWith(fetch(e.request)); });"
+  );
+});
+
+const onlineUsers = new Map();
+const callRooms = new Map();
+const triviaBank = new Array(
+  { q: 'What is the capital of Italy?', a: 'Rome' },
+  { q: 'How many continents are there?', a: '7' },
+  { q: 'What is the fastest land animal?', a: 'Cheetah' },
+  { q: 'Which planet is known as the Red Planet?', a: 'Mars' },
+  { q: 'How many players are on a football team?', a: '11' }
+);
+
+io.on('connection', (socket) => {
+  socket.on('register_user', (user) => {
+    if (!user || !user.id) return;
+    socket.userData = user;
+    if (!user.hideOnline) {
+      onlineUsers.set(user.id, { socketId: socket.id, name: user.name, id: user.id });
+    } else {
+      onlineUsers.delete(user.id);
+    }
+    io.emit('online_users', Array.from(onlineUsers.values()));
   });
 
-  socket.on('delete_message', (data) => {
-    if (socket.currentRoom) io.to(socket.currentRoom).emit('message_deleted', data.msgId);
+  socket.on('join_chat', (roomId) => {
+    if (roomId) socket.join(roomId);
+  });
+
+  socket.on('send_msg', (msg) => {
+    if (!msg || !msg.roomId) return;
+    io.to(msg.roomId).emit('receive_msg', msg);
+  });
+
+  socket.on('delete_msg', (data) => {
+    if (data && data.roomId && data.msgId) io.to(data.roomId).emit('msg_deleted', data.msgId);
   });
 
   socket.on('mark_read', (data) => {
-    if (socket.currentRoom && !data.hideRead) {
-      socket.to(socket.currentRoom).emit('messages_read');
+    if (data && data.roomId) socket.to(data.roomId).emit('msgs_read', data);
+  });
+
+  socket.on('join_call', (data) => {
+    if (!data || !data.callId || !data.user) return;
+    const callId = data.callId;
+    const user = data.user;
+    if (!callRooms.has(callId)) {
+      callRooms.set(callId, { hostId: user.id, members: new Array(), game: null });
+    }
+    const room = callRooms.get(callId);
+    if (room.members.length >= 6) {
+      socket.emit('call_full');
+      return;
+    }
+    socket.join('call_' + callId);
+    socket.currentCall = callId;
+    room.members = room.members.filter((m) => m.id !== user.id);
+    room.members.push({ socketId: socket.id, id: user.id, name: user.name });
+
+    socket.emit('call_state', {
+      hostId: room.hostId,
+      members: room.members,
+      game: room.game,
+      isVideo: data.isVideo
+    });
+    socket.to('call_' + callId).emit('peer_joined', {
+      socketId: socket.id,
+      user: user,
+      members: room.members
+    });
+  });
+
+  socket.on('webrtc_signal', (data) => {
+    if (data && data.toSocketId) {
+      io.to(data.toSocketId).emit('webrtc_signal', { fromSocketId: socket.id, signal: data.signal });
     }
   });
 
-  socket.on('typing', (data) => {
-    if (socket.currentRoom) socket.to(socket.currentRoom).emit('user_typing', data);
-  });
+  socket.on('start_call_game', (data) => {
+    if (!data) return;
+    const room = callRooms.get(data.callId);
+    if (!room || !socket.userData || room.hostId !== socket.userData.id) return;
 
-  socket.on('react_message', (data) => {
-    if (socket.currentRoom) io.to(socket.currentRoom).emit('message_reacted', data);
-  });
-
-  socket.on('send_gift', (data) => {
-    if (socket.currentRoom) io.to(socket.currentRoom).emit('gift_received', data);
-  });
-
-  socket.on('play_game', (data) => {
-    const room = socket.currentRoom;
-    if (!room) return;
-    if (data.game === 'dice') {
-      io.to(room).emit('system_msg', '🎲 ' + data.user + ' rolled: ' + (Math.floor(Math.random() * 6) + 1));
-    } else if (data.game === 'coin') {
-      io.to(room).emit('system_msg', '🪙 ' + data.user + ' flipped: ' + (Math.random() < 0.5 ? 'Heads' : 'Tails'));
-    } else if (data.game === 'trivia') {
-      const item = triviaQuestions[Math.floor(Math.random() * triviaQuestions.length)];
-      roomGames[room] = item;
-      io.to(room).emit('system_msg', '🧠 Trivia: ' + item.q);
+    const scores = {};
+    if (data.mode === '2v2') {
+      scores['Team A'] = 0;
+      scores['Team B'] = 0;
+    } else {
+      room.members.forEach((m) => { scores[m.name] = 0; });
     }
+
+    const question = data.gameType === 'trivia'
+      ? triviaBank[Math.floor(Math.random() * triviaBank.length)]
+      : null;
+
+    room.game = { gameType: data.gameType, mode: data.mode, scores: scores, question: question, lastEvent: 'Match started!' };
+    io.to('call_' + data.callId).emit('game_updated', room.game);
   });
 
-  socket.on('call_user', (data) => {
-    if (socket.currentRoom) socket.to(socket.currentRoom).emit('incoming_call', data);
-  });
-  socket.on('answer_call', (data) => {
-    if (socket.currentRoom) socket.to(socket.currentRoom).emit('call_answered', data);
-  });
-  socket.on('ice_candidate', (data) => {
-    if (socket.currentRoom) socket.to(socket.currentRoom).emit('ice_candidate', data);
-  });
-  socket.on('end_call', () => {
-    if (socket.currentRoom) socket.to(socket.currentRoom).emit('call_ended');
+  socket.on('play_game_turn', (data) => {
+    if (!data) return;
+    const room = callRooms.get(data.callId);
+    if (!room || !room.game) return;
+    const g = room.game;
+    const key = g.mode === '2v2' ? (data.team || 'Team A') : data.playerName;
+
+    if (g.gameType === 'dice') {
+      const roll = Math.floor(Math.random() * 6) + 1;
+      g.scores[key] = (g.scores[key] || 0) + (roll === 6 ? 1 : 0);
+      g.lastEvent = '🎲 ' + data.playerName + ' rolled (' + roll + ')';
+    } else if (g.gameType === 'cards') {
+      const card = Math.floor(Math.random() * 13) + 1;
+      g.scores[key] = (g.scores[key] || 0) + (card >= 10 ? 1 : 0);
+      g.lastEvent = '🃏 ' + data.playerName + ' drew card (' + card + ')';
+    } else if (g.gameType === 'trivia') {
+      g.scores[key] = (g.scores[key] || 0) + 1;
+      g.question = triviaBank[Math.floor(Math.random() * triviaBank.length)];
+      g.lastEvent = '🧠 +1 point for ' + key + '!';
+    }
+    io.to('call_' + data.callId).emit('game_updated', g);
   });
 
-  socket.on('start_live', (data) => {
-    activeLives.set(data.roomId, { roomId: data.roomId, hostName: data.hostName, hostEmail: data.hostEmail, title: data.title });
-    io.emit('live_list', Array.from(activeLives.values()));
-  });
-  socket.on('stop_live', (roomId) => {
-    activeLives.delete(roomId);
-    io.emit('live_list', Array.from(activeLives.values()));
-  });
-  socket.on('get_lives', () => {
-    socket.emit('live_list', Array.from(activeLives.values()));
+  socket.on('leave_call', () => {
+    const callId = socket.currentCall;
+    if (!callId || !callRooms.has(callId)) return;
+    const room = callRooms.get(callId);
+    room.members = room.members.filter((m) => m.socketId !== socket.id);
+    socket.leave('call_' + callId);
+    socket.currentCall = null;
+    if (room.members.length === 0) {
+      callRooms.delete(callId);
+    } else {
+      if (room.hostId === (socket.userData && socket.userData.id)) {
+        room.hostId = room.members.at(0).id;
+      }
+      io.to('call_' + callId).emit('peer_left', {
+        socketId: socket.id,
+        hostId: room.hostId,
+        members: room.members
+      });
+    }
   });
 
   socket.on('disconnect', () => {
-    if (socket.userEmail) {
-      onlineUsers.delete(socket.userEmail);
-      io.emit('online_list', Array.from(onlineUsers.keys()));
+    if (socket.userData) {
+      onlineUsers.delete(socket.userData.id);
+      io.emit('online_users', Array.from(onlineUsers.values()));
+    }
+    if (socket.currentCall && callRooms.has(socket.currentCall)) {
+      const room = callRooms.get(socket.currentCall);
+      room.members = room.members.filter((m) => m.socketId !== socket.id);
+      if (room.members.length === 0) callRooms.delete(socket.currentCall);
+      else io.to('call_' + socket.currentCall).emit('peer_left', { socketId: socket.id, hostId: room.hostId, members: room.members });
     }
   });
 });
 
-const PORT = process.env.PORT || 3000;
-server.listen(PORT, () => console.log('Server running on port ' + PORT));
+server.listen(PORT, () => console.log('Vibe server running on port ' + PORT));
