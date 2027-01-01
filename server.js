@@ -11,7 +11,6 @@ const io = new Server(server, {
 });
 
 const PORT = process.env.PORT || 3000;
-app.use(express.static(path.join(__dirname, 'public')));
 
 function crc32(buf) {
   let c = 0xffffffff;
@@ -33,7 +32,7 @@ function pngChunk(type, data) {
   return Buffer.concat(new Array(len, typeBuf, data, crcBuf));
 }
 
-function createVibeIcon(size) {
+function createRelayIcon(size) {
   const rowBytes = size * 4 + 1;
   const raw = Buffer.alloc(rowBytes * size);
   const pad = Math.floor(size * 0.18);
@@ -43,9 +42,11 @@ function createVibeIcon(size) {
       const idx = y * rowBytes + 1 + x * 4;
       const inBox = x > pad && x < size - pad && y > pad && y < size - pad;
       if (inBox) {
-        raw[idx] = 20; raw[idx + 1] = 184; raw[idx + 2] = 166; raw[idx + 3] = 255;
+        // سماوي فيروزي مطابق لشعار Relay (#22d3ee)
+        raw[idx] = 34; raw[idx + 1] = 211; raw[idx + 2] = 238; raw[idx + 3] = 255;
       } else {
-        raw[idx] = 15; raw[idx + 1] = 23; raw[idx + 2] = 42; raw[idx + 3] = 255;
+        // كحلي ليلي مطابق لخلفية Relay (#0b1121)
+        raw[idx] = 11; raw[idx + 1] = 17; raw[idx + 2] = 33; raw[idx + 3] = 255;
       }
     }
   }
@@ -62,23 +63,24 @@ function createVibeIcon(size) {
   ));
 }
 
-const icon192 = createVibeIcon(192);
-const icon512 = createVibeIcon(512);
+const icon192 = createRelayIcon(192);
+const icon512 = createRelayIcon(512);
 
+// وضع مسارات التثبيت قبل static لضمان عمل التثبيت المباشر
 app.get('/icon-192.png', (req, res) => res.type('png').send(icon192));
 app.get('/icon-512.png', (req, res) => res.type('png').send(icon512));
 
 app.get('/manifest.json', (req, res) => {
   res.json({
-    id: '/vibe-chat-v1',
-    name: 'Vibe - Smart Chat & Calls',
-    short_name: 'Vibe',
+    id: '/relay-chat-v1',
+    name: 'Relay · Chat & Connect',
+    short_name: 'Relay',
     start_url: '/',
     scope: '/',
     display: 'standalone',
     orientation: 'portrait',
-    background_color: '#0f172a',
-    theme_color: '#0f172a',
+    background_color: '#0b1121',
+    theme_color: '#0b1121',
     icons: new Array(
       { src: '/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
       { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
@@ -90,11 +92,14 @@ app.get('/sw.js', (req, res) => {
   res.type('application/javascript').send(
     "self.addEventListener('install', function(e) { self.skipWaiting(); });\n" +
     "self.addEventListener('activate', function(e) { e.waitUntil(clients.claim()); });\n" +
-    "self.addEventListener('fetch', function(e) { e.respondWith(fetch(e.request)); });"
+    "self.addEventListener('fetch', function(e) { e.respondWith(fetch(e.request).catch(function() { return caches.match(e.request); })); });"
   );
 });
 
+app.use(express.static(path.join(__dirname, 'public')));
+
 const onlineUsers = new Map();
+const roomHistory = new Map();
 const callRooms = new Map();
 const triviaBank = new Array(
   { q: 'What is the capital of Italy?', a: 'Rome' },
@@ -117,16 +122,26 @@ io.on('connection', (socket) => {
   });
 
   socket.on('join_chat', (roomId) => {
-    if (roomId) socket.join(roomId);
+    if (!roomId) return;
+    socket.join(roomId);
+    const history = roomHistory.get(roomId) || new Array();
+    socket.emit('chat_history', { roomId: roomId, messages: history });
   });
 
   socket.on('send_msg', (msg) => {
     if (!msg || !msg.roomId) return;
+    const list = roomHistory.get(msg.roomId) || new Array();
+    list.push(msg);
+    if (list.length > 100) list.shift();
+    roomHistory.set(msg.roomId, list);
     io.to(msg.roomId).emit('receive_msg', msg);
   });
 
   socket.on('delete_msg', (data) => {
-    if (data && data.roomId && data.msgId) io.to(data.roomId).emit('msg_deleted', data.msgId);
+    if (!data || !data.roomId || !data.msgId) return;
+    const list = roomHistory.get(data.roomId) || new Array();
+    roomHistory.set(data.roomId, list.filter((m) => m.msgId !== data.msgId));
+    io.to(data.roomId).emit('msg_deleted', data.msgId);
   });
 
   socket.on('mark_read', (data) => {
@@ -248,4 +263,4 @@ io.on('connection', (socket) => {
   });
 });
 
-server.listen(PORT, () => console.log('Vibe server running on port ' + PORT));
+server.listen(PORT, () => console.log('Relay server running on port ' + PORT));
