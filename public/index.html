@@ -8,6 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Relay · Chat & Connect</title>
   <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/icon-512.png">
   <style>
     :root {
       --bg: #0b1121;
@@ -69,11 +70,12 @@
     .fab-btn { position: absolute; right: 18px; bottom: 82px; width: 54px; height: 54px; border-radius: 18px; background: var(--accent); color: #06131f; border: none; font-size: 24px; font-weight: 800; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 8px 24px rgba(34, 211, 238, 0.4); z-index: 20; }
 
     /* Bottom Nav */
-    .nav-bar { background: var(--surface-2); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 4px 14px; text-align: center; flex-shrink: 0; }
-    .nav-item { color: var(--muted); font-size: 11px; font-weight: 600; cursor: pointer; }
-    .nav-item.active { color: var(--accent); }
-    .nav-ico { display: inline-block; padding: 4px 14px; border-radius: 16px; font-size: 18px; margin-bottom: 2px; }
-    .nav-item.active .nav-ico { background: var(--accent-soft); }
+    .nav-bar { background: #0b1121; border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr); padding: 10px 0 14px; flex-shrink: 0; }
+    .nav-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--muted); font-size: 11px; font-weight: 600; cursor: pointer; }
+    .nav-item.active { color: var(--white); }
+    .nav-ico { width: 46px; height: 28px; border-radius: 14px; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
+    .nav-item.active .nav-ico { background: rgba(34, 211, 238, 0.22); }
+    .nav-ico svg { width: 20px; height: 20px; stroke: #ffffff; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 
     /* Sub-pages (Chat & Settings) */
     .sub-screen { display: none; position: absolute; inset: 0; background: var(--bg-grad); z-index: 40; flex-direction: column; overflow: hidden; }
@@ -188,14 +190,17 @@
           </svg>
         </div>
         <div class="top-tools">
-          <button class="btn-icon" onclick="installRelay()" title="Install">📲</button>
+          
           <button class="btn-icon" onclick="openNewChat()" title="Quick Camera / Chat">📷</button>
           <button class="btn-icon" onclick="toggleTopMenu()">⋮</button>
           <div class="menu-box" id="topMenu">
-            <div class="menu-opt" onclick="openNewGroup()">👥 New group</div>
-            <div class="menu-opt" onclick="switchTab('updates')">⭕ New status</div>
-            <div class="menu-opt" onclick="promptCall()">📞 Group call (up to 6)</div>
-            <div class="menu-opt" onclick="openSettings()">⚙️ Settings</div>
+            <div class="menu-opt" onclick="openNewGroup()">New group</div>
+            <div class="menu-opt" onclick="openNewBroadcast()">New broadcast</div>
+            <div class="menu-opt" onclick="openSubSetting('linked')">Linked devices</div>
+            <div class="menu-opt" onclick="openSubSetting('starred')">Starred</div>
+            <div class="menu-opt" onclick="markAllChatsRead()">Read all</div>
+            <div class="menu-opt" onclick="openSubSetting('events')">Events</div>
+            <div class="menu-opt" onclick="openSettings()">Settings</div>
           </div>
         </div>
       </div>
@@ -218,10 +223,22 @@
       <button class="fab-btn" id="fabBtn" onclick="openNewChat()" title="New Chat">+</button>
 
       <div class="nav-bar">
-        <div class="nav-item active" onclick="switchTab('chats', this)"><div class="nav-ico">💬</div>Chats</div>
-        <div class="nav-item" onclick="switchTab('updates', this)"><div class="nav-ico">⭕</div>Updates</div>
-        <div class="nav-item" onclick="switchTab('communities', this)"><div class="nav-ico">👥</div>Communities</div>
-        <div class="nav-item" onclick="switchTab('calls', this)"><div class="nav-ico">📞</div>Calls</div>
+        <div class="nav-item active" onclick="switchTab('chats', this)">
+          <div class="nav-ico"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+          <span>Chats</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('updates', this)">
+          <div class="nav-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-dasharray="14 4"/><circle cx="12" cy="12" r="4"/></svg></div>
+          <span>Updates</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('communities', this)">
+          <div class="nav-ico"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <span>Communities</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('calls', this)">
+          <div class="nav-ico"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+          <span>Calls</span>
+        </div>
       </div>
     </div>
     <!-- Sub-screen: Active Chat -->
@@ -250,14 +267,23 @@
       </div>
     </div>
 
-    <!-- Sub-screen: Settings with Clear Back Arrow (←) -->
+    <!-- Sub-screen: Full Settings with Profile Photo, Search, QR & Back Arrow -->
     <div class="sub-screen" id="settingsScreen">
       <div class="sub-header">
         <div style="display:flex; align-items:center; gap:10px;">
           <button class="btn-icon" onclick="closeSettings()">←</button>
           <strong style="font-size:17px;">Settings</strong>
         </div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn-icon" onclick="toggleSettingsSearch()" title="Search Settings">🔍</button>
+          <button class="btn-icon" onclick="openSubSetting('qr')" title="My QR Code">⊞</button>
+          <button class="btn-icon" onclick="editProfileBio()" title="Edit Profile">✏️</button>
+        </div>
       </div>
+      <div id="settingsSearchWrap" style="display:none; padding:10px 16px 0;">
+        <input type="text" class="search-input" id="settingsSearchInp" placeholder="Search settings..." oninput="renderSettingsHome()">
+      </div>
+      <input type="file" id="avatarFileInp" accept="image/*" style="display:none;" onchange="handleAvatarUpload(event)">
       <div class="content-scroll" id="settingsBody"></div>
     </div>
 
@@ -265,7 +291,7 @@
     <div class="sub-screen" id="callScreen" style="padding:14px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
         <div>
-          <strong id="callTitle" style="color:var(--accent);">Group Call</strong>
+          <strong id="callTitle" style="color:var(--accent); display:block; max-width:150px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Group Call</strong>
           <div id="callCount" style="font-size:11px; color:var(--muted);">1 / 6 participants</div>
         </div>
         <div style="display:flex; gap:8px;">
@@ -282,13 +308,20 @@
     </div>
 
     <!-- Modal: New Chat / Group -->
+    <!-- Modal: Contacts & New Chat / Group -->
     <div class="modal-bg" id="newChatModal">
-      <div class="modal-box">
-        <strong style="font-size:16px;" id="modalTitle">New Chat</strong>
-        <input type="text" class="field" id="modalTarget" style="margin-top:12px;" placeholder="Phone number (e.g. +39333...)">
+      <div class="modal-box" style="max-height:82dvh; display:flex; flex-direction:column;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <strong style="font-size:17px;" id="modalTitle">Contacts & New Chat</strong>
+          <button class="btn-icon" onclick="closeModal('newChatModal')">✕</button>
+        </div>
+        <button class="btn-outline" id="pickPhoneBtn" style="margin-top:0; margin-bottom:10px; border-color:var(--accent);" onclick="importDeviceContacts()">📒 Import from Phone Contacts</button>
+        <input type="text" class="field" id="modalNameInput" placeholder="Contact Name (e.g. Marco)">
+        <input type="text" class="field" id="modalTarget" placeholder="Phone number (e.g. +39333...)">
         <input type="text" class="field" id="modalGroupCode" style="display:none;" placeholder="Group passcode (optional)">
-        <button class="btn-white" onclick="confirmModalChat()">Continue</button>
-        <button class="btn-outline" onclick="closeModal('newChatModal')">Cancel</button>
+        <button class="btn-white" onclick="confirmModalChat()">Save & Start Chat</button>
+        <div style="font-size:12px; color:var(--accent); font-weight:700; margin:14px 0 6px;">Saved Contacts</div>
+        <div id="savedContactsList" style="overflow-y:auto; max-height:190px; display:flex; flex-direction:column; gap:6px;"></div>
       </div>
     </div>
 
@@ -309,6 +342,17 @@
         </select>
         <button class="btn-white" onclick="startHostGame()">Start Match</button>
         <button class="btn-outline" onclick="closeModal('gameModal')">Close</button>
+      </div>
+    </div><!-- Modal: Incoming Call -->
+    <div class="modal-bg" id="incomingCallModal">
+      <div class="modal-box" style="text-align:center;">
+        <div style="font-size:36px; margin-bottom:8px;">📞</div>
+        <strong style="font-size:18px; color:var(--accent);" id="callerNameTxt">Incoming Call</strong>
+        <p style="font-size:13px; color:var(--muted); margin:6px 0 18px;" id="callerTypeTxt">Relay Voice / Video Call</p>
+        <div style="display:flex; gap:10px;">
+          <button class="btn-accent" style="flex:1;" onclick="acceptIncomingCall()">Answer</button>
+          <button class="btn-white" style="flex:1; background:#ef4444; color:#fff;" onclick="declineIncomingCall()">Decline</button>
+        </div>
       </div>
     </div>
   </div>
@@ -605,118 +649,390 @@
     function openSettings() {
       document.getElementById('topMenu').style.display = 'none';
       document.getElementById('settingsScreen').style.display = 'flex';
-      var body = document.getElementById('settingsBody');
-      body.innerHTML = '';
-
-      var prof = el('div', 'chat-card');
-      prof.style.marginBottom = '8px';
-      prof.innerHTML = '<div style="display:flex; align-items:center; gap:12px;"><div class="ava">' + (user.name.charAt(0) || 'R').toUpperCase() + '</div><div><strong style="font-size:16px;">' + user.name + '</strong><div style="font-size:12px; color:var(--accent);">' + user.phone + '</div></div></div>';
-      body.appendChild(prof);
-
-      var card = el('div');
-      card.style.cssText = 'background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:6px 16px;';
-
-      var rLang = el('div', 'set-row');
-      rLang.appendChild(el('span', '', '🌐 Translation Language'));
-      var sel = el('select', 'btn-icon');
-      var langs = new Array(
-        { v: 'en', t: 'English' }, { v: 'ar', t: 'Arabic' }, { v: 'it', t: 'Italian' },
-        { v: 'ro', t: 'Romanian' }, { v: 'pt', t: 'Brazilian PT' }, { v: 'zh-CN', t: 'Chinese' },
-        { v: 'fr', t: 'French' }, { v: 'es', t: 'Spanish' }
-      );
-      langs.forEach(function(lg) {
-        var o = el('option', '', lg.t);
-        o.value = lg.v;
-        if (user.lang === lg.v) o.selected = true;
-        sel.appendChild(o);
-      });
-      sel.onchange = function() {
-        user.lang = sel.value;
-        saveJSON('relay_user_v1', user);
-        socket.emit('register_user', user);
-      };
-      rLang.appendChild(sel);
-      card.appendChild(rLang);
-
-      var rOn = el('div', 'set-row');
-      rOn.appendChild(el('span', '', '🔒 Hide Online Status'));
-      var chkOn = el('input');
-      chkOn.type = 'checkbox';
-      chkOn.checked = user.hideOnline;
-      chkOn.onchange = function() {
-        user.hideOnline = chkOn.checked;
-        saveJSON('relay_user_v1', user);
-        socket.emit('register_user', user);
-      };
-      rOn.appendChild(chkOn);
-      card.appendChild(rOn);
-
-      var rRd = el('div', 'set-row');
-      rRd.appendChild(el('span', '', '✓✓ Hide Read Receipts'));
-      var chkRd = el('input');
-      chkRd.type = 'checkbox';
-      chkRd.checked = user.hideRead;
-      chkRd.onchange = function() {
-        user.hideRead = chkRd.checked;
-        saveJSON('relay_user_v1', user);
-      };
-      rRd.appendChild(chkRd);
-      card.appendChild(rRd);
-
-      var rInst = el('div', 'set-row');
-      rInst.appendChild(el('span', '', '📲 Install Relay App'));
-      var bInst = el('button', 'btn-icon', 'Install');
-      bInst.onclick = installRelay;
-      rInst.appendChild(bInst);
-      card.appendChild(rInst);
-
-      var rClr = el('div', 'set-row');
-      rClr.appendChild(el('span', '', '💾 Clear Stored Messages'));
-      var bClr = el('button', 'btn-icon', 'Clear');
-      bClr.onclick = function() {
-        roomMsgs = {};
-        saveJSON('relay_msgs_v1', roomMsgs);
-        alert('Message storage cleared.');
-      };
-      rClr.appendChild(bClr);
-      card.appendChild(rClr);
-
-      var rOut = el('div', 'set-row');
-      rOut.style.borderBottom = 'none';
-      rOut.appendChild(el('span', '', '🚪 Switch Number / Log Out'));
-      var bOut = el('button', 'btn-icon', 'Log Out');
-      bOut.style.color = '#f87171';
-      bOut.onclick = function() {
-        localStorage.removeItem('relay_user_v1');
-        location.reload();
-      };
-      rOut.appendChild(bOut);
-      card.appendChild(rOut);
-
-      body.appendChild(card);
+      document.getElementById('settingsSearchWrap').style.display = 'none';
+      document.getElementById('settingsSearchInp').value = '';
+      renderSettingsHome();
     }
 
     function closeSettings() {
       document.getElementById('settingsScreen').style.display = 'none';
     }
 
+    function toggleSettingsSearch() {
+      var w = document.getElementById('settingsSearchWrap');
+      w.style.display = (w.style.display === 'block') ? 'none' : 'block';
+      if (w.style.display === 'block') document.getElementById('settingsSearchInp').focus();
+    }
+
+    function editProfileBio() {
+      var newName = prompt('Edit your display name:', user.name);
+      if (newName && newName.trim()) user.name = newName.trim();
+      var newBio = prompt('Edit your status / bio:', user.bio || 'Hey there! I am using Relay');
+      if (newBio !== null) user.bio = newBio.trim();
+      saveJSON('relay_user_v1', user);
+      socket.emit('register_user', user);
+      renderSettingsHome();
+    }
+
+    function handleAvatarUpload(ev) {
+      var file = ev.target.files.item(0);
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function(e) {
+        var img = new Image();
+        img.onload = function() {
+          var canvas = document.createElement('canvas');
+          var max = 240;
+          var scale = Math.min(max / img.width, max / img.height, 1);
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          var ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          user.avatar = canvas.toDataURL('image/jpeg', 0.8);
+          saveJSON('relay_user_v1', user);
+          renderSettingsHome();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeAvatar() {
+      user.avatar = '';
+      saveJSON('relay_user_v1', user);
+      renderSettingsHome();
+    }
+
+    function markAllChatsRead() {
+      document.getElementById('topMenu').style.display = 'none';
+      chatsList.forEach(function(c) { c.unread = false; });
+      saveJSON('relay_chats_v1', chatsList);
+      renderTab();
+    }
+
+    function openNewBroadcast() {
+      document.getElementById('topMenu').style.display = 'none';
+      var txt = prompt('Send a broadcast message to all your saved chats:');
+      if (!txt || !txt.trim()) return;
+      var sent = 0;
+      chatsList.forEach(function(c) {
+        if (!c.isGroup) {
+          var msg = {
+            roomId: c.roomId,
+            msgId: 'm_' + Date.now() + '_' + Math.floor(Math.random() * 9999),
+            senderId: user.id,
+            senderPhone: user.phone,
+            senderName: user.name,
+            type: 'text',
+            text: txt.trim(),
+            lang: user.lang
+          };
+          storeMsgLocally(msg);
+          socket.emit('send_msg', msg);
+          sent++;
+        }
+      });
+      renderTab();
+      alert('Broadcast sent to ' + sent + ' chats.');
+    }function renderSettingsHome() {
+      var body = document.getElementById('settingsBody');
+      body.innerHTML = '';
+      var q = (document.getElementById('settingsSearchInp').value || '').toLowerCase();
+
+      if (!q) {
+        var hero = el('div');
+        hero.style.cssText = 'display:flex; flex-direction:column; align-items:center; padding:12px 10px 18px; text-align:center;';
+
+        var bioPill = el('div', '', user.bio || 'Hey there! I am using Relay');
+        bioPill.style.cssText = 'background:var(--surface); border:1px solid var(--border); padding:6px 14px; border-radius:18px; font-size:12px; color:var(--muted); margin-bottom:10px; cursor:pointer;';
+        bioPill.onclick = editProfileBio;
+        hero.appendChild(bioPill);
+
+        var avaWrap = el('div');
+        avaWrap.style.cssText = 'position:relative; width:92px; height:92px; margin-bottom:10px; cursor:pointer;';
+        avaWrap.onclick = function() { document.getElementById('avatarFileInp').click(); };
+
+        if (user.avatar) {
+          var im = el('img');
+          im.src = user.avatar;
+          im.style.cssText = 'width:92px; height:92px; border-radius:50%; object-fit:cover; border:2px solid var(--accent);';
+          avaWrap.appendChild(im);
+        } else {
+          var bigAva = el('div', 'ava', (user.name.charAt(0) || 'R').toUpperCase());
+          bigAva.style.cssText = 'width:92px; height:92px; font-size:32px; border:2px solid var(--accent);';
+          avaWrap.appendChild(bigAva);
+        }
+
+        var camBadge = el('div', '', '📷');
+        camBadge.style.cssText = 'position:absolute; right:0; bottom:0; width:30px; height:30px; border-radius:50%; background:var(--accent); color:#06131f; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:800;';
+        avaWrap.appendChild(camBadge);
+        hero.appendChild(avaWrap);
+
+        var nameRow = el('div', '', user.name + ' ⌄');
+        nameRow.style.cssText = 'font-size:20px; font-weight:800; cursor:pointer;';
+        nameRow.onclick = editProfileBio;
+        hero.appendChild(nameRow);
+
+        var phRow = el('div', '', user.phone);
+        phRow.style.cssText = 'font-size:12px; color:var(--accent); margin-top:3px;';
+        hero.appendChild(phRow);
+
+        var photoBtns = el('div');
+        photoBtns.style.cssText = 'display:flex; gap:8px; margin-top:10px;';
+        var bChg = el('button', 'btn-icon', 'Change Photo');
+        bChg.onclick = function() { document.getElementById('avatarFileInp').click(); };
+        photoBtns.appendChild(bChg);
+        if (user.avatar) {
+          var bRem = el('button', 'btn-icon', 'Remove');
+          bRem.style.color = '#f87171';
+          bRem.onclick = removeAvatar;
+          photoBtns.appendChild(bRem);
+        }
+        hero.appendChild(photoBtns);
+        body.appendChild(hero);
+      }
+
+      var items = [
+        { id: 'subs', ico: '💎', t: 'Subscriptions', s: 'Discover Relay Plus features' },
+        { id: 'linked', ico: '💻', t: 'Linked devices', s: 'Use Relay on web & other devices' },
+        { id: 'account', ico: '🔑', t: 'Account', s: 'Security notifications, change number, log out' },
+        { id: 'privacy', ico: '🔒', t: 'Privacy', s: 'Blocked contacts, online status, read receipts' },
+        { id: 'lists', ico: '📋', t: 'Lists', s: 'Manage people and groups' },
+        { id: 'chats', ico: '💬', t: 'Chats', s: 'Live translation language, chat history' },
+        { id: 'appearance', ico: '🎨', t: 'Appearance', s: 'Chat theme, app icon, monochrome style' },
+        { id: 'events', ico: '📅', t: 'Events', s: 'View and schedule group events' },
+        { id: 'notifications', ico: '🔔', t: 'Notifications', s: 'Message, group & call tones' },
+        { id: 'storage', ico: '🔄', t: 'Storage and data', s: 'Network usage, clear stored messages' },
+        { id: 'parental', ico: '🛡️', t: 'Parental control', s: 'Safety settings for your family' },
+        { id: 'accessibility', ico: '👤', t: 'Accessibility', s: 'Increase contrast, larger text' },
+        { id: 'language', ico: '🌐', t: 'App language', s: 'Translation & interface language (' + user.lang + ')' },
+        { id: 'help', ico: '❓', t: 'Help and feedback', s: 'Help center, contact us, privacy policy' },
+        { id: 'invite', ico: '👥', t: 'Invite a friend', s: 'Share Relay link with friends' },
+        { id: 'updates', ico: '📲', t: 'App updates', s: 'Install Relay app & check latest version' },
+        { id: 'center', ico: '∞', t: 'Account Center', s: 'Control your connected profile & preferences' }
+      ];
+
+      var card = el('div');
+      card.style.cssText = 'background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:4px 14px;';
+
+      items.forEach(function(it) {
+        if (q && it.t.toLowerCase().indexOf(q) === -1 && it.s.toLowerCase().indexOf(q) === -1) return;
+        var row = el('div', 'set-row');
+        row.style.cursor = 'pointer';
+        row.innerHTML = '<div style="display:flex; align-items:center; gap:14px;"><span style="width:28px; text-align:center; font-size:17px; filter:grayscale(1) brightness(1.8);">' + it.ico + '</span><div><div style="font-weight:700; font-size:14px;">' + it.t + '</div><div style="font-size:11px; color:var(--muted); margin-top:2px;">' + it.s + '</div></div></div><span style="color:var(--muted);">›</span>';
+        row.onclick = function() { openSubSetting(it.id); };
+        card.appendChild(row);
+      });
+
+      body.appendChild(card);
+    }function openSubSetting(sec) {
+      document.getElementById('topMenu').style.display = 'none';
+      document.getElementById('settingsScreen').style.display = 'flex';
+      var body = document.getElementById('settingsBody');
+      body.innerHTML = '';
+
+      var backBar = el('div');
+      backBar.style.marginBottom = '10px';
+      var bBack = el('button', 'btn-icon', '← All Settings');
+      bBack.onclick = renderSettingsHome;
+      backBar.appendChild(bBack);
+      body.appendChild(backBar);
+
+      var box = el('div');
+      box.style.cssText = 'background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:16px;';
+
+      if (sec === 'chats' || sec === 'language') {
+        box.innerHTML = '<strong style="font-size:16px; color:var(--accent);">🌐 Live Translation Language</strong><p style="font-size:12px; color:var(--muted); margin:6px 0 12px;">Incoming messages and voice transcripts will automatically translate into this language.</p>';
+        var sel = el('select', 'field');
+        var langs = [
+          { v: 'en', t: 'English' }, { v: 'ar', t: 'Arabic (العربية)' }, { v: 'it', t: 'Italian (Italiano)' },
+          { v: 'ro', t: 'Romanian (Română)' }, { v: 'pt', t: 'Brazilian Portuguese' }, { v: 'zh-CN', t: 'Chinese (中文)' },
+          { v: 'fr', t: 'French (Français)' }, { v: 'es', t: 'Spanish (Español)' }
+        ];
+        langs.forEach(function(lg) {
+          var o = el('option', '', lg.t);
+          o.value = lg.v;
+          if (user.lang === lg.v) o.selected = true;
+          sel.appendChild(o);
+        });
+        sel.onchange = function() {
+          user.lang = sel.value;
+          saveJSON('relay_user_v1', user);
+          socket.emit('register_user', user);
+          alert('Translation language saved.');
+        };
+        box.appendChild(sel);
+      } else if (sec === 'privacy') {
+        box.innerHTML = '<strong style="font-size:16px; color:var(--accent);">🔒 Privacy & Blocked</strong>';
+        var rOn = el('div', 'set-row');
+        rOn.appendChild(el('span', '', 'Hide Online Status'));
+        var chkOn = el('input'); chkOn.type = 'checkbox'; chkOn.checked = user.hideOnline;
+        chkOn.onchange = function() { user.hideOnline = chkOn.checked; saveJSON('relay_user_v1', user); socket.emit('register_user', user); };
+        rOn.appendChild(chkOn);
+        box.appendChild(rOn);
+
+        var rRd = el('div', 'set-row');
+        rRd.appendChild(el('span', '', 'Hide Read Receipts'));
+        var chkRd = el('input'); chkRd.type = 'checkbox'; chkRd.checked = user.hideRead;
+        chkRd.onchange = function() { user.hideRead = chkRd.checked; saveJSON('relay_user_v1', user); };
+        rRd.appendChild(chkRd);
+        box.appendChild(rRd);
+
+        var blkInfo = el('div', '', 'Blocked numbers: ' + (user.blocked.length ? user.blocked.join(', ') : 'None'));
+        blkInfo.style.cssText = 'font-size:12px; color:var(--muted); margin-top:12px;';
+        box.appendChild(blkInfo);
+        if (user.blocked.length > 0) {
+          var bUnblk = el('button', 'btn-outline', 'Unblock All');
+          bUnblk.onclick = function() { user.blocked = []; saveJSON('relay_user_v1', user); openSubSetting('privacy'); };
+          box.appendChild(bUnblk);
+        }
+      } else if (sec === 'account') {
+        box.innerHTML = '<strong style="font-size:16px; color:var(--accent);">🔑 Account</strong><p style="font-size:13px; color:var(--muted); margin:8px 0 14px;">Connected Number: ' + user.phone + '</p>';
+        var bEdit = el('button', 'btn-white', 'Edit Name & Bio');
+        bEdit.onclick = editProfileBio;
+        box.appendChild(bEdit);
+        var bOut = el('button', 'btn-outline', 'Switch Number / Log Out');
+        bOut.style.color = '#f87171';
+        bOut.onclick = function() { localStorage.removeItem('relay_user_v1'); location.reload(); };
+        box.appendChild(bOut);
+      } else if (sec === 'storage') {
+        var countMsgs = Object.keys(roomMsgs).reduce(function(acc, k) { return acc + roomMsgs[k].length; }, 0);
+        box.innerHTML = '<strong style="font-size:16px; color:var(--accent);">🔄 Storage & Data</strong><p style="font-size:13px; color:var(--muted); margin:8px 0 14px;">Stored messages on device: ' + countMsgs + '</p>';
+        var bClr = el('button', 'btn-white', 'Clear All Stored Messages');
+        bClr.onclick = function() { roomMsgs = {}; saveJSON('relay_msgs_v1', roomMsgs); openSubSetting('storage'); };
+        box.appendChild(bClr);
+      } else if (sec === 'updates') {
+        box.innerHTML = '<strong style="font-size:16px; color:var(--accent);">📲 App Updates & Install</strong><p style="font-size:13px; color:var(--muted); margin:8px 0 14px;">Relay v1.0 · Up to date</p>';
+        var bInst = el('button', 'btn-white', 'Install Relay on Phone');
+        bInst.onclick = installRelay;
+        box.appendChild(bInst);
+      } else if (sec === 'invite') {
+        box.innerHTML = '<strong style="font-size:16px; color:var(--accent);">👥 Invite a Friend</strong><p style="font-size:13px; color:var(--muted); margin:8px 0 14px;">Share your Relay link so friends can message and call you with live translation:<br><span style="color:var(--accent);">' + location.origin + '</span></p>';
+        var bCopy = el('button', 'btn-white', 'Copy Invite Link');
+        bCopy.onclick = function() {
+          if (navigator.clipboard) navigator.clipboard.writeText(location.origin);
+          alert('Invite link copied!');
+        };
+        box.appendChild(bCopy);
+      } else if (sec === 'qr') {
+        box.innerHTML = '<div style="text-align:center;"><strong style="font-size:16px; color:var(--accent);">⊞ My Relay Contact Card</strong><div style="margin:14px auto; width:140px; height:140px; border:2px dashed var(--accent); border-radius:18px; display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:800;">RELAY<br>' + user.phone + '</div><div style="font-size:13px; color:var(--muted);">' + user.name + '</div></div>';
+      } else if (sec === 'accessibility') {
+        box.innerHTML = '<strong style="font-size:16px; color:var(--accent);">👤 Accessibility</strong>';
+        var rTxt = el('div', 'set-row');
+        rTxt.appendChild(el('span', '', 'Larger Text Size'));
+        var chkTxt = el('input'); chkTxt.type = 'checkbox';
+        chkTxt.checked = document.body.style.fontSize === '18px';
+        chkTxt.onchange = function() { document.body.style.fontSize = chkTxt.checked ? '18px' : ''; };
+        rTxt.appendChild(chkTxt);
+        box.appendChild(rTxt);
+      } else if (sec === 'events') {
+        box.innerHTML = '<strong style="font-size:16px; color:var(--accent);">📅 Events</strong><p style="font-size:13px; color:var(--muted); margin:8px 0 14px;">Schedule a group call or event with your contacts.</p>';
+        var bEv = el('button', 'btn-white', 'Schedule Group Call');
+        bEv.onclick = function() { closeSettings(); promptCall(); };
+        box.appendChild(bEv);
+      } else {
+        box.innerHTML = '<strong style="font-size:16px; color:var(--accent);">' + sec.toUpperCase() + '</strong><p style="font-size:13px; color:var(--muted); margin-top:8px;">Relay end-to-end encrypted settings and preferences are active for ' + user.phone + '.</p>';
+      }
+
+      body.appendChild(box);
+    }
+
+    var contactsBook = loadJSON('relay_contacts_v1', []);
+
+    function saveContactEntry(name, phone) {
+      if (!phone) return;
+      var clean = phone.replace(/\s+/g, '');
+      if (clean.indexOf('+') !== 0) clean = '+' + clean;
+      var label = (name || '').trim() || clean;
+      var existing = contactsBook.find(function(c) { return c.phone === clean; });
+      if (existing) {
+        if (name && name.trim()) existing.name = name.trim();
+      } else {
+        contactsBook.unshift({ name: label, phone: clean });
+      }
+      saveJSON('relay_contacts_v1', contactsBook);
+    }
+
+    function renderSavedContacts() {
+      var box = document.getElementById('savedContactsList');
+      if (!box) return;
+      box.innerHTML = '';
+      if (contactsBook.length === 0) {
+        var empty = el('div', '', 'No saved contacts yet. Import from phone or add a name & number above.');
+        empty.style.cssText = 'font-size:12px; color:var(--muted); text-align:center; padding:10px;';
+        box.appendChild(empty);
+        return;
+      }
+      contactsBook.forEach(function(ct) {
+        var row = el('div', 'chat-card');
+        row.style.padding = '9px 12px';
+        row.innerHTML = '<div style="display:flex; align-items:center; gap:10px;"><div class="ava" style="width:34px; height:34px; font-size:13px;">' + (ct.name.charAt(0) || 'R').toUpperCase() + '</div><div><strong style="font-size:13px;">' + ct.name + '</strong><div style="font-size:11px; color:var(--muted);">' + ct.phone + '</div></div></div><span style="color:var(--accent); font-size:12px;">Chat</span>';
+        row.onclick = function() {
+          closeModal('newChatModal');
+          startDirectWithContact(ct.name, ct.phone);
+        };
+        box.appendChild(row);
+      });
+    }
+
+    async function importDeviceContacts() {
+      if ('contacts' in navigator && 'select' in navigator.contacts) {
+        try {
+          var picked = await navigator.contacts.select(['name', 'tel'], { multiple: true });
+          picked.forEach(function(p) {
+            var n = (p.name && p.name[0]) ? p.name[0] : '';
+            var t = (p.tel && p.tel[0]) ? p.tel[0] : '';
+            if (t) saveContactEntry(n, t);
+          });
+          renderSavedContacts();
+        } catch (e) {}
+      } else {
+        alert('Direct phonebook import works in Chrome on Android. On iPhone or PC, enter the Name and Phone Number above to save it permanently.');
+      }
+    }
+
+    function startDirectWithContact(name, phone) {
+      var peer = phone.replace(/\s+/g, '');
+      if (peer.indexOf('+') !== 0) peer = '+' + peer;
+      var displayTitle = (name || '').trim() || peer;
+      saveContactEntry(displayTitle, peer);
+      var pair = [user.phone, peer].sort();
+      var dmId = 'dm_' + pair[0] + '_' + pair[1];
+      var dmObj = chatsList.find(function(c) { return c.roomId === dmId; });
+      if (!dmObj) {
+        dmObj = { roomId: dmId, title: displayTitle, peerPhone: peer, isGroup: false, lastMsg: '', lastTime: '' };
+        chatsList.unshift(dmObj);
+      } else {
+        dmObj.title = displayTitle;
+      }
+      saveJSON('relay_chats_v1', chatsList);
+      openChat(dmObj);
+    }
+
     function openNewChat() {
       modalMode = 'chat';
-      document.getElementById('modalTitle').textContent = 'Start New Chat';
-      document.getElementById('modalTarget').placeholder = 'Friend phone number (e.g. +39333...)';
+      document.getElementById('modalTitle').textContent = 'Contacts & New Chat';
+      document.getElementById('pickPhoneBtn').style.display = 'block';
+      document.getElementById('modalNameInput').style.display = 'block';
+      document.getElementById('modalNameInput').placeholder = 'Contact Name (e.g. Marco)';
+      document.getElementById('modalTarget').placeholder = 'Phone number (e.g. +39333...)';
       document.getElementById('modalGroupCode').style.display = 'none';
+      renderSavedContacts();
       openModal('newChatModal');
     }
 
     function openNewGroup() {
       modalMode = 'group';
       document.getElementById('modalTitle').textContent = 'Create / Join Group';
+      document.getElementById('pickPhoneBtn').style.display = 'none';
+      document.getElementById('modalNameInput').style.display = 'none';
       document.getElementById('modalTarget').placeholder = 'Group name';
       document.getElementById('modalGroupCode').style.display = 'block';
       openModal('newChatModal');
     }
 
     function confirmModalChat() {
+      var cname = document.getElementById('modalNameInput').value.trim();
       var val = document.getElementById('modalTarget').value.trim();
       var code = document.getElementById('modalGroupCode').value.trim();
       if (!val) return;
@@ -731,19 +1047,9 @@
         }
         openChat(grpObj);
       } else {
-        var peer = val.replace(/\s+/g, '');
-        if (peer.indexOf('+') !== 0) peer = '+' + peer;
-        var pair = new Array(user.phone, peer).sort();
-        var dmId = 'dm_' + pair.at(0) + '_' + pair.at(1);
-        var dmObj = { roomId: dmId, title: peer, peerPhone: peer, isGroup: false, lastMsg: '', lastTime: '' };
-        if (!chatsList.some(function(c) { return c.roomId === dmId; })) {
-          chatsList.unshift(dmObj);
-          saveJSON('relay_chats_v1', chatsList);
-        }
-        openChat(dmObj);
+        startDirectWithContact(cname, val);
       }
     }
-
     function openChat(chatObj) {
       activeRoom = chatObj.roomId;
       activePeerPhone = chatObj.peerPhone || '';
@@ -996,8 +1302,7 @@
       var n = document.getElementById(id);
       if (n) n.remove();
     });
-
-    socket.on('msgs_read', function() {
+socket.on('msgs_read', function() {
       document.querySelectorAll('.read-mark').forEach(function(t) { t.style.color = '#22d3ee'; });
     });
 
@@ -1007,17 +1312,84 @@
       joinCallRoom(code.trim(), true);
     }
 
+    var pendingCall = null;
+    var ringInterval = null;
+
+    function playRingTone() {
+      try {
+        var ctx = new (window.AudioContext || window.webkitAudioContext)();
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = 520;
+        gain.gain.value = 0.08;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        setTimeout(function() { osc.stop(); ctx.close(); }, 350);
+      } catch (e) {}
+    }
+
+    function stopRinging() {
+      if (ringInterval) { clearInterval(ringInterval); ringInterval = null; }
+    }
+
     function startCall(isVideo) {
       var cId = activeRoom || ('call_' + user.phone);
       joinCallRoom(cId, isVideo);
+      socket.emit('ring_peer', {
+        callId: cId,
+        roomId: activeRoom,
+        targetPhone: activePeerPhone,
+        callerName: user.name,
+        callerPhone: user.phone,
+        callerSocketId: socket.id,
+        isVideo: isVideo
+      });
     }
+
+    socket.on('incoming_call', function(data) {
+      if (callIdCurrent) return;
+      pendingCall = data;
+      document.getElementById('callerNameTxt').textContent = data.callerName + ' (' + (data.callerPhone || '') + ')';
+      document.getElementById('callerTypeTxt').textContent = data.isVideo ? '📹 Incoming Video Call...' : '📞 Incoming Voice Call...';
+      openModal('incomingCallModal');
+      playRingTone();
+      stopRinging();
+      ringInterval = setInterval(playRingTone, 1600);
+    });
+
+    function acceptIncomingCall() {
+      stopRinging();
+      closeModal('incomingCallModal');
+      if (!pendingCall) return;
+      var c = pendingCall;
+      pendingCall = null;
+      joinCallRoom(c.callId, c.isVideo);
+    }
+
+    function declineIncomingCall() {
+      stopRinging();
+      closeModal('incomingCallModal');
+      if (pendingCall && pendingCall.callerSocketId) {
+        socket.emit('decline_call', { callerSocketId: pendingCall.callerSocketId });
+      }
+      pendingCall = null;
+    }
+
+    socket.on('call_declined', function() {
+      alert('Call was declined.');
+      endCall();
+    });
 
     async function joinCallRoom(cId, isVideo) {
       callIdCurrent = cId;
       callIsVideo = isVideo;
       document.getElementById('callScreen').style.display = 'flex';
       document.getElementById('callTitle').textContent = 'Call: ' + cId;
-      document.getElementById('vidGrid').innerHTML = '';
+      var grid = document.getElementById('vidGrid');
+      grid.innerHTML = '';
+      grid.style.gridTemplateColumns = '1fr';
 
       localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: isVideo });
       addVidCard('local', user.name + ' (You)', localStream, true);

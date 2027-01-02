@@ -35,18 +35,38 @@ function pngChunk(type, data) {
 function createRelayIcon(size) {
   const rowBytes = size * 4 + 1;
   const raw = Buffer.alloc(rowBytes * size);
-  const pad = Math.floor(size * 0.18);
+  const cx = size * 0.5;
+  const cy = size * 0.5;
+  const c1x = size * 0.37, c1y = size * 0.47, r1 = size * 0.21;
+  const c2x = size * 0.63, c2y = size * 0.47, r2 = size * 0.21;
+  const ringW = size * 0.055;
+
   for (let y = 0; y < size; y++) {
     raw[y * rowBytes] = 0;
     for (let x = 0; x < size; x++) {
       const idx = y * rowBytes + 1 + x * 4;
-      const inBox = x > pad && x < size - pad && y > pad && y < size - pad;
-      if (inBox) {
-        // سماوي فيروزي مطابق لشعار Relay (#22d3ee)
-        raw[idx] = 34; raw[idx + 1] = 211; raw[idx + 2] = 238; raw[idx + 3] = 255;
+      const d1 = Math.hypot(x - c1x, y - c1y);
+      const d2 = Math.hypot(x - c2x, y - c2y);
+
+      const onRing1 = Math.abs(d1 - r1) <= ringW && !(x > c1x + r1 * 0.2 && Math.abs(y - c1y) < r1 * 0.45);
+      const onRing2 = Math.abs(d2 - r2) <= ringW && !(x < c2x - r2 * 0.2 && Math.abs(y - c2y) < r2 * 0.45);
+      const tail1 = (x > size * 0.20 && x < size * 0.32 && y > size * 0.58 && y < size * 0.72 && Math.abs((y - size * 0.70) + (x - size * 0.20)) < size * 0.045);
+      const tail2 = (x > size * 0.68 && x < size * 0.80 && y > size * 0.58 && y < size * 0.72 && Math.abs((y - size * 0.70) - (size * 0.80 - x)) < size * 0.045);
+      const bridge = (Math.abs(y - cy) < size * 0.032 && x > size * 0.36 && x < size * 0.64);
+      const arrowHead = (x >= size * 0.55 && x <= size * 0.65 && Math.abs(y - cy) <= (size * 0.65 - x) * 0.9);
+      const dot = Math.hypot(x - size * 0.34, y - cy) <= size * 0.036;
+
+      if (onRing1 || onRing2 || tail1 || tail2 || bridge || arrowHead || dot) {
+        const t = x / size;
+        raw[idx] = Math.round(56 * (1 - t) + 129 * t);
+        raw[idx + 1] = Math.round(211 * (1 - t) + 140 * t);
+        raw[idx + 2] = Math.round(238 * (1 - t) + 248 * t);
+        raw[idx + 3] = 255;
       } else {
-        // كحلي ليلي مطابق لخلفية Relay (#0b1121)
-        raw[idx] = 11; raw[idx + 1] = 17; raw[idx + 2] = 33; raw[idx + 3] = 255;
+        raw[idx] = 11;
+        raw[idx + 1] = 17;
+        raw[idx + 2] = 33;
+        raw[idx + 3] = 255;
       }
     }
   }
@@ -55,13 +75,14 @@ function createRelayIcon(size) {
   ihdr.writeUInt32BE(size, 4);
   ihdr[8] = 8; ihdr[9] = 6;
   const idat = zlib.deflateSync(raw);
-  return Buffer.concat(new Array(
-    Buffer.from(new Array(137, 80, 78, 71, 13, 10, 26, 10)),
+  return Buffer.concat([
+    Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
     pngChunk('IHDR', ihdr),
     pngChunk('IDAT', idat),
     pngChunk('IEND', Buffer.alloc(0))
-  ));
+  ]);
 }
+
 
 const icon192 = createRelayIcon(192);
 const icon512 = createRelayIcon(512);
@@ -147,7 +168,24 @@ io.on('connection', (socket) => {
   socket.on('mark_read', (data) => {
     if (data && data.roomId) socket.to(data.roomId).emit('msgs_read', data);
   });
+socket.on('ring_peer', (data) => {
+    if (!data || !data.callId || !data.callerName) return;
+    if (data.targetPhone) {
+      const target = onlineUsers.get(data.targetPhone);
+      if (target) {
+        io.to(target.socketId).emit('incoming_call', data);
+      }
+    }
+    if (data.roomId) {
+      socket.to(data.roomId).emit('incoming_call', data);
+    }
+  });
 
+  socket.on('decline_call', (data) => {
+    if (data && data.callerSocketId) {
+      io.to(data.callerSocketId).emit('call_declined');
+    }
+  });
   socket.on('join_call', (data) => {
     if (!data || !data.callId || !data.user) return;
     const callId = data.callId;
