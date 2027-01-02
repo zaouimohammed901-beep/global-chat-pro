@@ -172,12 +172,16 @@ io.on('connection', (socket) => {
     const r = normRoom(msg.roomId);
     const cleanMsg = { ...msg, roomId: r, senderId: normPhone(msg.senderId), senderPhone: normPhone(msg.senderPhone) };
     const list = roomHistory.get(r) || [];
-    list.push(cleanMsg);
-    if (list.length > 100) list.shift();
-    roomHistory.set(r, list);
+    if (!list.some((m) => m.msgId === cleanMsg.msgId)) {
+      list.push(cleanMsg);
+      if (list.length > 100) list.shift();
+      roomHistory.set(r, list);
+    }
     io.to(r).emit('receive_msg', cleanMsg);
     const target = normPhone(msg.targetPhone);
-    if (target) io.to('user_' + target).emit('receive_msg', cleanMsg);
+    if (target) {
+      socket.to('user_' + target).emit('new_dm_notify', cleanMsg);
+    }
   });
 
   socket.on('delete_msg', (data) => {
@@ -203,6 +207,13 @@ io.on('connection', (socket) => {
     if (data && data.callerSocketId) {
       io.to(data.callerSocketId).emit('call_declined');
     }
+  });
+  socket.on('end_call', (data) => {
+    if (!data) return;
+    const cId = normRoom(data.callId || data.roomId);
+    if (cId) io.to(cId).emit('call_ended', { callId: cId });
+    const target = normPhone(data.targetPhone);
+    if (target) io.to('user_' + target).emit('call_ended', { callId: cId });
   });
   socket.on('join_call', (data) => {
     if (!data || !data.callId || !data.user) return;
