@@ -106,6 +106,9 @@
     .square-action-card:hover { border-color: var(--accent); background: var(--surface-2); }
     .sq-ico { width: 46px; height: 46px; border-radius: 50%; background: rgba(34, 211, 238, 0.14); border: 1.5px solid rgba(34, 211, 238, 0.45); display: flex; align-items: center; justify-content: center; }
     .sq-ico svg { width: 22px; height: 22px; stroke: #ffffff; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .scroll-down-fab { position: fixed; right: 18px; bottom: 84px; width: 38px; height: 38px; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--accent); color: #ffffff; display: none; align-items: center; justify-content: center; cursor: pointer; z-index: 45; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45); transition: 0.2s; }
+    .scroll-down-fab:hover { background: var(--accent); color: #06131f; }
+    .scroll-down-fab svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
   </style>
 </head>
 <body>
@@ -262,6 +265,9 @@
         </div>
       </div>
       <div class="msg-stream" id="msgStream"></div>
+      <button class="scroll-down-fab" id="scrollDownBtn" onclick="scrollChatToBottom(true)" title="Scroll to bottom">
+        <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
       <div class="input-dock">
         <button class="round-btn" onclick="document.getElementById('imgPicker').click()" title="Photo">📷</button>
         <input type="file" id="imgPicker" accept="image/*" style="display:none;">
@@ -1068,6 +1074,28 @@
         startDirectWithContact(cname, val);
       }
     }
+    function scrollChatToBottom(smooth) {
+      var box = document.getElementById('msgStream');
+      if (!box) return;
+      if (smooth) {
+        box.scrollTo({ top: box.scrollHeight, behavior: 'smooth' });
+      } else {
+        box.scrollTop = box.scrollHeight;
+      }
+      var btn = document.getElementById('scrollDownBtn');
+      if (btn) btn.style.display = 'none';
+    }
+
+    function bindChatScrollWatcher() {
+      var box = document.getElementById('msgStream');
+      var btn = document.getElementById('scrollDownBtn');
+      if (!box || !btn || box.dataset.watched) return;
+      box.dataset.watched = '1';
+      box.addEventListener('scroll', function() {
+        var distFromBottom = box.scrollHeight - box.scrollTop - box.clientHeight;
+        btn.style.display = (distFromBottom > 140) ? 'flex' : 'none';
+      });
+    }
     function openChat(chatObj) {
       activeRoom = chatObj.roomId;
       activePeerPhone = chatObj.peerPhone || '';
@@ -1082,6 +1110,8 @@
 
       socket.emit('join_chat', activeRoom);
       if (!user.hideRead) socket.emit('mark_read', { roomId: activeRoom, readerId: user.id });
+      bindChatScrollWatcher();
+   setTimeout(function() { scrollChatToBottom(false); }, 80);
     }
 
     function closeChat() {
@@ -1463,29 +1493,45 @@ socket.on('msgs_read', function() {
       document.getElementById('vidGrid').appendChild(card);
     }
 
-    var iceUrl = 'stun:' + 'https://google.com';
+    var iceServersList = [
+      { urls: 'stun:https://google.com' },
+      { urls: 'stun:https://google.com' },
+      { urls: 'stun:https://cloudflare.com' }
+    ];
+
     function makePeer(targetSocketId, targetName, init) {
-      var pc = new RTCPeerConnection({ iceServers: new Array({ urls: iceUrl }) });
+      if (peerConns[targetSocketId]) {
+        try { peerConns[targetSocketId].close(); } catch (e) {}
+      }
+      var pc = new RTCPeerConnection({ iceServers: iceServersList });
       peerConns[targetSocketId] = pc;
-      localStream.getTracks().forEach(function(t) { pc.addTrack(t, localStream); });
+      if (localStream) {
+        localStream.getTracks().forEach(function(track) {
+          pc.addTrack(track, localStream);
+        });
+      }
       pc.ontrack = function(ev) {
         var stream = (ev.streams && ev.streams[0]) ? ev.streams[0] : new MediaStream([ev.track]);
         addVidCard(targetSocketId, targetName || 'Friend', stream, false);
         var vEl = document.querySelector('#vid_' + targetSocketId + ' video');
         if (vEl) {
           vEl.srcObject = stream;
+          vEl.muted = false;
           vEl.setAttribute('playsinline', 'true');
           vEl.play().catch(function() {});
         }
       };
       pc.onicecandidate = function(e) {
-        if (e.candidate) socket.emit('webrtc_signal', { toSocketId: targetSocketId, signal: { candidate: e.candidate } });
+        if (e.candidate) {
+          socket.emit('webrtc_signal', { toSocketId: targetSocketId, signal: { candidate: e.candidate } });
+        }
       };
       if (init) {
         pc.createOffer().then(function(off) {
-          pc.setLocalDescription(off);
-          socket.emit('webrtc_signal', { toSocketId: targetSocketId, signal: { sdp: off } });
-        });
+          return pc.setLocalDescription(off);
+        }).then(function() {
+          socket.emit('webrtc_signal', { toSocketId: targetSocketId, signal: { sdp: pc.localDescription } });
+        }).catch(function() {});
       }
       return pc;
     }
@@ -1497,17 +1543,22 @@ socket.on('msgs_read', function() {
 
     socket.on('call_state', function(d) {
       isHost = (d.hostId === user.id);
-      document.getElementById('hostGameBtn').style.display = isHost ? 'inline-block' : 'none';
-      document.getElementById('callCount').textContent = d.members.length + ' / 6 participants';
+      document.getElementById('hostGameControls').style.display = isHost ? 'flex' : 'none';
+      document.getElementById('callCountLbl').textContent = d.members.length + '/6 participants';
       d.members.forEach(function(m) {
-        if (m.socketId !== socket.id) makePeer(m.socketId, m.name, true);
+        if (m.socketId !== socket.id && !peerConns[m.socketId]) {
+          makePeer(m.socketId, m.name, true);
+        }
       });
       if (d.game) renderGameBox(d.game);
     });
 
     socket.on('peer_joined', function(d) {
       stopRinging();
-      document.getElementById('callCount').textContent = d.members.length + ' / 6 participants';
+      document.getElementById('callCountLbl').textContent = d.count + '/6 participants';
+      if (d.socketId && d.socketId !== socket.id && !peerConns[d.socketId]) {
+        makePeer(d.socketId, d.name, false);
+      }
     });
 
     socket.on('webrtc_signal', async function(d) {
