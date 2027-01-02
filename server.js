@@ -122,65 +122,83 @@ app.use(express.static(path.join(__dirname, 'public')));
 const onlineUsers = new Map();
 const roomHistory = new Map();
 const callRooms = new Map();
-const triviaBank = new Array(
+const triviaBank = [
   { q: 'What is the capital of Italy?', a: 'Rome' },
   { q: 'How many continents are there?', a: '7' },
   { q: 'What is the fastest land animal?', a: 'Cheetah' },
   { q: 'Which planet is known as the Red Planet?', a: 'Mars' },
   { q: 'How many players are on a football team?', a: '11' }
-);
+];
+
+function normPhone(p) {
+  let s = String(p || '').replace(/\s+/g, '');
+  if (s.startsWith('00')) s = '+' + s.slice(2);
+  if (s.startsWith('+00')) s = '+' + s.slice(3);
+  if (s && !s.startsWith('+') && /^\d+$/.test(s)) s = '+' + s;
+  return s;
+}
+
+function normRoom(r) {
+  const s = String(r || '');
+  if (!s.startsWith('dm_')) return s;
+  const parts = s.slice(3).split('_').map(normPhone).sort();
+  return 'dm_' + parts.join('_');
+}
 
 io.on('connection', (socket) => {
   socket.on('register_user', (user) => {
     if (!user || !user.id) return;
-    socket.userData = user;
+    const uid = normPhone(user.id);
+    socket.userData = { ...user, id: uid, phone: uid };
+    socket.join('user_' + uid);
     if (!user.hideOnline) {
-      onlineUsers.set(user.id, { socketId: socket.id, name: user.name, id: user.id });
+      onlineUsers.set(uid, { socketId: socket.id, name: user.name, id: uid });
     } else {
-      onlineUsers.delete(user.id);
+      onlineUsers.delete(uid);
     }
     io.emit('online_users', Array.from(onlineUsers.values()));
   });
 
   socket.on('join_chat', (roomId) => {
-    if (!roomId) return;
-    socket.join(roomId);
-    const history = roomHistory.get(roomId) || new Array();
-    socket.emit('chat_history', { roomId: roomId, messages: history });
+    const r = normRoom(roomId);
+    if (!r) return;
+    socket.join(r);
+    const history = roomHistory.get(r) || [];
+    socket.emit('chat_history', { roomId: r, messages: history });
   });
 
   socket.on('send_msg', (msg) => {
     if (!msg || !msg.roomId) return;
-    const list = roomHistory.get(msg.roomId) || new Array();
-    list.push(msg);
+    const r = normRoom(msg.roomId);
+    const cleanMsg = { ...msg, roomId: r, senderId: normPhone(msg.senderId), senderPhone: normPhone(msg.senderPhone) };
+    const list = roomHistory.get(r) || [];
+    list.push(cleanMsg);
     if (list.length > 100) list.shift();
-    roomHistory.set(msg.roomId, list);
-    io.to(msg.roomId).emit('receive_msg', msg);
+    roomHistory.set(r, list);
+    io.to(r).emit('receive_msg', cleanMsg);
+    const target = normPhone(msg.targetPhone);
+    if (target) io.to('user_' + target).emit('receive_msg', cleanMsg);
   });
 
   socket.on('delete_msg', (data) => {
     if (!data || !data.roomId || !data.msgId) return;
-    const list = roomHistory.get(data.roomId) || new Array();
-    roomHistory.set(data.roomId, list.filter((m) => m.msgId !== data.msgId));
-    io.to(data.roomId).emit('msg_deleted', data.msgId);
+    const r = normRoom(data.roomId);
+    const list = roomHistory.get(r) || [];
+    roomHistory.set(r, list.filter((m) => m.msgId !== data.msgId));
+    io.to(r).emit('msg_deleted', data.msgId);
   });
 
   socket.on('mark_read', (data) => {
-    if (data && data.roomId) socket.to(data.roomId).emit('msgs_read', data);
-  });
-socket.on('ring_peer', (data) => {
-    if (!data || !data.callId || !data.callerName) return;
-    if (data.targetPhone) {
-      const target = onlineUsers.get(data.targetPhone);
-      if (target) {
-        io.to(target.socketId).emit('incoming_call', data);
-      }
-    }
-    if (data.roomId) {
-      socket.to(data.roomId).emit('incoming_call', data);
-    }
+    if (data && data.roomId) socket.to(normRoom(data.roomId)).emit('msgs_read', data);
   });
 
+  socket.on('ring_peer', (data) => {
+    if (!data || !data.callId || !data.callerName) return;
+    const cleanCall = { ...data, callId: normRoom(data.callId), roomId: normRoom(data.roomId) };
+    const target = normPhone(data.targetPhone);
+    if (target) io.to('user_' + target).emit('incoming_call', cleanCall);
+    if (cleanCall.roomId) socket.to(cleanCall.roomId).emit('incoming_call', cleanCall);
+  });
   socket.on('decline_call', (data) => {
     if (data && data.callerSocketId) {
       io.to(data.callerSocketId).emit('call_declined');
